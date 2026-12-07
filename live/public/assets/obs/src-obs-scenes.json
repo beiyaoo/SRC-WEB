@@ -1,0 +1,337 @@
+{
+  "name": "SRC · 简洁直播场景 60FPS",
+  "current_scene": "01 · SRC 开播等待",
+  "current_program_scene": "01 · SRC 开播等待",
+  "scene_order": [
+    {
+      "name": "01 · SRC 开播等待"
+    },
+    {
+      "name": "02 · SRC 比赛直播"
+    },
+    {
+      "name": "03 · SRC 稍后回来"
+    },
+    {
+      "name": "04 · SRC 感谢观看"
+    }
+  ],
+  "sources": [
+    {
+      "name": "SRC 画面 · starting",
+      "uuid": "59f75292-7960-4cef-8d92-c9e2ac58e1c7",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://live.mcsrc.cn/obs/scenes?scene=starting",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "fps_custom": true,
+        "is_local_file": false,
+        "shutdown": true,
+        "restart_when_active": true,
+        "reroute_audio": false,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0; overflow: hidden; }"
+      },
+      "mixers": 0,
+      "muted": true,
+      "enabled": true,
+      "volume": 1,
+      "balance": 0.5,
+      "sync": 0,
+      "flags": 0,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "01 · SRC 开播等待",
+      "uuid": "b5819488-8fe0-476d-a94a-22e2f0684b85",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "SRC 画面 · starting",
+            "source_uuid": "59f75292-7960-4cef-8d92-c9e2ac58e1c7",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal"
+          }
+        ]
+      },
+      "mixers": 0,
+      "enabled": true,
+      "volume": 1,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "SRC 画面 · live",
+      "uuid": "04c23a11-8f34-457e-9136-3311a3a0431f",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://live.mcsrc.cn/obs/scenes?scene=live",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "fps_custom": true,
+        "is_local_file": false,
+        "shutdown": true,
+        "restart_when_active": true,
+        "reroute_audio": false,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0; overflow: hidden; }"
+      },
+      "mixers": 0,
+      "muted": true,
+      "enabled": true,
+      "volume": 1,
+      "balance": 0.5,
+      "sync": 0,
+      "flags": 0,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "02 · SRC 比赛直播",
+      "uuid": "a5ced573-fc9e-4449-a931-52b24df9729c",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "SRC 画面 · live",
+            "source_uuid": "04c23a11-8f34-457e-9136-3311a3a0431f",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal"
+          }
+        ]
+      },
+      "mixers": 0,
+      "enabled": true,
+      "volume": 1,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "SRC 画面 · break",
+      "uuid": "86aba06c-ed18-4722-b040-1273a76a6eff",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://live.mcsrc.cn/obs/scenes?scene=break",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "fps_custom": true,
+        "is_local_file": false,
+        "shutdown": true,
+        "restart_when_active": true,
+        "reroute_audio": false,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0; overflow: hidden; }"
+      },
+      "mixers": 0,
+      "muted": true,
+      "enabled": true,
+      "volume": 1,
+      "balance": 0.5,
+      "sync": 0,
+      "flags": 0,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "03 · SRC 稍后回来",
+      "uuid": "e7821a54-0bd3-4d29-b609-a4319c763106",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "SRC 画面 · break",
+            "source_uuid": "86aba06c-ed18-4722-b040-1273a76a6eff",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal"
+          }
+        ]
+      },
+      "mixers": 0,
+      "enabled": true,
+      "volume": 1,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "SRC 画面 · ending",
+      "uuid": "a6a22485-75d5-4b09-a39a-55046fe2d92e",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://live.mcsrc.cn/obs/scenes?scene=ending",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "fps_custom": true,
+        "is_local_file": false,
+        "shutdown": true,
+        "restart_when_active": true,
+        "reroute_audio": false,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0; overflow: hidden; }"
+      },
+      "mixers": 0,
+      "muted": true,
+      "enabled": true,
+      "volume": 1,
+      "balance": 0.5,
+      "sync": 0,
+      "flags": 0,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "04 · SRC 感谢观看",
+      "uuid": "10def564-be06-4460-a1dd-0811f22090f2",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "SRC 画面 · ending",
+            "source_uuid": "a6a22485-75d5-4b09-a39a-55046fe2d92e",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal"
+          }
+        ]
+      },
+      "mixers": 0,
+      "enabled": true,
+      "volume": 1,
+      "filters": [],
+      "hotkeys": {},
+      "private_settings": {}
+    }
+  ],
+  "groups": [],
+  "transitions": [],
+  "quick_transitions": [],
+  "saved_projectors": [],
+  "current_transition": "Fade",
+  "transition_duration": 300,
+  "preview_locked": false,
+  "scaling_enabled": false,
+  "migration_resolution": {
+    "x": 1920,
+    "y": 1080
+  }
+}

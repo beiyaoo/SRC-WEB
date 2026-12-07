@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>队伍模板工坊 | SRC 联赛</title>
+  <link rel="icon" href="/assets/src-main-logo.png" type="image/png">
+  <link rel="stylesheet" href="/team-templates/editor.css?v=2">
+  
+  
+  <script src="/team-templates/editor.js?v=2" defer></script>
+</head>
+<body class="src-template-workshop">
+  <header class="masthead">
+    <a href="https://mcsrc.cn/" data-main-path="/" class="brand"><img src="/assets/src-main-logo.png" width="38" height="38" alt="SRC"><span>SRC <small>创作工坊</small></span></a>
+    <nav aria-label="页面导航"><a href="https://mcsrc.cn/" data-main-path="/">官网首页 ↗</a><a href="https://mcsrc.cn/admin" data-main-path="/admin">返回管理后台</a><span class="admin-badge"><i></i><span id="account-name">管理员专用</span></span><button id="logout" type="button" class="text-button">退出登录</button></nav>
+  </header>
+
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">SRC · TEAM STUDIO</p><h1>让每支队伍，闪亮登场<span>✦</span></h1><p class="intro">选一张底图，放入队员，制作你们的专属队伍海报。</p></div><div class="heading-mark" aria-hidden="true"><span>TEAM</span><strong>04</strong><small>一起出发</small></div></div>
+    <div class="view-tabs" role="group" aria-label="海报类型"><button type="button" id="view-team" aria-pressed="true">单队海报</button><button type="button" id="view-overview" aria-pressed="false">全部队伍总览</button><span id="overview-summary">各队名单共用，切换自动保留</span></div>
+    <div id="global-error" role="alert" class="error-banner" hidden></div>
+
+    <div class="workspace" id="workspace" aria-busy="true">
+      <aside class="controls" aria-label="海报编辑设置">
+        <section class="panel">
+          <div class="section-heading"><h2><span>01</span>选择要编辑的队伍</h2><small>9 款原始模板</small></div>
+          <div class="team-grid" id="team-grid" aria-label="队伍颜色"></div>
+          <div class="selection-caption"><span class="selected-dot" id="selected-dot"></span><strong id="selected-team">正在载入模板…</strong><button type="button" id="restore-team-name" class="text-button">使用官网队名 ↺</button></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><h2><span>02</span>队员与头像</h2><small>按从左到右排列</small></div>
+          <div class="roster-import"><label for="roster-select">从 Live / 报名站导入分组</label><select id="roster-select"><option value="">选择来源与届次</option></select><div class="import-actions"><button type="button" class="secondary small" id="import-roster" disabled>导入本队</button><button type="button" class="secondary small" id="import-all-roster" disabled>导入全部队伍</button></div></div>
+          <label class="field white-pagination" id="white-pagination" hidden>白色单队图预览页<select id="white-page"><option value="0">第 1–4 位</option><option value="1">第 5–8 位</option></select></label>
+          <datalist id="known-players"></datalist>
+          <div id="player-slots" class="player-slots"></div>
+          <p class="help">切换队伍会保留已编辑的 ID 和头像，总览直接共用全部队伍名单。无法获取皮肤时与 Live 一样显示黑色头像，之后可重试或上传替换。</p>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><h2><span>03</span>标题与文字</h2><button type="button" class="text-button" id="reset-title">重置样式 ↺</button></div>
+          <label class="field"><span id="title-label">队伍标题</span><input id="title-text" maxlength="40" placeholder="填写标题" autocomplete="off"></label>
+          <div class="field-row"><label class="field">标题字体<select id="title-font"><option value="wenyue">文悦方糖体 · 新字体</option><option value="title">得意黑 · 粗黑标题</option><option value="fusion">缝合像素 · 12px 等宽</option><option value="system">系统黑体</option><option value="oxanium">Oxanium</option></select></label><label class="field">字号 <span class="unit">px</span><input id="title-size" type="number" min="20" max="160" value="76"></label></div>
+          <div class="field-row equal"><label class="field">水平位置 <span class="unit">%</span><input id="title-x" type="number" min="0" max="100" step="0.1" value="50"></label><label class="field">垂直位置 <span class="unit">%</span><input id="title-y" type="number" min="0" max="100" step="0.1" value="17"></label></div>
+          <div class="color-row"><label class="color-field"><span>标题颜色</span><input id="title-color" type="color" value="#3971dc"></label><label class="color-field"><span>描边颜色</span><input id="stroke-color" type="color" value="#092775"></label><label class="field stroke-field">描边 <span class="unit">px</span><input id="stroke-width" type="number" min="0" max="16" step="0.5" value="6"></label></div>
+          <details class="more-settings"><summary>玩家名与自定义字体 <span>＋</span></summary><div class="details-body">
+            <div class="field-row"><label class="field">玩家名字体<select id="name-font"><option value="wenyue">文悦方糖体 · 新字体</option><option value="fusion">缝合像素 · 12px 等宽</option><option value="oxanium">Oxanium · 方正风格</option><option value="title">粗黑标题</option><option value="system">系统黑体</option></select></label><label class="field">字号 <span class="unit">px</span><input id="name-size" type="number" min="6" max="56" value="24"></label></div>
+            <div class="color-row"><label class="color-field"><span>名字颜色</span><input id="name-color" type="color" value="#ffffff"></label><label class="color-field"><span>名字描边</span><input id="name-stroke" type="color" value="#202c46"></label></div>
+            <label class="font-upload" for="font-upload"><span aria-hidden="true">↑</span><strong>导入自定义字体</strong><small>TTF / OTF / WOFF / WOFF2 · 最大 15 MB</small></label><input type="file" id="font-upload" accept=".ttf,.otf,.woff,.woff2" class="visually-hidden"><p class="help" id="font-status" role="status">导入后可分别用于标题与玩家名。字体仅在当前页面使用。</p>
+          </div></details>
+        </section>
+      </aside>
+
+      <section class="preview-column" aria-label="海报预览与导出">
+        <div class="preview-panel"><div class="preview-toolbar"><div><span class="live-dot"></span><strong>实时预览</strong><span class="preview-tag">原图比例</span></div><span id="canvas-size" class="dimension">— × —</span></div>
+          <div class="canvas-stage" id="canvas-stage"><canvas id="poster" width="1024" height="594" aria-label="队伍海报实时预览；拖动标题可调整位置" tabindex="0"></canvas><div class="preview-loading" id="preview-loading">正在准备你的创作台…</div></div>
+          <div class="preview-footer"><span><span aria-hidden="true">↔</span> 拖动标题调整位置，也可使用左侧坐标精确设置</span><button type="button" class="text-button" id="center-title">标题居中</button></div>
+        </div>
+
+        <div class="export-panel"><div class="export-description"><span class="export-symbol" aria-hidden="true">↓</span><div><h2>准备好，队伍集结</h2><p>预览与导出保持一致，像素头像清晰呈现。</p></div></div><div class="export-actions"><label class="visually-hidden" for="export-scale">导出分辨率</label><select id="export-scale"><option value="1">原图 · 1×</option><option value="2">高清 · 2×</option><option value="3">超清 · 3×</option></select><button type="button" class="primary" id="export-png" disabled><span aria-hidden="true">↓</span> 导出 PNG</button></div></div>
+        <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+        <div class="bot-save-panel"><div><h2>供机器人发布的图片</h2><p>选择来源与届次，保存当前单队图或完整总览图供机器人读取；换名单后须重存。</p></div><button type="button" class="secondary" id="save-bot-image" disabled>保存为机器人用图</button></div>
+        <p class="export-status" id="bot-save-status" role="status" aria-live="polite"></p>
+        <div class="tips"><span>创作小贴士</span><p>导出保留底图空框，省略预览占位符。总览按红橙、黄绿、青蓝、紫粉排列，底部白色栏最多八人。</p></div>
+      </section>
+    </div>
+  </main>
+  <footer><span>SRC 超级兔子联赛 · 队伍模板工坊</span><a href="https://mcsrc.cn/licenses/" data-main-path="/licenses/">开源许可</a><span>为每一次并肩作战留个纪念。</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "title": "SRC Diagonal Sweep Stinger",
+  "version": 4,
+  "width": 1920,
+  "height": 1080,
+  "frameRate": 60,
+  "frames": 120,
+  "durationMs": 2000,
+  "transitionPointMs": 1000,
+  "fullCoverRangeMs": [
+    900,
+    1100
+  ],
+  "audioTracks": 0,
+  "codec": "VP9",
+  "pixelFormat": "yuva420p",
+  "alphaMode": 1,
+  "premultipliedAlpha": false,
+  "video": {
+    "file": "src-pixel-stinger.webm",
+    "bytes": 19149426,
+    "sha256": "f62603859dcbf75a4baa14944f07049ece256d628ba01076669da2eb62d4ef72"
+  },
+  "preview": {
+    "file": "src-pixel-stinger-preview.mp4",
+    "bytes": 105299,
+    "sha256": "6509aa9283823467ea4f4478f917da360c2c4ef99cd06c440abdd932e621cd75",
+    "alpha": false,
+    "note": "Viewing preview only; use the WebM as the OBS Stinger."
+  },
+  "validation": {
+    "sourceFrameAlpha": {
+      "0": {
+        "min": 0,
+        "max": 0
+      },
+      "54": {
+        "min": 255,
+        "max": 255
+      },
+      "60": {
+        "min": 255,
+        "max": 255
+      },
+      "66": {
+        "min": 255,
+        "max": 255
+      },
+      "119": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "decodedVideoAlpha": {
+      "start": {
+        "min": 0,
+        "max": 0,
+        "opaque": 0,
+        "transparent": 2073600,
+        "pixels": 2073600
+      },
+      "transitionPoint": {
+        "min": 255,
+        "max": 255,
+        "opaque": 2073600,
+        "transparent": 0,
+        "pixels": 2073600
+      },
+      "end": {
+        "min": 0,
+        "max": 0,
+        "opaque": 0,
+        "transparent": 2073600,
+        "pixels": 2073600
+      }
+    },
+    "motion": {
+      "uniqueSourceFrames": 117,
+      "frames": 120,
+      "longestIdenticalFrameRun": 2,
+      "longestIdenticalFrameMs": 33.333333333333336,
+      "fullCoverFramesAllDifferent": true,
+      "maxBoundaryDisplacementPxPerFrame": 88.91757347083603,
+      "maxBoundaryAccelerationPxPerFrameSquared": 5.160248008699455,
+      "diagonalValidation": {
+        "upper": 255,
+        "lower": 0
+      },
+      "sweepSpanPx": 2514,
+      "maxNormalizedBoundaryDisplacement": 0.03536896319444552,
+      "maxNormalizedBoundaryAcceleration": 0.0020526046176211035,
+      "easing": "quintic smootherstep, continuous velocity and acceleration; unwrapped single diagonal sweep without coordinate rounding",
+      "uniqueDecodedFrames": 117,
+      "uniqueActiveDecodedFrames": 117,
+      "visibleDecodedFrames": 116,
+      "uniqueVisibleDecodedFrames": 116,
+      "fullyTransparentFrameIndices": [
+        0,
+        1,
+        118,
+        119
+      ],
+      "identicalEndpointReason": "At most two samples per end are fully transparent: the quintic diagonal triangle is below 8-bit alpha precision; every sample is independently rendered."
+    },
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "generatedAt": "2026-11-16T05:21:11.984Z"
+  },
+  "rights": "Original smooth diagonal motion graphics for SRC using the existing official SRC logo supplied by this project. No external music or stock footage.",
+  "sources": {
+    "obs": "https://docs.elgato.com/obs/transitions/stinger-transitions/",
+    "encoder": "https://ffmpeg.org/download.html",
+    "build": "https://www.gyan.dev/ffmpeg/builds/"
+  },
+  "design": {
+    "identity": "Official SRC logo",
+    "logo": "/assets/src-main-logo.png",
+    "logoSizePx": 160,
+    "logoSampling": "high-quality smooth",
+    "palette": [
+      "#071e1b",
+      "#092e29",
+      "#bded9a",
+      "#77d8b3"
+    ],
+    "style": "Single left-to-right diagonal sweep, d=x+0.55y, quintic easing and gentle light ribbon; clean typography without card frames or pixel bands",
+    "tagline": "和队友一起，把每一局玩出精彩"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "srcdirector",
+  "version": "${version}",
+  "name": "SRC Director",
+  "description": "Authorized spectator broadcast HUD, player outlines and server-backed player data.",
+  "authors": ["SRC"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["cn.mcsrc.director.DirectorMod"],
+    "client": ["cn.mcsrc.director.client.DirectorClient"]
+  },
+  "mixins": [{"config": "srcdirector.client.mixins.json", "environment": "client"}],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.166.2+26.3"
+  }
+}

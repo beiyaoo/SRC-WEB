@@ -1,0 +1,48 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "studio": "https://live.mcsrc.cn/obs/studio",
+  "note": "将地址添加为 OBS 浏览器源；比赛直播画面置于游戏捕获上方。网址不同时从自己的 Live 工具页重新导出场景集合。",
+  "scenes": [
+    {
+      "id": "starting",
+      "name": "01 · SRC 开播等待",
+      "url": "https://live.mcsrc.cn/obs/scenes?scene=starting"
+    },
+    {
+      "id": "live",
+      "name": "02 · SRC 比赛直播",
+      "url": "https://live.mcsrc.cn/obs/scenes?scene=live"
+    },
+    {
+      "id": "break",
+      "name": "03 · SRC 稍后回来",
+      "url": "https://live.mcsrc.cn/obs/scenes?scene=break"
+    },
+    {
+      "id": "ending",
+      "name": "04 · SRC 感谢观看",
+      "url": "https://live.mcsrc.cn/obs/scenes?scene=ending"
+    }
+  ],
+  "scoreboardSetup": "https://live.mcsrc.cn/obs/scoreboard/setup",
+  "scoreboards": [
+    {
+      "view": "round",
+      "url": "https://live.mcsrc.cn/obs/scoreboard?view=round"
+    },
+    {
+      "view": "teams",
+      "url": "https://live.mcsrc.cn/obs/scoreboard?view=teams"
+    },
+    {
+      "view": "top10",
+      "url": "https://live.mcsrc.cn/obs/scoreboard?view=top10"
+    }
+  ],
+  "stinger": {
+    "file": "src-pixel-stinger.webm",
+    "transitionPointMs": 1000
+  }
+}

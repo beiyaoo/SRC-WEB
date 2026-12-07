@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-live-ui="obs" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#101512">
+  <title>OBS 直播叠加层 · SRC Live</title>
+  <link rel="icon" href="/assets/src-main-logo.png">
+  <link rel="stylesheet" href="/obs-setup.css?v=1">
+  <script type="module" src="/obs-setup.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#settings">跳转到叠加层设置</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="返回 SRC Live"><img src="/assets/src-main-logo.png" alt="" width="38" height="38"><span>SRC <b>LIVE</b><small>直播工具</small></span></a>
+    <a class="back-link" href="/obs/studio">整套直播场景与转场 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="workspace">
+    <div class="page-heading"><div><span class="eyebrow"><i aria-hidden="true"></i> BROADCAST OVERLAY</span><h1>让赛况进入你的直播。</h1><p>选好显示内容，复制地址，即可在 OBS 中叠加实时赛事数据。</p></div><span class="source-tag">浏览器源 · 透明画布</span></div>
+    <div class="studio-grid">
+      <section class="settings-card" id="settings" aria-labelledby="settingsTitle" tabindex="-1">
+        <div class="section-title"><span class="step">01</span><h2 id="settingsTitle">设置叠加层</h2></div>
+        <form id="obsSettings">
+          <label class="field" for="obsEvent">赛事<select id="obsEvent" name="event"><option value="">跟随当前主联赛</option></select></label>
+          <div class="event-status-row"><p id="obsEventStatus" class="field-note" role="status">正在读取已发布赛事…</p><button id="reloadObsEvents" class="text-button" type="button" hidden>重试</button></div>
+          <label class="field" for="obsMode">显示内容<select id="obsMode" name="mode"><option value="full">完整赛况 · 倒计时与积分</option><option value="countdown">仅倒计时</option><option value="teams">仅队伍积分榜</option><option value="final">仅决赛比分</option></select></label>
+          <div class="field-pair">
+            <label class="field" for="obsTheme">卡片主题<select id="obsTheme" name="theme"><option value="dark">深色</option><option value="light">浅色</option></select></label>
+            <label class="field color-field" for="obsAccent">强调色<span class="color-control"><input id="obsAccent" name="accent" type="color" value="#9dea73"><output id="obsAccentValue" for="obsAccent">#9DEA73</output></span></label>
+          </div>
+          <label class="field" for="obsPosition">画布位置<select id="obsPosition" name="position"><option value="top-left">左上角</option><option value="top-center">上方居中</option><option value="top-right">右上角</option><option value="bottom-left">左下角</option><option value="bottom-center">下方居中</option><option value="bottom-right">右下角</option></select></label>
+          <label class="field range-field" for="obsOpacity"><span>卡片不透明度 <output id="obsOpacityValue" for="obsOpacity">88%</output></span><input id="obsOpacity" name="opacity" type="range" min="0" max="100" step="1" value="88"></label>
+          <label class="field range-field" for="obsScale"><span>叠加层大小 <output id="obsScaleValue" for="obsScale">100%</output></span><input id="obsScale" name="scale" type="range" min="50" max="150" step="5" value="100"></label>
+          <label class="field" id="rowsField" for="obsRows">积分榜队伍数<select id="obsRows" name="rows"><option value="2">前 2 队</option><option value="3">前 3 队</option><option value="4">前 4 队</option><option value="5">前 5 队</option><option value="6">前 6 队</option><option value="7">前 7 队</option><option value="8" selected>前 8 队</option></select></label>
+        </form>
+        <p class="settings-footnote">倒计时自动跟随赛事阶段；比赛暂停时同步冻结。设置只影响这个浏览器源。</p>
+      </section>
+      <div class="preview-column">
+        <section class="preview-card" aria-labelledby="previewTitle">
+          <div class="preview-heading"><div class="section-title"><span class="step">02</span><h2 id="previewTitle">实时预览</h2></div><div class="preview-views" role="group" aria-label="预览范围"><button id="previewFocus" type="button" aria-pressed="true">叠加层近景</button><button id="previewCanvas" type="button" aria-pressed="false">完整画布</button></div></div>
+          <div id="obsPreviewStage" class="preview-stage"><iframe id="obsPreview" title="OBS 实时叠加层预览" width="1920" height="1080" loading="eager" referrerpolicy="same-origin"></iframe><span id="obsPreviewLoading" class="preview-loading">正在连接 Live…</span></div>
+          <div class="preview-caption"><span><i aria-hidden="true"></i>棋盘格代表透明区域</span><span id="obsPreviewCaption">近景仅用于预览，不影响 OBS 中的位置</span></div>
+        </section>
+        <section class="source-card" aria-labelledby="sourceTitle">
+          <div class="section-title"><span class="step">03</span><h2 id="sourceTitle">添加到 OBS</h2><span class="resolution">1920 × 1080 · 30 FPS</span></div>
+          <label class="url-label" for="obsSourceUrl">浏览器源地址</label>
+          <div class="url-row"><input id="obsSourceUrl" type="text" readonly spellcheck="false" aria-describedby="obsCopyStatus"><button class="primary-button" id="copyObsUrl" type="button">复制地址 <span aria-hidden="true">↗</span></button></div>
+          <p id="obsCopyStatus" class="copy-status" role="status" aria-live="polite">正在生成浏览器源地址…</p>
+          <ol class="instructions"><li>在 OBS「来源」中点击 <b>＋</b>，添加「浏览器」。</li><li>取消「本地文件」，粘贴上方地址；宽度设为 <b>1920</b>，高度设为 <b>1080</b>。</li><li>帧率建议 <b>30 FPS</b>，保留默认透明背景 CSS，在场景中调整位置。</li></ol>
+          <div class="source-links"><a id="openObsPreview" href="/obs" target="_blank" rel="noopener noreferrer">新窗口打开叠加层 <span aria-hidden="true">↗</span></a><a href="https://obsproject.com/kb/Browser-Source" target="_blank" rel="noopener noreferrer">OBS 官方浏览器源说明 <span aria-hidden="true">↗</span></a></div>
+          <p class="source-note">仅管理员玩家账号可使用。在 OBS 中右键浏览器源并打开“互动”，登录具有管理员权限的 SRC 账号；OBS 与普通浏览器使用独立会话。服务器上的页面更新后，刷新浏览器源即可使用。</p>
+        </section>
+      </div>
+    </div>
+    <noscript><p class="no-script">请开启 JavaScript 以配置和预览叠加层。可直接在 OBS 使用当前 Live 地址加上 /obs。</p></noscript>
+  </main>
+  <footer class="footer"><span>SRC LIVE / BROADCAST TOOLS</span><span>与你的赛事，同步每一秒。</span></footer>
+</body>
+</html>

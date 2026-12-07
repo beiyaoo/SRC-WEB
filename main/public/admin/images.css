@@ -1,0 +1,8 @@
+.admin-image-editor { display:flex; align-items:flex-start; gap:12px; margin-top:10px; min-width:0; }
+.admin-image-preview { display:block; width:112px; height:82px; flex-shrink:0; object-fit:contain; border:1px solid var(--stroke); border-radius:10px; background:var(--panel-2); }
+.admin-image-pixel { image-rendering:pixelated; }
+.admin-image-controls { display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; }
+.admin-image-controls .btn { white-space:normal; }
+.admin-image-hint,.admin-image-status { font-size:12px; line-height:1.7; color:var(--text-dim); overflow-wrap:anywhere; }
+.admin-image-status { color:var(--text); }
+@media(max-width:600px) { .admin-image-editor { flex-direction:column; }.admin-image-preview { width:100%; height:100px; }.admin-image-controls { width:100%; } }

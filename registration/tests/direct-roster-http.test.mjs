@@ -1,0 +1,65 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {DatabaseSync} from 'node:sqlite';
+import {mkdtempSync,rmSync} from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {createHash} from 'node:crypto';
+import {passwordHash} from '../lib/passwords.mjs';
+
+test('direct roster HTTP requires an administrator and same-origin confirmation, works without SMTP or registration, and keeps account secrets unchanged',{timeout:30000},async t=>{
+ const folder=mkdtempSync(path.join(os.tmpdir(),'src-direct-roster-http-')),root=path.resolve(import.meta.dirname,'..');
+ const password='IsolatedDirectPassword123',bridge='isolated-direct-roster-bridge';
+ const child=spawn(process.execPath,['--import','./tests/profile-fixture.mjs','server.mjs'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe'],env:{...process.env,
+  DATA_DIR:folder,HOST:'127.0.0.1',PORT:'0',COOKIE_SECURE:'false',ADMIN_PASSWORD:password,SRC_ADMIN_CREDENTIALS_FILE:'',SRC_ACCOUNTS_BRIDGE_KEY:'',SRC_ACCOUNTS_INTERNAL_URL:'',SRC_MAIN_INTERNAL_URL:'',SRC_SITE_BRIDGE_KEY:bridge,SRC_PLAYER_COOKIE_DOMAIN:''}});
+ let db;
+ t.after(async()=>{db?.close();if(child.exitCode===null){child.kill();await once(child,'exit');}assert.equal(path.dirname(path.resolve(folder)),path.resolve(os.tmpdir()));rmSync(folder,{recursive:true,force:true});});
+ const origin=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Isolated startup timed out')),10000);child.once('error',e=>{clearTimeout(timer);reject(e);});child.once('exit',()=>{clearTimeout(timer);reject(Error('Isolated server exited'));});child.stdout.on('data',chunk=>{const m=String(chunk).match(/http:\/\/127\.0\.0\.1:\d+/);if(m){clearTimeout(timer);resolve(m[0]);}});});
+ db=new DatabaseSync(path.join(folder,'registration.sqlite'));db.exec('PRAGMA foreign_keys=ON');
+ const id=db.prepare('SELECT id FROM rounds LIMIT 1').get().id;
+ const row=db.prepare('SELECT form_data FROM rounds WHERE id=?').get(id),form=JSON.parse(row.form_data);
+ form.settings.open=false;form.settings.registrationControl='closed';
+ db.prepare('UPDATE rounds SET form_data=? WHERE id=?').run(JSON.stringify(form),id);
+ const endpoint=action=>'/api/admin/roster/direct-'+action+'?round='+encodeURIComponent(id);
+ async function call(route,{method='POST',body,headers={},status=200,originHeader=origin}={}){
+  const response=await fetch(origin+route,{method,headers:{...(originHeader===null?{}:{Origin:originHeader}),...(body?{'Content-Type':'application/json'}:{}),...headers},...(body?{body:JSON.stringify(body)}:{})});
+  const data=await response.json();assert.equal(response.status,status,route+' '+JSON.stringify(data));return{response,data};
+ }
+ await call(endpoint('preview'),{body:{name:'Direct_HTTP'},status:401});
+ const hash=await passwordHash(password),admin='11111111-1111-4111-8111-111111111111',regular='22222222-2222-4222-8222-222222222222';
+ const insert=db.prepare("INSERT INTO players(uuid,name,verification,created_at,updated_at,email,password_hash) VALUES(?,?,'email',1,1,?,?)");
+ insert.run(admin,'Real_Admin','admin@example.com',hash);insert.run(regular,'Regular_Player','regular@example.com',hash);
+ db.prepare('INSERT INTO account_admins VALUES(?,1)').run(admin);
+ const accountsBefore=db.prepare('SELECT uuid,name,email,password_hash,stream_url FROM players ORDER BY uuid').all();
+ const login=async email=>(await call('/api/player/login',{body:{mode:'password',email,password}})).response.headers.get('set-cookie').split(';')[0];
+ const regularCookie=await login('regular@example.com');
+ await call(endpoint('preview'),{body:{name:'Direct_HTTP'},headers:{Cookie:regularCookie},status:401});
+ const adminCookie=await login('admin@example.com'),headers={Cookie:adminCookie};
+ await call(endpoint('preview'),{body:{name:'Direct_HTTP'},headers,originHeader:null,status:403});
+ await call(endpoint('preview'),{body:{name:'Direct_HTTP'},headers,originHeader:'https://attacker.example',status:403});
+ await call(endpoint('preview'),{body:{name:'Direct_HTTP'},headers:{...headers,'Sec-Fetch-Site':'cross-site'},status:403});
+ await call(endpoint('preview'),{method:'GET',headers,status:405});
+ await call(endpoint('preview'),{body:{name:'Direct_HTTP',uuid:regular},headers,status:400});
+ await call(endpoint('preview'),{body:{name:'Missing_Player'},headers,status:404});
+ const p=(await call(endpoint('preview'),{body:{name:'Direct_HTTP'},headers})).data;
+ assert.match(p.confirmation,/^[a-f0-9]{64}$/);assert.match(p.player.uuid,/^[a-f0-9-]{36}$/);
+ const input={confirmation:p.confirmation,version:p.version,role:'member',team:'红色杀手兔'};
+ const passwordSession=(await call('/api/auth/login',{body:{password}})).response.headers.get('set-cookie').split(';')[0];
+ await call(endpoint('add'),{body:input,headers:{Cookie:passwordSession},status:410});
+ await call(endpoint('add'),{body:{...input,password:'cannot create login'},headers,status:400});
+ const added=(await call(endpoint('add'),{body:input,headers})).data;
+ assert.equal(added.roster.items[0].offer.kind,'direct');assert.equal(added.roster.items[0].offer.state,'confirmed');
+ assert.equal((await call(endpoint('add'),{body:input,headers})).data.alreadyAdded,true);
+ await call(endpoint('preview'),{body:{name:'Direct_HTTP'},headers,status:409});
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM mail_jobs').get().n,0);assert.equal(db.prepare('SELECT COUNT(*) n FROM players').get().n,2);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM submissions').get().n,1);
+ assert.deepEqual(db.prepare('SELECT uuid,name,email,password_hash,stream_url FROM players ORDER BY uuid').all(),accountsBefore);
+ const feed=(await call('/api/internal/site-finalized-roster?roundId='+encodeURIComponent(id),{method:'GET',headers:{'x-src-site-bridge':bridge}})).data;
+ assert.equal(feed.ready,true);assert.equal(feed.players.length,1);assert.equal(feed.players[0].id,p.player.uuid);
+ assert.equal(db.prepare('SELECT player_uuid FROM submissions').get().player_uuid,p.player.uuid);
+ const resultJSON=JSON.stringify(added);for(const secret of ['password_hash',hash,password,adminCookie])assert.equal(resultJSON.includes(secret),false);
+ db.prepare('DELETE FROM account_admins WHERE uuid=?').run(admin);
+ await call(endpoint('preview'),{body:{name:'Other_HTTP'},headers,status:401});
+});

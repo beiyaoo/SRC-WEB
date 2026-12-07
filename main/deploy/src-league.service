@@ -1,0 +1,26 @@
+[Unit]
+Description=SRC Super Rabbit League website
+After=network.target
+
+[Service]
+Type=simple
+User=src-league
+Group=src-league
+WorkingDirectory=/opt/src-league
+
+ExecStart=/usr/bin/node /opt/src-league/server.js
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=5173
+Environment=SRC_STATE_DIR=/opt/src-league
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/src-league/config /opt/src-league/data
+
+[Install]
+WantedBy=multi-user.target

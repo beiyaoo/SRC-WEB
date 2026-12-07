@@ -1,0 +1,9 @@
+**
+!registration/
+!registration/package.json
+!registration/package-lock.json
+!deploy/
+!deploy/Dockerfile
+!forge/
+!forge/install.mjs
+!forge/release.json

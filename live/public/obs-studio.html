@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-live-ui="obs" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#071e1b">
+  <title>SRC 简洁直播场景包 · 60 FPS · OBS 直播工作台</title>
+  <link rel="icon" href="/assets/src-main-logo.png">
+  <link rel="stylesheet" href="/obs-studio.css">
+  <script type="module" src="/obs-studio.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scenePicker">跳转到场景选择</a>
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="返回 SRC Live"><img src="/assets/src-main-logo.png" width="42" height="42" alt=""><span>SRC <b>LIVE</b><small>直播工作台</small></span></a>
+    <nav aria-label="直播工具"><a href="/obs/scoreboard/setup">实时计分板 ↗</a><a href="/obs/setup">自定义积分卡 ↗</a><a href="/">Live 赛况 ↗</a></nav>
+  </header>
+  <main class="wrap workspace">
+    <div class="page-heading">
+      <div><p class="eyebrow"><i aria-hidden="true"></i> SRC LIVE / BROADCAST COLLECTION</p><h1>和队友一起，把每一局玩出精彩。</h1><p class="intro">独立大标题与悬浮计时，搭配官方 Logo 和低对比森林背景。</p><a class="text-link scoreboard-entry" href="/obs/scoreboard/setup">配置实时计分板 · 本局 / 队伍 / 个人前十 ↗</a></div>
+      <div class="collection-mark" aria-label="1920乘1080，全高清场景包"><span>04 / CLEAN SERIES</span><strong>1920 <i>×</i> 1080</strong><small>留白布局 · 官方标志 · 60 FPS</small></div>
+    </div>
+
+    <div class="studio-grid">
+      <aside class="scene-panel panel" id="scenePicker" aria-labelledby="scenePickerTitle" tabindex="-1">
+        <div class="section-heading"><span class="step">01</span><h2 id="scenePickerTitle">选择直播场景</h2></div>
+        <div class="scene-options" role="group" aria-label="直播场景">
+          <button type="button" class="scene-option" data-scene="starting" aria-pressed="true"><span class="scene-symbol symbol-start" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene-copy"><strong>开播等待</strong><small>STARTING SOON</small></span><span class="scene-index" aria-hidden="true">01</span></button>
+          <button type="button" class="scene-option" data-scene="live" aria-pressed="false"><span class="scene-symbol symbol-live" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene-copy"><strong>比赛中</strong><small>LIVE ARENA</small></span><span class="scene-index" aria-hidden="true">02</span></button>
+          <button type="button" class="scene-option" data-scene="break" aria-pressed="false"><span class="scene-symbol symbol-break" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene-copy"><strong>暂离休息</strong><small>BE RIGHT BACK</small></span><span class="scene-index" aria-hidden="true">03</span></button>
+          <button type="button" class="scene-option" data-scene="ending" aria-pressed="false"><span class="scene-symbol symbol-end" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene-copy"><strong>直播结束</strong><small>THANKS FOR WATCHING</small></span><span class="scene-index" aria-hidden="true">04</span></button>
+        </div>
+        <div class="event-control"><label for="studioEvent">同步赛事</label><select id="studioEvent"><option value="">跟随当前主联赛</option></select><div class="event-status-row"><p id="studioEventStatus" role="status">正在读取赛事…</p><button id="studioReloadEvents" class="text-button" type="button" hidden>重试</button></div></div>
+        <div class="panel-note"><span class="note-square" aria-hidden="true"></span><p>所有场景读取 Live 的公开赛况。暂停、休息和倒计时随赛事同步。</p></div>
+      </aside>
+
+      <div class="preview-column">
+        <section class="scene-preview panel" aria-labelledby="scenePreviewTitle">
+          <div class="preview-heading"><div class="section-heading"><span class="step">02</span><h2 id="scenePreviewTitle">开播等待</h2></div><span id="sceneTransparency" class="surface-tag">完整背景</span></div>
+          <div class="preview-stage checkerboard" id="studioPreviewStage"><iframe id="studioScenePreview" title="开播等待场景实时预览" width="1920" height="1080" referrerpolicy="same-origin"></iframe><p class="preview-loading" id="studioSceneLoading">正在载入场景…</p></div>
+          <div class="preview-caption"><span><i aria-hidden="true"></i>1920 × 1080 完整画布</span><span id="studioSceneCaption">赛事开始前的完整等待画面</span></div>
+        </section>
+        <section class="source-panel panel" aria-labelledby="sourceTitle">
+          <div class="source-heading"><div class="section-heading"><span class="step">03</span><h2 id="sourceTitle">将这个场景放进 OBS</h2></div><a id="studioOpenScene" href="/obs/scenes?scene=starting" target="_blank" rel="noopener noreferrer">打开场景 <span aria-hidden="true">↗</span></a></div>
+          <label class="url-label" for="studioSceneUrl">浏览器源地址</label>
+          <div class="url-row"><input id="studioSceneUrl" type="text" readonly spellcheck="false" aria-describedby="studioCopyStatus"><button type="button" class="primary-button" id="studioCopyUrl">复制地址 <span aria-hidden="true">↗</span></button></div>
+          <p id="studioCopyStatus" class="action-status" role="status" aria-live="polite">复制地址，在 OBS 中添加「浏览器」来源。</p>
+          <p class="scene-help" id="studioSceneHelp">在 OBS 新建「开播等待」场景，添加浏览器源，宽度 1920、高度 1080。</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="transition-section panel" aria-labelledby="transitionTitle">
+      <div class="transition-copy"><p class="eyebrow">DIAGONAL SWEEP / STINGER</p><h2 id="transitionTitle">一笔斜切，衔接下一幕。</h2><p class="transition-description">干净的斜面和细腻光带平滑扫过，官方 Logo 轻柔显现；以 60 FPS 衔接下一幕。</p><dl class="transition-specs"><div><dt>总时长</dt><dd>2.0 <span>秒</span></dd></div><div><dt>换场点</dt><dd id="stingerPoint">1000 <span>ms</span></dd></div><div><dt>帧率</dt><dd>60 <span>FPS</span></dd></div><div><dt>视频</dt><dd>透明 <span>／ 静音</span></dd></div></dl><div class="transition-actions"><button id="studioReplayTransition" class="secondary-button" type="button" disabled><span aria-hidden="true">↻</span> 重播转场</button><a id="stingerDownload" class="text-link" href="/assets/obs/src-pixel-stinger.webm" download>下载转场视频 <span aria-hidden="true">↓</span></a></div><p id="studioReplayStatus" class="action-status" role="status">正在载入转场预览…</p></div>
+      <div class="transition-visual"><div class="transition-stage checkerboard" id="studioTransitionStage"><div class="transition-backdrop" aria-hidden="true"><span>SCENE <b>A</b></span><span>SCENE <b>B</b></span><i></i><i></i><i></i><i></i></div><iframe id="studioTransitionPreview" title="SRC 斜向品牌转场动画预览" width="1920" height="1080" src="/obs/transition?autoplay=0" referrerpolicy="same-origin"></iframe></div><p class="transition-caption">点击「重播转场」观看效果。预览中的 A / B 仅用于示意换场。</p></div>
+    </section>
+
+    <section class="handoff-section" aria-labelledby="handoffTitle">
+      <div class="handoff-heading"><p class="eyebrow">READY FOR BROADCAST</p><h2 id="handoffTitle">准备好，下一场见。</h2><p>下载场景素材，或导出与你当前 Live 地址对应的 OBS 场景集合。</p></div>
+      <div class="download-row"><a class="primary-button download-pack" href="/assets/obs/SRC-OBS-Scoreboard-Diagonal-60FPS-Pack.zip" download>下载完整场景包 <span aria-hidden="true">↓</span></a><button class="secondary-button" id="downloadSceneCollection" type="button">导出 OBS 场景集合 <span aria-hidden="true">↓</span></button></div>
+      <p class="download-status action-status" id="studioDownloadStatus" role="status">场景集合使用淡入淡出，转场视频下载后可在 OBS 中单独设置。</p>
+      <div class="setup-guide"><article><span class="guide-index">01</span><h3>添加四个场景</h3><p>在 OBS「场景集合 → 导入」中选择导出的 JSON；也可分别创建场景，添加上方浏览器源。画布设为 1920 × 1080。</p></article><article><span class="guide-index">02</span><h3>放入你的游戏画面</h3><p>在「比赛中」场景添加游戏、摄像头或采集卡来源，将 SRC 浏览器源放在它们上方。棋盘格区域会透出你的画面。</p></article><article><span class="guide-index">03</span><h3>启用斜向品牌转场</h3><p>在 OBS「场景转场」中添加 Stinger，选择下载的视频。「转场点类型」选时间，填 <b>1000 ms</b>；视频没有音轨。</p></article></div>
+      <p class="guide-note">仅管理员玩家账号可使用。在 OBS 中右键浏览器源并打开“互动”，登录具有管理员权限的 SRC 账号；OBS 与普通浏览器使用独立会话。浏览器源需要能访问 Live 网站，跨电脑使用时请填写可访问的 Live 域名。<a href="https://obsproject.com/kb/browser-source" target="_blank" rel="noopener noreferrer">OBS 浏览器源说明 ↗</a></p>
+    </section>
+    <noscript><p class="no-script">请开启 JavaScript 以预览并配置场景。也可直接下载完整场景包，或使用当前 Live 地址加 /obs/scenes?scene=starting。</p></noscript>
+  </main>
+  <footer class="footer wrap"><span>SRC LIVE / OFFICIAL BROADCAST COLLECTION</span><span>Super Rabbit Competition</span></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRC Live · OBS 直播叠加层</title>
+  <link rel="icon" href="/assets/src-main-logo.png">
+  <link rel="stylesheet" href="/obs.css">
+</head>
+<body>
+  <main id="overlay" class="overlay" data-position="top-left" data-mode="full" aria-label="SRC 实时赛事数据">
+    <header class="overlay-header">
+      <div class="brand"><img src="/assets/src-main-logo.png" width="34" height="34" alt="SRC"><span>SRC <b>LIVE</b></span></div>
+      <span id="connectionStatus" class="connection" role="status">连接中</span>
+    </header>
+    <div class="event-name" id="eventName">正在连接 Live…</div>
+    <section class="timer-panel" id="timerPanel" aria-label="赛事计时">
+      <div class="timer-meta"><span id="timerLabel">赛事倒计时</span><span id="roundLabel"></span></div>
+      <div id="timerValue" class="timer-value is-text" role="timer">连接中</div>
+      <p id="gameName" class="game-name" hidden></p>
+      <p id="timerHint" class="timer-hint">正在读取实时赛事数据</p>
+    </section>
+    <section id="finalPanel" class="final-panel" aria-label="决赛比分" hidden>
+      <div class="section-label"><span>决赛比分</span><span id="finalGameName">寸兔必争</span></div>
+      <div id="finalTeams" class="final-teams"></div>
+      <p id="finalWinner" class="winner" hidden></p>
+    </section>
+    <section id="teamsPanel" class="teams-panel" aria-label="队伍总积分" hidden>
+      <div class="section-label"><span>队伍总积分</span><span>COINS</span></div>
+      <ol id="teamRows" class="team-rows"></ol>
+      <p id="teamsEmpty" class="empty" hidden>等待公布参赛名单</p>
+    </section>
+  </main>
+  <script type="module" src="/obs.js"></script>
+</body>
+</html>

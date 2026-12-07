@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""Offline SRC roster assistant updater; standard library."""
+import argparse
+import base64
+import contextlib
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import secrets
+import shlex
+import shutil
+import stat
+import subprocess
+import sys
+import time
+import zlib
+
+PATCH = @@PATCH@@
+BASELINE_VERSIONS = @@BASELINE_VERSIONS@@
+PAYLOAD_SHA256 = @@PAYLOAD_SHA256@@
+COMPRESSED_SHA256 = @@COMPRESSED_SHA256@@
+PAYLOAD_BASE64 = @@PAYLOAD_BASE64@@
+ALLOWED = @@ALLOWED@@
+BACKUP_PATTERN = re.compile(r'^' + PATCH + r'-\d{8}T\d{6}Z-[a-f0-9]{8}$')
+DIR_FD = os.name == "posix" and os.open in os.supports_dir_fd
+MAX_BYTES = 8 * 1024 * 1024
+MAX_PAYLOAD = 32 * 1024 * 1024
+
+
+class UpdateError(Exception):
+    pass
+
+
+def say(message):
+    print(message, flush=True)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def timestamp():
+    return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def parts(relative):
+    if not isinstance(relative, str) or not relative or '\\' in relative or ':' in relative or '\x00' in relative:
+        raise UpdateError('文件路径格式无效。')
+    path = PurePosixPath(relative)
+    if path.is_absolute() or path.as_posix() != relative or any(p in ('.', '..') for p in path.parts):
+        raise UpdateError('文件路径必须是规范的项目内相对路径。')
+    return path.parts
+
+
+@contextlib.contextmanager
+def parent(root, relative, create=False, code=False):
+    """POSIX uses directory descriptors and O_NOFOLLOW for every path component."""
+    names = parts(relative)
+    if DIR_FD:
+        flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        descriptor = os.open(str(root), flags)
+        try:
+            for name in names[:-1]:
+                created = False
+                try:
+                    child = os.open(name, flags, dir_fd=descriptor)
+                except FileNotFoundError:
+                    if not create:
+                        raise
+                    os.mkdir(name, 0o755 if code else 0o700, dir_fd=descriptor)
+                    created = True
+                    child = os.open(name, flags, dir_fd=descriptor)
+                if created and code:
+                    try:
+                        info = os.fstat(descriptor)
+                        if hasattr(os, 'fchown') and os.geteuid() == 0:
+                            os.fchown(child, info.st_uid, info.st_gid)
+                        os.fchmod(child, 0o755)
+                    except BaseException:
+                        os.close(child)
+                        raise
+                os.close(descriptor)
+                descriptor = child
+            yield descriptor, names[-1], None
+        finally:
+            os.close(descriptor)
+    else:
+        target = root
+        for name in names[:-1]:
+            target = target / name
+            if not target.exists() and not target.is_symlink() and create:
+                target.mkdir(mode=0o755 if code else 0o700)
+            info = target.lstat()
+            if stat.S_ISLNK(info.st_mode) or not stat.S_ISDIR(info.st_mode):
+                raise UpdateError('拒绝符号链接或非目录的父路径。')
+        yield None, names[-1], target / names[-1]
+
+
+def file_info(root, relative):
+    try:
+        with parent(root, relative) as (directory, name, full):
+            info = os.stat(name, dir_fd=directory, follow_symlinks=False) if directory is not None else full.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise UpdateError('目标必须是普通文件且不能是符号链接或硬链接：' + relative)
+            flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)
+            descriptor = os.open(name, flags, dir_fd=directory) if directory is not None else os.open(str(full), flags)
+            with os.fdopen(descriptor, 'rb') as handle:
+                actual = os.fstat(handle.fileno())
+                if not stat.S_ISREG(actual.st_mode) or actual.st_nlink != 1 or actual.st_size > MAX_BYTES:
+                    raise UpdateError('文件类型或大小不受支持：' + relative)
+                data = handle.read(MAX_BYTES + 1)
+                if len(data) > MAX_BYTES:
+                    raise UpdateError('文件超过大小上限：' + relative)
+            return {'data': data, 'sha256': sha(data), 'size': len(data),
+                    'mode': stat.S_IMODE(actual.st_mode), 'uid': actual.st_uid, 'gid': actual.st_gid}
+    except FileNotFoundError:
+        return None
+
+
+def owner_for_new(root, relative):
+    names = parts(relative)
+    for length in range(len(names), 0, -1):
+        try:
+            with parent(root, '/'.join(names[:length])) as (directory, name, full):
+                info = os.fstat(directory) if directory is not None else full.parent.stat()
+                return {'mode': 0o644, 'uid': info.st_uid, 'gid': info.st_gid}
+        except FileNotFoundError:
+            continue
+    raise UpdateError('无法确认新代码的父目录属主。')
+
+
+def atomic_write(root, relative, data, mode=0o600, uid=None, gid=None, create=False, code=False):
+    with parent(root, relative, create=create, code=code) as (directory, name, full):
+        temporary = '.' + name + '.patch-' + secrets.token_hex(8)
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0)
+        temporary_path = full.parent / temporary if full is not None else None
+        descriptor = os.open(temporary, flags, 0o600, dir_fd=directory) if directory is not None else os.open(str(temporary_path), flags, 0o600)
+        try:
+            with os.fdopen(descriptor, 'wb') as handle:
+                handle.write(data)
+                if hasattr(os, 'fchown') and os.geteuid() == 0 and uid is not None:
+                    os.fchown(handle.fileno(), uid, gid)
+                os.fchmod(handle.fileno(), mode) if hasattr(os, 'fchmod') else os.chmod(temporary_path, mode)
+                handle.flush()
+                os.fsync(handle.fileno())
+            if directory is not None:
+                os.replace(temporary, name, src_dir_fd=directory, dst_dir_fd=directory)
+                os.fsync(directory)
+            else:
+                os.replace(temporary_path, full)
+        finally:
+            try:
+                os.unlink(temporary, dir_fd=directory) if directory is not None else temporary_path.unlink()
+            except FileNotFoundError:
+                pass
+
+
+def unlink_created(root, relative):
+    with parent(root, relative) as (directory, name, full):
+        os.unlink(name, dir_fd=directory) if directory is not None else full.unlink()
+        if directory is not None:
+            os.fsync(directory)
+
+
+def ensure_updates(root):
+    location = root / '.updates'
+    if not location.exists() and not location.is_symlink():
+        location.mkdir(mode=0o700)
+    if location.is_symlink() or not stat.S_ISDIR(location.lstat().st_mode):
+        raise UpdateError('.updates 必须是项目中的真实目录。')
+    return location
+
+
+@contextlib.contextmanager
+def project_lock(root):
+    updates = ensure_updates(root)
+    try:
+        import fcntl
+    except ImportError:
+        lock = updates / ('.src-code-update.lockdir')
+        try:
+            lock.mkdir(mode=0o700)
+        except FileExistsError:
+            raise UpdateError('另一个更新器持有锁；请先确认该进程已退出。')
+        try:
+            yield
+        finally:
+            lock.rmdir()
+    else:
+        with parent(updates, '.src-code-update.lock') as (directory, name, full):
+            descriptor = os.open(name, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600, dir_fd=directory)
+            try:
+                info = os.fstat(descriptor)
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                    raise UpdateError('更新锁不是普通文件。')
+                try:
+                    fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise UpdateError('另一个更新器正在运行；本次未执行更新。')
+                yield
+            finally:
+                os.close(descriptor)
+
+
+def write_json(root, relative, value):
+    atomic_write(root, relative, (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8'), create=True)
+
+
+def state(backup, value):
+    write_json(backup, 'state.json', {'patch': PATCH, 'state': value, 'at': timestamp()})
+
+
+def unfinished(root):
+    updates = root / '.updates'
+    if not updates.exists():
+        return
+    for location in updates.iterdir():
+        if not BACKUP_PATTERN.fullmatch(location.name):
+            continue
+        if location.is_symlink() or not location.is_dir():
+            raise UpdateError('更新备份目录类型异常：' + location.name)
+        current = file_info(location, 'state.json')
+        if current:
+            value = json.loads(current['data'].decode('utf-8')).get('state')
+            if value in ('applying', 'refreshing', 'recovering', 'recovery_failed'):
+                raise UpdateError('发现未完成的更新，请先使用 --rollback 恢复：' + str(location))
+
+
+def create_backup(root, changes, payload):
+    updates = ensure_updates(root)
+    identifier = PATCH + '-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + secrets.token_hex(4)
+    backup = updates / identifier
+    backup.mkdir(mode=0o700)
+    say('备份目录：' + str(backup))
+    entries = []
+    for name, original in changes:
+        installed = payload[name]
+        entry = {'path': name, 'existed': original is not None, 'installedSha256': installed['sha256'], 'installedSize': installed['size']}
+        if original is not None:
+            atomic_write(backup, 'files/' + name, original['data'], mode=0o600, create=True)
+            saved = file_info(backup, 'files/' + name)
+            if saved['sha256'] != original['sha256']:
+                raise UpdateError('备份校验失败：' + name)
+            entry.update({'originalSha256': original['sha256'], 'originalSize': original['size'], 'mode': original['mode'], 'uid': original['uid'], 'gid': original['gid']})
+        else:
+            entry.update(owner_for_new(root, name))
+        entries.append(entry)
+    manifest = {'format': 1, 'patch': PATCH, 'payloadSha256': PAYLOAD_SHA256, 'root': str(root), 'createdAt': timestamp(), 'files': entries}
+    raw = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    atomic_write(backup, 'manifest.json', raw)
+    atomic_write(backup, 'manifest.sha256', (sha(raw) + '\n').encode('ascii'))
+    state(backup, 'prepared')
+    say('完整代码备份：' + str(backup))
+    return backup, manifest
+
+
+def backup_path(root, value):
+    updates = root / '.updates'
+    candidate = Path(value)
+    if candidate.is_absolute():
+        if candidate.parent != updates or not BACKUP_PATTERN.fullmatch(candidate.name):
+            raise UpdateError('--rollback 路径必须是当前项目 .updates 内本脚本的直接备份目录。')
+    else:
+        if not BACKUP_PATTERN.fullmatch(value):
+            raise UpdateError('--rollback 请提供本脚本产生的备份 ID 或绝对路径。')
+        candidate = updates / value
+    if updates.is_symlink() or candidate.is_symlink() or not candidate.is_dir() or candidate.resolve() != candidate:
+        raise UpdateError('拒绝符号链接、缺失或逃逸的备份目录。')
+    return candidate
+
+
+def load_backup(root, backup, payload):
+    record = file_info(backup, 'manifest.json')
+    checksum = file_info(backup, 'manifest.sha256')
+    if record is None or checksum is None or checksum['data'].decode('ascii').strip() != record['sha256']:
+        raise UpdateError('备份清单缺失或 SHA256 不一致。')
+    value = json.loads(record['data'].decode('utf-8'))
+    if value.get('format') != 1 or value.get('patch') != PATCH or value.get('root') != str(root) or value.get('payloadSha256') != PAYLOAD_SHA256:
+        raise UpdateError('备份不属于当前项目或本更新器。')
+    entries = value.get('files')
+    if not isinstance(entries, list) or not 1 <= len(entries) <= len(ALLOWED):
+        raise UpdateError('备份文件清单无效。')
+    seen = set()
+    for item in entries:
+        name = item.get('path')
+        if name not in ALLOWED or name in seen or type(item.get('existed')) is not bool:
+            raise UpdateError('备份包含未授权或重复的文件路径。')
+        seen.add(name)
+        if item.get('installedSha256') != payload[name]['sha256'] or item.get('installedSize') != payload[name]['size']:
+            raise UpdateError('备份中的已安装版本与当前脚本不一致。')
+        if any(type(item.get(field)) is not int or not 0 <= item[field] <= (0o7777 if field == 'mode' else 2**32-1) for field in ('mode', 'uid', 'gid')):
+            raise UpdateError('备份的文件权限或属主记录无效。')
+        saved = file_info(backup, 'files/' + name)
+        if item['existed']:
+            if item.get('originalSha256') not in payload[name]['baselineSha256s']:
+                raise UpdateError('备份原代码不属于批准的升级基线：' + name)
+            if saved is None or saved['sha256'] != item.get('originalSha256') or saved['size'] != item.get('originalSize'):
+                raise UpdateError('原始文件备份校验失败：' + name)
+        elif saved is not None:
+            raise UpdateError('新文件标记与备份内容不一致。')
+        current = file_info(root, name)
+        accepted = {item['installedSha256']}
+        if item['existed']:
+            accepted.add(item['originalSha256'])
+        if (current is None and item['existed']) or (current is not None and current['sha256'] not in accepted):
+            raise UpdateError('目标代码在更新后被另行修改，拒绝覆盖：' + name)
+    return value
+
+
+def restore(root, backup, manifest):
+    failures = []
+    for item in reversed(manifest['files']):
+        name = item['path']
+        try:
+            current = file_info(root, name)
+            if item['existed']:
+                saved = file_info(backup, 'files/' + name)
+                if current is None or current['sha256'] not in (item['installedSha256'], item['originalSha256']):
+                    raise UpdateError('目标文件不再属于本次更新。')
+                atomic_write(root, name, saved['data'], item['mode'], item['uid'], item['gid'])
+            elif current is not None:
+                if current['sha256'] != item['installedSha256']:
+                    raise UpdateError('新文件已经被另行修改。')
+                unlink_created(root, name)
+        except Exception:
+            failures.append(name)
+    if failures:
+        raise UpdateError('以下源码未能恢复，请保留备份并人工处理：' + ', '.join(failures))
+
+
+def allowed_code_path(name):
+    names = parts(name)
+    lowered = [piece.casefold() for piece in names]
+    forbidden = {'data', '.env', 'settings.json', '.runtime', '.updates', '.git', 'node_modules', 'tests', 'secrets.json'}
+    if names[0] not in ('main', 'live', 'registration', 'launcher', 'docs', 'shared', 'tools') or len(names) < 2:
+        raise UpdateError('更新仅允许批准的站点代码和说明文档路径。')
+    if any(piece in forbidden or piece.startswith('.env.') or 'credential' in piece or '管理员密码' in piece for piece in lowered):
+        raise UpdateError('更新清单包含配置、数据或凭据路径。')
+    if Path(names[-1]).suffix.lower() not in ('.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md', '.txt'):
+        raise UpdateError('更新清单包含非代码文件。')
+    return name
+
+
+def strict_object(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError('duplicate JSON key')
+        value[key] = item
+    return value
+
+
+def load_payload():
+    try:
+        if not ALLOWED or len(ALLOWED) > 256 or len({name.casefold() for name in ALLOWED}) != len(ALLOWED):
+            raise ValueError('allowlist')
+        for name in ALLOWED:
+            allowed_code_path(name)
+        packed = base64.b64decode(PAYLOAD_BASE64, validate=True)
+        if len(packed) > MAX_PAYLOAD or sha(packed) != COMPRESSED_SHA256:
+            raise ValueError('compressed checksum')
+        inflater = zlib.decompressobj()
+        raw = inflater.decompress(packed, MAX_PAYLOAD + 1)
+        if len(raw) > MAX_PAYLOAD or not inflater.eof or inflater.unused_data or inflater.unconsumed_tail or sha(raw) != PAYLOAD_SHA256:
+            raise ValueError('payload checksum')
+        value = json.loads(raw.decode('utf-8'), object_pairs_hook=strict_object)
+        if value.get('format') != 1 or value.get('patch') != PATCH or value.get('baselineVersions') != list(BASELINE_VERSIONS) or not isinstance(value.get('files'), list):
+            raise ValueError('payload manifest')
+        result = {}
+        for item in value['files']:
+            name = item['path']
+            allowed_code_path(name)
+            if name not in ALLOWED or name in result:
+                raise ValueError('unexpected or duplicate file')
+            data = base64.b64decode(item['content'], validate=True)
+            if type(item['size']) is not int or item['size'] != len(data) or len(data) > MAX_BYTES or sha(data) != item['sha256']:
+                raise ValueError('file checksum or size')
+            baselines = item['baselineSha256s']
+            if not isinstance(baselines, list) or not 1 <= len(baselines) <= 16 or len(baselines) != len(set(baselines)):
+                raise ValueError('baseline checksums')
+            if any(item is not None and (not isinstance(item, str) or not re.fullmatch(r'[a-f0-9]{64}', item)) for item in baselines):
+                raise ValueError('baseline checksum')
+            result[name] = {'data': data, 'size': len(data), 'sha256': sha(data), 'baselineSha256s': baselines}
+        if set(result) != set(ALLOWED):
+            raise ValueError('missing payload')
+        return result
+    except (ValueError, KeyError, TypeError, UnicodeError, zlib.error) as error:
+        raise UpdateError('内置更新数据校验失败，请重新获取脚本并核对其 SHA256。') from error
+
+
+def project_root(value):
+    candidate = Path(os.path.abspath(os.path.expanduser(value)))
+    if not candidate.is_dir() or candidate.is_symlink() or candidate.resolve() != candidate:
+        raise UpdateError('项目根目录必须存在，且路径不能经过符号链接。')
+    return candidate
+
+
+def preflight_tree(root):
+    for directory in ('registration/lib', 'registration/public', 'main/lib', 'main/public', 'live/server', 'live/public', 'deploy', 'launcher'):
+        with parent(root, directory + '/.probe'):
+            pass
+    for relative in ('RELEASE.json', 'registration/server.mjs', 'registration/package.json', 'main/server.js', 'live/server/server.js', 'launcher/start.mjs', 'launcher/build-assets.mjs', 'deploy/compose.yaml', 'deploy/health.mjs'):
+        info = file_info(root, relative)
+        if info is None or not info['size']:
+            raise UpdateError('缺少必要的现有项目代码标记：' + relative)
+    release = json.loads(file_info(root, 'RELEASE.json')['data'].decode('utf-8-sig'))
+    if release.get('version') not in BASELINE_VERSIONS:
+        raise UpdateError('本更新需要完整包 3.18.18、3.18.19、3.18.20、3.18.21 或 3.18.22；其他版本不能直接应用。')
+    updates = root / '.updates'
+    if updates.is_symlink() or (updates.exists() and not updates.is_dir()):
+        raise UpdateError('.updates 不能是符号链接或普通文件。')
+
+
+def changed_files(root, payload):
+    result = []
+    for name in ALLOWED:
+        old = file_info(root, name)
+        expected = payload[name]
+        if old is not None and old['sha256'] == expected['sha256']:
+            continue
+        current = old['sha256'] if old is not None else None
+        if current not in expected['baselineSha256s']:
+            raise UpdateError('代码与批准的 3.18.18 / 3.18.19 / 3.18.20 / 3.18.21 / 3.18.22 或可识别后续热更 SHA256 不符，请先核对服务器自定义修改：' + name)
+        result.append((name, old))
+    return result
+
+class Docker:
+    def __init__(self, root):
+        self.root = root
+        self.binary = shutil.which('docker')
+        if not self.binary:
+            raise UpdateError('未找到 Docker CLI；未替换代码。')
+        self.compose = [self.binary, 'compose', '--project-directory', str(root / 'deploy'), '-f', str(root / 'deploy/compose.yaml')]
+        self.identifiers = []
+
+    def run(self, args, timeout=30):
+        try:
+            result = subprocess.run(args, cwd=str(self.root), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise UpdateError('Docker 命令不可用或超时；原始输出未回显。') from error
+        if result.returncode:
+            raise UpdateError('Docker 命令失败，退出码 %s；请检查 websites 服务与 Docker 权限。' % result.returncode)
+        return result.stdout.decode('utf-8', errors='strict').strip()
+
+    def preflight(self, require_running=True):
+        self.run([self.binary, 'compose', 'version', '--short'])
+        identifiers = self.run(self.compose + ['ps', '--all', '--quiet', 'websites']).split()
+        if len(identifiers) != 1 or any(not re.fullmatch(r'[a-f0-9]{12,64}', item) for item in identifiers):
+            raise UpdateError('未找到唯一的现有 websites 容器，不会创建容器或操作其他服务。')
+        for identifier in identifiers:
+            current = self.run([self.binary, 'inspect', '--format', '{{index .Config.Labels "com.docker.compose.service"}}|{{.State.Status}}', identifier])
+            if current != 'websites|running' and (require_running or current not in ('websites|restarting', 'websites|exited')):
+                raise UpdateError('websites 当前未运行，请先检查现有部署。')
+            mount = self.run([self.binary, 'inspect', '--format', '{{range .Mounts}}{{if eq .Destination "/app"}}{{.Type}}|{{.Source}}{{end}}{{end}}', identifier])
+            kind, separator, source = mount.partition('|')
+            if kind != 'bind' or not separator or Path(source).resolve() != self.root:
+                raise UpdateError('websites 的 /app 不是目标项目的绑定挂载，拒绝操作。')
+        self.identifiers = identifiers
+
+    def healthy(self, timeout=180):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            remaining = deadline - time.monotonic()
+            try:
+                for identifier in self.identifiers:
+                    self.run([self.binary, 'exec', '--workdir', '/app', identifier, 'node', 'deploy/health.mjs'], timeout=max(1, min(12, remaining)))
+                say('现有启动器和所有启用站点的健康检查通过。')
+                return
+            except UpdateError:
+                time.sleep(min(1, max(0, deadline - time.monotonic())))
+        raise UpdateError('重启后健康检查未在 %d 秒内通过。' % timeout)
+
+    def restart(self, timeout=180):
+        self.preflight(require_running=False)
+        say('仅重启现有 websites 服务并重建前端资源；会短暂中断。')
+        self.run(self.compose + ['restart', 'websites'], timeout=90)
+        self.healthy(timeout)
+
+
+def next_step(root, backup):
+    say('代码备份：' + str(backup))
+    say('恢复命令：python3 %s --project %s --rollback %s --restart' % (shlex.quote(str(Path(__file__).resolve())), shlex.quote(str(root)), shlex.quote(backup.name)))
+    say('说明：只恢复本次替换的代码；data、配置、账号及业务数据保持现状。')
+
+
+def apply(root, payload, docker=None, timeout=180):
+    unfinished(root)
+    changes = changed_files(root, payload)
+    if not changes:
+        say('批准清单的代码已是目标版本；未重复备份或替换。')
+        if docker:
+            docker.restart(timeout)
+        return
+    with project_lock(root):
+        unfinished(root)
+        changes = changed_files(root, payload)
+        if not changes:
+            say('代码已是目标版本。')
+            if docker:
+                docker.restart(timeout)
+            return
+        try:
+            backup, manifest = create_backup(root, changes, payload)
+        except BaseException:
+            say('完整备份尚未形成，目标代码尚未替换。请保留已生成的备份目录并检查权限或磁盘空间。')
+            raise
+        touched = False
+        restart_attempted = False
+        try:
+            state(backup, 'applying')
+            for item in manifest['files']:
+                current = file_info(root, item['path'])
+                if (current is None) != (not item['existed']) or (current is not None and current['sha256'] != item['originalSha256']):
+                    raise UpdateError('备份后代码发生变化，停止覆盖：' + item['path'])
+                touched = True
+                atomic_write(root, item['path'], payload[item['path']]['data'], item['mode'], item['uid'], item['gid'], create=True, code=True)
+                if file_info(root, item['path'])['sha256'] != item['installedSha256']:
+                    raise UpdateError('已写入代码校验失败：' + item['path'])
+            state(backup, 'refreshing' if docker else 'applied_no_restart')
+            if docker:
+                restart_attempted = True
+                docker.restart(timeout)
+            state(backup, 'applied' if docker else 'applied_no_restart')
+            say('代码更新完成；脚本未读取或替换配置、账号与业务数据。')
+            if not docker:
+                say('本次未重启。需激活新代码时，请按现有部署方式仅重启 websites。')
+            next_step(root, backup)
+        except BaseException as problem:
+            say('更新未完成：' + (str(problem) if isinstance(problem, UpdateError) else type(problem).__name__))
+            next_step(root, backup)
+            try:
+                verified = load_backup(root, backup, payload)
+                state(backup, 'recovering')
+                restore(root, backup, verified)
+                if docker and (restart_attempted or touched):
+                    docker.restart(timeout)
+                state(backup, 'rolled_back')
+                say('本次代码已自动恢复。' + ('恢复后的站点健康检查通过。' if docker else '未操作服务。'))
+            except BaseException as recovery:
+                try:
+                    state(backup, 'recovery_failed')
+                except Exception:
+                    pass
+                say('自动恢复未全部完成：' + (str(recovery) if isinstance(recovery, UpdateError) else type(recovery).__name__))
+                next_step(root, backup)
+            raise UpdateError('更新失败，请依据上方恢复状态与备份路径处理。') from problem
+
+
+def rollback(root, value, payload, docker=None, timeout=180):
+    backup = backup_path(root, value)
+    with project_lock(root):
+        manifest = load_backup(root, backup, payload)
+        try:
+            state(backup, 'recovering')
+            restore(root, backup, manifest)
+            if docker:
+                docker.restart(timeout)
+            state(backup, 'rolled_back')
+            say('指定代码备份已恢复。' + ('站点健康检查通过。' if docker else '未重启服务。'))
+            next_step(root, backup)
+        except BaseException:
+            state(backup, 'recovery_failed')
+            next_step(root, backup)
+            raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description='SRC 分队助手与新玩家问卷自评分更新：仅替换内置批准代码，保留 data 全目录及现有配置。')
+    parser.add_argument('--project', default='/opt/SRC-Web-IP', help='现有 3.18.18、3.18.19、3.18.20、3.18.21 或 3.18.22 项目根目录')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', '--dry-run', action='store_true', help='默认模式：只读校验，不创建锁、备份或写入文件')
+    mode.add_argument('--apply', action='store_true', help='应用已校验的内置代码')
+    mode.add_argument('--rollback', metavar='BACKUP', help='恢复本脚本生成的备份 ID 或绝对目录')
+    restart = parser.add_mutually_exclusive_group()
+    restart.add_argument('--restart', action='store_true', help='仅重启现有 Docker websites；启动器自动重建前端并检查所有启用站点')
+    restart.add_argument('--no-restart', action='store_true', help='明确仅操作代码，不操作服务')
+    parser.add_argument('--health-timeout', type=int, default=180, help='重启后健康检查等待秒数，30–600，默认 180')
+    args = parser.parse_args()
+    if not 30 <= args.health_timeout <= 600:
+        parser.error('--health-timeout 必须是 30–600 秒')
+    if (args.apply or args.rollback) and not (args.restart or args.no_restart):
+        parser.error('--apply/--rollback 必须明确选择 --restart 或 --no-restart')
+    if not (args.apply or args.rollback) and args.no_restart:
+        parser.error('--no-restart 只与 --apply/--rollback 一起使用')
+    root = project_root(args.project)
+    say('目标项目：' + str(root))
+    payload = load_payload()
+    preflight_tree(root)
+    for name in ALLOWED:
+        file_info(root, name)
+    docker = Docker(root) if args.restart else None
+    if docker:
+        docker.preflight(require_running=not bool(args.rollback))
+    if args.rollback:
+        rollback(root, args.rollback, payload, docker, args.health_timeout)
+    elif args.apply:
+        apply(root, payload, docker, args.health_timeout)
+    else:
+        unfinished(root)
+        changes = changed_files(root, payload)
+        say('只读校验通过：批准清单 %d 个文件，需更新 %d 个；未写入任何文件。' % (len(ALLOWED), len(changes)))
+        if docker:
+            say('Docker websites 服务与项目挂载核对通过；未重启。')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (UpdateError, OSError, ValueError) as error:
+        say('未完成：' + (str(error) if isinstance(error, UpdateError) else type(error).__name__))
+        sys.exit(1)

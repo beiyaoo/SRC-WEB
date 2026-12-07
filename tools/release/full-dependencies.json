@@ -1,0 +1,813 @@
+{
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "c564d203af34a364ec42841b2fd84cfab5a0a7c31e6b0e2f9a3420ca81e20bf5",
+      "size": 59944
+    },
+    {
+      "path": "dist/cjs/addressparser/index.d.ts",
+      "sha256": "92bc9aa28092a4fcc8abeff1808e8f17cd705fca4b1c87dd7d90746ddfa55a58",
+      "size": 1799
+    },
+    {
+      "path": "dist/cjs/addressparser/index.js",
+      "sha256": "3c6b5179d764e027a3d73549de0c34ded3031c24950bb5a01efaa3f2b3616d53",
+      "size": 27579
+    },
+    {
+      "path": "dist/cjs/base64/index.d.ts",
+      "sha256": "b853bdbad52021eb2456bb2bbf38a7a6b9b2b2f40ec93a7b7de181a74356a112",
+      "size": 1135
+    },
+    {
+      "path": "dist/cjs/base64/index.js",
+      "sha256": "98031ece8c0f5695d85439c9d06ea15fe78f9ab77d815eb6ca10704bf8688447",
+      "size": 3980
+    },
+    {
+      "path": "dist/cjs/dkim/index.d.ts",
+      "sha256": "3fc98e80672d4a80203a128e35695e2c0b42b03a47f7e79b2a3d0560f7b3932c",
+      "size": 2368
+    },
+    {
+      "path": "dist/cjs/dkim/index.js",
+      "sha256": "fddaf5574ad36662c84095ada5acc4458ac3ca45bcfb7221d8b0989baa86133a",
+      "size": 7812
+    },
+    {
+      "path": "dist/cjs/dkim/message-parser.d.ts",
+      "sha256": "04a9ee62a3dcd899b2e2e1297e004327a3319ae8d9753b4bd97b8ab3087754dc",
+      "size": 1809
+    },
+    {
+      "path": "dist/cjs/dkim/message-parser.js",
+      "sha256": "234ae3a54a7af604d486238120e416bf98e1a4d5d50eefd549e57c134f51760e",
+      "size": 5993
+    },
+    {
+      "path": "dist/cjs/dkim/relaxed-body.d.ts",
+      "sha256": "b2c91d70ac171b4c02fb017e48807d62b6146949d729f4f171b3606974fcd82a",
+      "size": 1486
+    },
+    {
+      "path": "dist/cjs/dkim/relaxed-body.js",
+      "sha256": "b5b72cf25e7483371cebfb5c9019ba3e7c084db64357bf031cd915526c1d8a47",
+      "size": 5690
+    },
+    {
+      "path": "dist/cjs/dkim/sign.d.ts",
+      "sha256": "f5c36979f0c67d37ebf20e20994991824dfb6d0ff221f819b328197b980147e3",
+      "size": 2011
+    },
+    {
+      "path": "dist/cjs/dkim/sign.js",
+      "sha256": "9903de9eeb10a757080583edecf6b00daa1423ca505df05b36106710fdbb41e9",
+      "size": 6297
+    },
+    {
+      "path": "dist/cjs/errors.d.ts",
+      "sha256": "0879a0607b80d500583a516a9d5e179d75afbd708007a887b2a48981609b0465",
+      "size": 4222
+    },
+    {
+      "path": "dist/cjs/errors.js",
+      "sha256": "2d1edaf8d45f6e498e201b63eb870e24c7228dc7061c47ce04e385c49d8eb5c2",
+      "size": 2873
+    },
+    {
+      "path": "dist/cjs/fetch/cookies.d.ts",
+      "sha256": "a30fc48cdb7af168cec51404585b4d16e0f3ea43e69b66dc4690086aef4a006f",
+      "size": 3287
+    },
+    {
+      "path": "dist/cjs/fetch/cookies.js",
+      "sha256": "88252eda28a550694ed051c83747c859cc4cb092d755e1cf05b35bee987ed092",
+      "size": 10482
+    },
+    {
+      "path": "dist/cjs/fetch/index.d.ts",
+      "sha256": "85b2906fc077792b57c4adb532a2ab41a17743dbd92224051400b5c988e6efd1",
+      "size": 2636
+    },
+    {
+      "path": "dist/cjs/fetch/index.js",
+      "sha256": "b1e9111bfab5a52944f5d44462c7acfec38dbb97c68c9697af74806d64598b5f",
+      "size": 15716
+    },
+    {
+      "path": "dist/cjs/json-transport/index.d.ts",
+      "sha256": "74f26db55abbaab0bc2b7e4a9de2a4dec51a515f08336dc80d69eedb21223a48",
+      "size": 2808
+    },
+    {
+      "path": "dist/cjs/json-transport/index.js",
+      "sha256": "50de723c957ac12f245ac4d4e978efac6adc455950514f24961de0023ce32822",
+      "size": 3964
+    },
+    {
+      "path": "dist/cjs/mail-composer/index.d.ts",
+      "sha256": "eea2ea059283e6eb5acb72d5f79b20c34559b7982b0eb244c980c82a2ce94e7d",
+      "size": 8470
+    },
+    {
+      "path": "dist/cjs/mail-composer/index.js",
+      "sha256": "78a6446d8510eb6d0338a78fb5611eb5fda0222758b9ef8a62ff0dfc3a766abd",
+      "size": 24942
+    },
+    {
+      "path": "dist/cjs/mailer/index.d.ts",
+      "sha256": "75d79ff13142ecdfc4d8bcec799fc18874553d551846b106f766279e6a7c5d6a",
+      "size": 11708
+    },
+    {
+      "path": "dist/cjs/mailer/index.js",
+      "sha256": "98b47927000794fffd435d90aba04589ae2517678dcd897e47afef106b2405e9",
+      "size": 17620
+    },
+    {
+      "path": "dist/cjs/mailer/mail-message.d.ts",
+      "sha256": "d472fb9d6943e42fe69d4bada5907e4638e9de3ecf770c718f1b001bf2c08fb9",
+      "size": 4693
+    },
+    {
+      "path": "dist/cjs/mailer/mail-message.js",
+      "sha256": "b7eaf347c2759d0b8a8852b564ea6908548ebb2ca61162663af327df6dcc6961",
+      "size": 16602
+    },
+    {
+      "path": "dist/cjs/mime-funcs/index.d.ts",
+      "sha256": "07889ffb19c7985d1a1a841557984b1aaa3014ac04b33df2b60fbb5c582f6996",
+      "size": 6762
+    },
+    {
+      "path": "dist/cjs/mime-funcs/index.js",
+      "sha256": "c996bb68fafd0688df0e39f2121ac075300b6da4d42a8bb9b2d8721550b013e9",
+      "size": 26910
+    },
+    {
+      "path": "dist/cjs/mime-funcs/mime-types.d.ts",
+      "sha256": "0e1d4d8eb8d382535e4dd02a8a1d230f418a94c752eebcc2e4487d8dced83b0f",
+      "size": 151
+    },
+    {
+      "path": "dist/cjs/mime-funcs/mime-types.js",
+      "sha256": "9d26680bae58c307e99cf16cd74e0d07c7d56683f5cb0d7d975be7d810a15ba5",
+      "size": 90272
+    },
+    {
+      "path": "dist/cjs/mime-node/index.d.ts",
+      "sha256": "08c50ff141c77778a3f0843cfdc58fde4947dfbd991b99bb24fccb66f0078a1f",
+      "size": 13041
+    },
+    {
+      "path": "dist/cjs/mime-node/index.js",
+      "sha256": "1b9c2de5778ed39d9b3e67899b8e22e74912216ad80915dd5566a28a48629738",
+      "size": 63133
+    },
+    {
+      "path": "dist/cjs/mime-node/last-newline.d.ts",
+      "sha256": "97f99d766b5a4d535e33341811e2789b8c6b1dfa0ebce0614c9a5d8ae575c334",
+      "size": 145
+    },
+    {
+      "path": "dist/cjs/mime-node/last-newline.js",
+      "sha256": "3835280f3fed476eb5b109407bfdc38fb46f19baf561ca68d3482dd316e5626f",
+      "size": 950
+    },
+    {
+      "path": "dist/cjs/mime-node/le-unix.d.ts",
+      "sha256": "f147fbd429b3856f5285848c78f44f0816a942fc4d8945d2c53c698cc7e43e8d",
+      "size": 252
+    },
+    {
+      "path": "dist/cjs/mime-node/le-unix.js",
+      "sha256": "31464bd9c69811690e00b79730e2dc937bdd72dd75fb0197d2435e79811ab707",
+      "size": 1123
+    },
+    {
+      "path": "dist/cjs/mime-node/le-windows.d.ts",
+      "sha256": "e6e75484ead0f14f87dac779e8db036ac8b41efd4bbf8da02d31b63fb55226a1",
+      "size": 300
+    },
+    {
+      "path": "dist/cjs/mime-node/le-windows.js",
+      "sha256": "e88c3044f1f7f5a8abdd7f84c8582b491b39ac5238e971604d001d47208d4a83",
+      "size": 1461
+    },
+    {
+      "path": "dist/cjs/nodemailer.d.ts",
+      "sha256": "535ac1300edb1d9f566858721daabb19f040c4bc137bbf4b531c00880c1b19ce",
+      "size": 6522
+    },
+    {
+      "path": "dist/cjs/nodemailer.js",
+      "sha256": "4bf2f73259545de1e4df476b5f8f43851a61f6dbc91f1f495836fc332ab7b1bb",
+      "size": 8684
+    },
+    {
+      "path": "dist/cjs/package-info.d.ts",
+      "sha256": "f541137928ac3eeaefa4de8ff4a719b42d25a4ea843f1815489dee79fd767611",
+      "size": 143
+    },
+    {
+      "path": "dist/cjs/package-info.js",
+      "sha256": "c863e89cee375937768b2e17cc8b9018b385222075d308ce81ef72669654663e",
+      "size": 314
+    },
+    {
+      "path": "dist/cjs/package.json",
+      "sha256": "3d04369a44dc75f6a70dfc51080beb357eb39b395a2db0b6557ce8b9900ceec4",
+      "size": 27
+    },
+    {
+      "path": "dist/cjs/punycode/index.d.ts",
+      "sha256": "8fb85424b89b8806b1a438601357219963ec33e1fe75a2bb68361346661f9568",
+      "size": 2724
+    },
+    {
+      "path": "dist/cjs/punycode/index.js",
+      "sha256": "66bb2414ac156a1aa3462fa78168e95d35edc0cd7387592e833064712eef9ab2",
+      "size": 15184
+    },
+    {
+      "path": "dist/cjs/qp/index.d.ts",
+      "sha256": "9de5cc2597eec9520d20d4de6ab6c79a7bb0e40c2ddd7e6df8af128d834b5a93",
+      "size": 1161
+    },
+    {
+      "path": "dist/cjs/qp/index.js",
+      "sha256": "59219fbc222e6206db22cb3e1dbe16730fc7564b48fef4ed3b9a05bea54a0aef",
+      "size": 7116
+    },
+    {
+      "path": "dist/cjs/sendmail-transport/index.d.ts",
+      "sha256": "7adbb45ee988847c8e213d8a1add237284d0ec0d45e4584d5098c869a4658a7c",
+      "size": 2795
+    },
+    {
+      "path": "dist/cjs/sendmail-transport/index.js",
+      "sha256": "bcce774e25d95a720e6aaa73c498b7089acf821248eb838978b8d0c195d2418e",
+      "size": 8690
+    },
+    {
+      "path": "dist/cjs/ses-transport/index.d.ts",
+      "sha256": "3522c34fc840cad8d3fbfba9905cc51bd2382a51ec76da2f9fda6d60f0554b5e",
+      "size": 4456
+    },
+    {
+      "path": "dist/cjs/ses-transport/index.js",
+      "sha256": "1e921428a073d97518c3140b813c78e250b6d4915669ef34e177a6757a73e070",
+      "size": 10519
+    },
+    {
+      "path": "dist/cjs/shared/index.d.ts",
+      "sha256": "e9589b15923b6579699c45213cd9f18a27e502e394f5fb6fff31016e5fe5a5a2",
+      "size": 8945
+    },
+    {
+      "path": "dist/cjs/shared/index.js",
+      "sha256": "e2954e58b2a1dfe41c051eb7a8df6e67f03433e4e99968865e022f4c17f23f1e",
+      "size": 25522
+    },
+    {
+      "path": "dist/cjs/shared/objects.d.ts",
+      "sha256": "da93ecb33e0b7e915f43ba741189b83587ed0a4810a141985255acf9c001f9a8",
+      "size": 1175
+    },
+    {
+      "path": "dist/cjs/shared/objects.js",
+      "sha256": "64ca71908c7a1dc0390d75a2746e8bd53b100e3c2fdd56bb2041962d7d78e3ec",
+      "size": 1912
+    },
+    {
+      "path": "dist/cjs/shared/url.d.ts",
+      "sha256": "e28dee2f44d0af199e4afeba607e02f810db0807ab72f44a72263123657b71aa",
+      "size": 746
+    },
+    {
+      "path": "dist/cjs/shared/url.js",
+      "sha256": "a67371f5b3c6c5c8e9a5c19ddcf5d83227c57205d911fdf504ea80073bd640fd",
+      "size": 12485
+    },
+    {
+      "path": "dist/cjs/smtp-connection/data-stream.d.ts",
+      "sha256": "bd257859d8fb6f5acb693ac7b1e31103fbb7a0c22057a300c22b6160eaa3ad3d",
+      "size": 473
+    },
+    {
+      "path": "dist/cjs/smtp-connection/data-stream.js",
+      "sha256": "d3e3eb5a51b54beb87a488acee5bed5bc3298a8f31985e115777a2f4844442be",
+      "size": 3199
+    },
+    {
+      "path": "dist/cjs/smtp-connection/http-proxy-client.d.ts",
+      "sha256": "7e1f5d3029fd3e1515ec5fd87af74345a6439eeb7ebf16b73a33769180b77c87",
+      "size": 1748
+    },
+    {
+      "path": "dist/cjs/smtp-connection/http-proxy-client.js",
+      "sha256": "fcbe4d3b2376b0f51899953b41d3ef0aaeb317199106c500c53398a9b1b5cb2d",
+      "size": 7117
+    },
+    {
+      "path": "dist/cjs/smtp-connection/index.d.ts",
+      "sha256": "379fbe73cbddc1a912514343ffc325a07e284f9e89f999a4ae29e9115f5a27cd",
+      "size": 17664
+    },
+    {
+      "path": "dist/cjs/smtp-connection/index.js",
+      "sha256": "0920aee450365ca43644b4f44195e2c60e0ef79f7f1bd0ec2035979c1a32c501",
+      "size": 74428
+    },
+    {
+      "path": "dist/cjs/smtp-pool/index.d.ts",
+      "sha256": "5f0270a731f9ed4380c0669da35c08f92db3a0f85835a5051e81598deec0a59f",
+      "size": 4860
+    },
+    {
+      "path": "dist/cjs/smtp-pool/index.js",
+      "sha256": "912c87b12f9974e6a0cf88894bf96ac040c7829da231d715cf02cecc3521fd41",
+      "size": 20139
+    },
+    {
+      "path": "dist/cjs/smtp-pool/pool-resource.d.ts",
+      "sha256": "04ae5d7a4bde590da5a0bef4cc10c4a684736bb7a47e6702e8a1dfd86da2872e",
+      "size": 2004
+    },
+    {
+      "path": "dist/cjs/smtp-pool/pool-resource.js",
+      "sha256": "e606a19aa0f1152e71acea6c75dc8e8b4449e327eb9b48d61483707e9e1fecd0",
+      "size": 10288
+    },
+    {
+      "path": "dist/cjs/smtp-transport/index.d.ts",
+      "sha256": "6e3c66bd7a7e15c95639fce44f221562f80fef7e8de87f35a1fb3f60e08c4bc2",
+      "size": 6755
+    },
+    {
+      "path": "dist/cjs/smtp-transport/index.js",
+      "sha256": "6ec6942ce184ce9725926a429bd032100c1e1303605224459edb6f498ccd203c",
+      "size": 15431
+    },
+    {
+      "path": "dist/cjs/stream-transport/index.d.ts",
+      "sha256": "0e1fb67b7c219be6e718e1c8f4ed2575b0fd01ef7ac50e68e325a43a5db5be00",
+      "size": 2637
+    },
+    {
+      "path": "dist/cjs/stream-transport/index.js",
+      "sha256": "8588c137f23ac1f86d3dfe06b850431a98e81496b3611fe545df7e4dac7f4284",
+      "size": 5922
+    },
+    {
+      "path": "dist/cjs/well-known/index.d.ts",
+      "sha256": "9b0ebfade7f6a61c37bb5d70589076f0f19ddc15a0955ce7bf5a4a37ff2f900e",
+      "size": 1398
+    },
+    {
+      "path": "dist/cjs/well-known/index.js",
+      "sha256": "d3a02c4868d1260d7ed8a9c0729395db33f9364614dfb483db3089ca2419a669",
+      "size": 1521
+    },
+    {
+      "path": "dist/cjs/well-known/services.d.ts",
+      "sha256": "0ad3629089aa672b73fee1304a33f7ea38581b448a9d5144eae77cfa209eae26",
+      "size": 137
+    },
+    {
+      "path": "dist/cjs/well-known/services.js",
+      "sha256": "0ede89668358524705a0c5303682b9373f903d38384adb2b513bc9f35639748b",
+      "size": 16929
+    },
+    {
+      "path": "dist/cjs/xoauth2/index.d.ts",
+      "sha256": "068c661061d03a5069477bd02124adea3f589bf99db9a79df2863c219febf95d",
+      "size": 8842
+    },
+    {
+      "path": "dist/cjs/xoauth2/index.js",
+      "sha256": "83d80e0d1497554346855796f707d9a1286430a2a783079f7eade278ab4e900c",
+      "size": 17953
+    },
+    {
+      "path": "dist/esm/addressparser/index.d.ts",
+      "sha256": "92bc9aa28092a4fcc8abeff1808e8f17cd705fca4b1c87dd7d90746ddfa55a58",
+      "size": 1799
+    },
+    {
+      "path": "dist/esm/addressparser/index.js",
+      "sha256": "43bc410d286ba003cb72610ac3c5736898d4c0b0131997c553d87af685f0eef9",
+      "size": 27332
+    },
+    {
+      "path": "dist/esm/base64/index.d.ts",
+      "sha256": "b853bdbad52021eb2456bb2bbf38a7a6b9b2b2f40ec93a7b7de181a74356a112",
+      "size": 1135
+    },
+    {
+      "path": "dist/esm/base64/index.js",
+      "sha256": "eabada8a65515832a9c4a1e958cb91278574f2c70db8c400742c63bd04c04252",
+      "size": 3806
+    },
+    {
+      "path": "dist/esm/dkim/index.d.ts",
+      "sha256": "3fc98e80672d4a80203a128e35695e2c0b42b03a47f7e79b2a3d0560f7b3932c",
+      "size": 2368
+    },
+    {
+      "path": "dist/esm/dkim/index.js",
+      "sha256": "aa52f68741253b127857f27068271a424fe7f86b0d387f164b01e45213ae54ac",
+      "size": 7052
+    },
+    {
+      "path": "dist/esm/dkim/message-parser.d.ts",
+      "sha256": "04a9ee62a3dcd899b2e2e1297e004327a3319ae8d9753b4bd97b8ab3087754dc",
+      "size": 1809
+    },
+    {
+      "path": "dist/esm/dkim/message-parser.js",
+      "sha256": "5cafd356371468b6811b5c085fbf9daf71995649ca8af0cbd1d91160aa42f248",
+      "size": 5727
+    },
+    {
+      "path": "dist/esm/dkim/relaxed-body.d.ts",
+      "sha256": "b2c91d70ac171b4c02fb017e48807d62b6146949d729f4f171b3606974fcd82a",
+      "size": 1486
+    },
+    {
+      "path": "dist/esm/dkim/relaxed-body.js",
+      "sha256": "9c6329dd8ff0b4e6ab4bb473cc49971e4bfa9e52629d6238fbf8cbd2dc84e780",
+      "size": 5241
+    },
+    {
+      "path": "dist/esm/dkim/sign.d.ts",
+      "sha256": "f5c36979f0c67d37ebf20e20994991824dfb6d0ff221f819b328197b980147e3",
+      "size": 2011
+    },
+    {
+      "path": "dist/esm/dkim/sign.js",
+      "sha256": "d018f513fd5da2673af85953fead86bc60f193c670781cbb3d8a47871fb91a4d",
+      "size": 4480
+    },
+    {
+      "path": "dist/esm/errors.d.ts",
+      "sha256": "0879a0607b80d500583a516a9d5e179d75afbd708007a887b2a48981609b0465",
+      "size": 4222
+    },
+    {
+      "path": "dist/esm/errors.js",
+      "sha256": "5a5205c782778368531c4d2c5b5e2409adaaa6b71df40ea906b7cc54bcc4a212",
+      "size": 2465
+    },
+    {
+      "path": "dist/esm/fetch/cookies.d.ts",
+      "sha256": "a30fc48cdb7af168cec51404585b4d16e0f3ea43e69b66dc4690086aef4a006f",
+      "size": 3287
+    },
+    {
+      "path": "dist/esm/fetch/cookies.js",
+      "sha256": "6aeb1ee7d88aeade1b87be02bf52c7306ed4c2bf7abf521480774f3b23f9a6c4",
+      "size": 8679
+    },
+    {
+      "path": "dist/esm/fetch/index.d.ts",
+      "sha256": "85b2906fc077792b57c4adb532a2ab41a17743dbd92224051400b5c988e6efd1",
+      "size": 2636
+    },
+    {
+      "path": "dist/esm/fetch/index.js",
+      "sha256": "61ce9bd2d855525587de1bd1e0c4948aa8dd1c6501b8f24d278641186ec5e750",
+      "size": 13662
+    },
+    {
+      "path": "dist/esm/json-transport/index.d.ts",
+      "sha256": "74f26db55abbaab0bc2b7e4a9de2a4dec51a515f08336dc80d69eedb21223a48",
+      "size": 2808
+    },
+    {
+      "path": "dist/esm/json-transport/index.js",
+      "sha256": "094e489c433477accd9aa9aa0a38dddacd6d28bc1ab5c34f6de50f4770ce0dec",
+      "size": 2330
+    },
+    {
+      "path": "dist/esm/mail-composer/index.d.ts",
+      "sha256": "eea2ea059283e6eb5acb72d5f79b20c34559b7982b0eb244c980c82a2ce94e7d",
+      "size": 8470
+    },
+    {
+      "path": "dist/esm/mail-composer/index.js",
+      "sha256": "7132badc3fb58604734db79e39ee6aca06d724c515de2e9bdbd76d4324b9614d",
+      "size": 23075
+    },
+    {
+      "path": "dist/esm/mailer/index.d.ts",
+      "sha256": "75d79ff13142ecdfc4d8bcec799fc18874553d551846b106f766279e6a7c5d6a",
+      "size": 11708
+    },
+    {
+      "path": "dist/esm/mailer/index.js",
+      "sha256": "92369c9e0d6c94f291b37ef0c039a159090ef6d152d819c53eb279951efeca58",
+      "size": 15440
+    },
+    {
+      "path": "dist/esm/mailer/mail-message.d.ts",
+      "sha256": "d472fb9d6943e42fe69d4bada5907e4638e9de3ecf770c718f1b001bf2c08fb9",
+      "size": 4693
+    },
+    {
+      "path": "dist/esm/mailer/mail-message.js",
+      "sha256": "009467611a2f6b78c2f2da7398e682508172ce5f01303d072c121aa6a4fa3eea",
+      "size": 14782
+    },
+    {
+      "path": "dist/esm/mime-funcs/index.d.ts",
+      "sha256": "07889ffb19c7985d1a1a841557984b1aaa3014ac04b33df2b60fbb5c582f6996",
+      "size": 6762
+    },
+    {
+      "path": "dist/esm/mime-funcs/index.js",
+      "sha256": "e393817946622272c812ebc77af09b34886f126bccbc25a697cb888351276980",
+      "size": 24891
+    },
+    {
+      "path": "dist/esm/mime-funcs/mime-types.d.ts",
+      "sha256": "0e1d4d8eb8d382535e4dd02a8a1d230f418a94c752eebcc2e4487d8dced83b0f",
+      "size": 151
+    },
+    {
+      "path": "dist/esm/mime-funcs/mime-types.js",
+      "sha256": "8d657655a29723d357d25a657cf4fdc759003c9351c55280f4a38957e3485eea",
+      "size": 89942
+    },
+    {
+      "path": "dist/esm/mime-node/index.d.ts",
+      "sha256": "08c50ff141c77778a3f0843cfdc58fde4947dfbd991b99bb24fccb66f0078a1f",
+      "size": 13041
+    },
+    {
+      "path": "dist/esm/mime-node/index.js",
+      "sha256": "dff001b2560db53a3180f7fc5e941667cd0c121fdc5d5fc112f2269999b82752",
+      "size": 60876
+    },
+    {
+      "path": "dist/esm/mime-node/last-newline.d.ts",
+      "sha256": "97f99d766b5a4d535e33341811e2789b8c6b1dfa0ebce0614c9a5d8ae575c334",
+      "size": 145
+    },
+    {
+      "path": "dist/esm/mime-node/last-newline.js",
+      "sha256": "51def41ae98d82bc95dfb2a899f4d95200b295bbc461f5d78999a9656855dab5",
+      "size": 671
+    },
+    {
+      "path": "dist/esm/mime-node/le-unix.d.ts",
+      "sha256": "f147fbd429b3856f5285848c78f44f0816a942fc4d8945d2c53c698cc7e43e8d",
+      "size": 252
+    },
+    {
+      "path": "dist/esm/mime-node/le-unix.js",
+      "sha256": "4a4e91b9f41993363c78a2fbd453fed6f3d6b9a44985674fbca80c01e4db31d2",
+      "size": 849
+    },
+    {
+      "path": "dist/esm/mime-node/le-windows.d.ts",
+      "sha256": "e6e75484ead0f14f87dac779e8db036ac8b41efd4bbf8da02d31b63fb55226a1",
+      "size": 300
+    },
+    {
+      "path": "dist/esm/mime-node/le-windows.js",
+      "sha256": "114717979dc15b15f83534833c431b27868861e1b609d0d6694f8fdaee2d45c9",
+      "size": 1184
+    },
+    {
+      "path": "dist/esm/nodemailer.d.ts",
+      "sha256": "535ac1300edb1d9f566858721daabb19f040c4bc137bbf4b531c00880c1b19ce",
+      "size": 6522
+    },
+    {
+      "path": "dist/esm/nodemailer.js",
+      "sha256": "80dd57ba17a26d31fae7ba26be5dab3d8d2c70cc37b3f0d4aaacc202529c716a",
+      "size": 6603
+    },
+    {
+      "path": "dist/esm/package-info.d.ts",
+      "sha256": "f541137928ac3eeaefa4de8ff4a719b42d25a4ea843f1815489dee79fd767611",
+      "size": 143
+    },
+    {
+      "path": "dist/esm/package-info.js",
+      "sha256": "97fde4725cdb10ad84abc61848cd2110e5e1f0196ceafc78d84800c969b0e709",
+      "size": 192
+    },
+    {
+      "path": "dist/esm/package.json",
+      "sha256": "c366c8924e786646a7e69185092cddccd3953667e8476f584ebbcc548b632690",
+      "size": 25
+    },
+    {
+      "path": "dist/esm/punycode/index.d.ts",
+      "sha256": "8fb85424b89b8806b1a438601357219963ec33e1fe75a2bb68361346661f9568",
+      "size": 2724
+    },
+    {
+      "path": "dist/esm/punycode/index.js",
+      "sha256": "6532c6f1cbb646087c2fd53bc51daf15e64f15e2dcf1b53f8109cb0c62d66e59",
+      "size": 14943
+    },
+    {
+      "path": "dist/esm/qp/index.d.ts",
+      "sha256": "9de5cc2597eec9520d20d4de6ab6c79a7bb0e40c2ddd7e6df8af128d834b5a93",
+      "size": 1161
+    },
+    {
+      "path": "dist/esm/qp/index.js",
+      "sha256": "f242d1e88e73ec2b442e7c395b783940ddc011610487ec3db60b0f5d754b7da9",
+      "size": 6942
+    },
+    {
+      "path": "dist/esm/sendmail-transport/index.d.ts",
+      "sha256": "7adbb45ee988847c8e213d8a1add237284d0ec0d45e4584d5098c869a4658a7c",
+      "size": 2795
+    },
+    {
+      "path": "dist/esm/sendmail-transport/index.js",
+      "sha256": "31bf49ee3b1036f816c440382039c9f0026e0aca8daef39c2fdfdeeb6bdd86be",
+      "size": 6782
+    },
+    {
+      "path": "dist/esm/ses-transport/index.d.ts",
+      "sha256": "3522c34fc840cad8d3fbfba9905cc51bd2382a51ec76da2f9fda6d60f0554b5e",
+      "size": 4456
+    },
+    {
+      "path": "dist/esm/ses-transport/index.js",
+      "sha256": "dc0bdd68965e9cf7494a3eff5992fc5f825e1d0b0842684f621108fd6a98f150",
+      "size": 8624
+    },
+    {
+      "path": "dist/esm/shared/index.d.ts",
+      "sha256": "e9589b15923b6579699c45213cd9f18a27e502e394f5fb6fff31016e5fe5a5a2",
+      "size": 8945
+    },
+    {
+      "path": "dist/esm/shared/index.js",
+      "sha256": "6d15ad119b212d384d5164aaa01f70cf24937563fb18ec05e0c20c3cd98317e5",
+      "size": 22527
+    },
+    {
+      "path": "dist/esm/shared/objects.d.ts",
+      "sha256": "da93ecb33e0b7e915f43ba741189b83587ed0a4810a141985255acf9c001f9a8",
+      "size": 1175
+    },
+    {
+      "path": "dist/esm/shared/objects.js",
+      "sha256": "c9b2591c189c9b37c428eb10fd7176639279f8bb2d6835f86acf4436ba6de145",
+      "size": 1717
+    },
+    {
+      "path": "dist/esm/shared/url.d.ts",
+      "sha256": "e28dee2f44d0af199e4afeba607e02f810db0807ab72f44a72263123657b71aa",
+      "size": 746
+    },
+    {
+      "path": "dist/esm/shared/url.js",
+      "sha256": "94694153a5ff237d4840da7064c2ee875773cfb29b349f5fdeaec3c57efd838a",
+      "size": 10712
+    },
+    {
+      "path": "dist/esm/smtp-connection/data-stream.d.ts",
+      "sha256": "bd257859d8fb6f5acb693ac7b1e31103fbb7a0c22057a300c22b6160eaa3ad3d",
+      "size": 473
+    },
+    {
+      "path": "dist/esm/smtp-connection/data-stream.js",
+      "sha256": "ce7e4b11b24018cf180f8a3fb710f6423eb64b517f915295855e4fd387db53a0",
+      "size": 2921
+    },
+    {
+      "path": "dist/esm/smtp-connection/http-proxy-client.d.ts",
+      "sha256": "7e1f5d3029fd3e1515ec5fd87af74345a6439eeb7ebf16b73a33769180b77c87",
+      "size": 1748
+    },
+    {
+      "path": "dist/esm/smtp-connection/http-proxy-client.js",
+      "sha256": "a7dcfca11bcf39784b7066e43f12bee2ae4a61e88350e8cb599c5301484619de",
+      "size": 5226
+    },
+    {
+      "path": "dist/esm/smtp-connection/index.d.ts",
+      "sha256": "379fbe73cbddc1a912514343ffc325a07e284f9e89f999a4ae29e9115f5a27cd",
+      "size": 17664
+    },
+    {
+      "path": "dist/esm/smtp-connection/index.js",
+      "sha256": "c7cbb668b7bddde83fbcadf57fc77762ce711533f99432eee75176c584080363",
+      "size": 72345
+    },
+    {
+      "path": "dist/esm/smtp-pool/index.d.ts",
+      "sha256": "5f0270a731f9ed4380c0669da35c08f92db3a0f85835a5051e81598deec0a59f",
+      "size": 4860
+    },
+    {
+      "path": "dist/esm/smtp-pool/index.js",
+      "sha256": "f2e83399d0cc2fda619be7110076eba2fd56039a3ca2272882b80bdd76bf3364",
+      "size": 18221
+    },
+    {
+      "path": "dist/esm/smtp-pool/pool-resource.d.ts",
+      "sha256": "04ae5d7a4bde590da5a0bef4cc10c4a684736bb7a47e6702e8a1dfd86da2872e",
+      "size": 2004
+    },
+    {
+      "path": "dist/esm/smtp-pool/pool-resource.js",
+      "sha256": "d6f3778c12fe9260b4a89eee241bbb0e4a958cf74a2f882f900990c7f4f1ae64",
+      "size": 8420
+    },
+    {
+      "path": "dist/esm/smtp-transport/index.d.ts",
+      "sha256": "6e3c66bd7a7e15c95639fce44f221562f80fef7e8de87f35a1fb3f60e08c4bc2",
+      "size": 6755
+    },
+    {
+      "path": "dist/esm/smtp-transport/index.js",
+      "sha256": "7914db78c4fe23246d7ec31cb6a7d2f2cad283a5a1c497aa7418096198baa19c",
+      "size": 13529
+    },
+    {
+      "path": "dist/esm/stream-transport/index.d.ts",
+      "sha256": "0e1fb67b7c219be6e718e1c8f4ed2575b0fd01ef7ac50e68e325a43a5db5be00",
+      "size": 2637
+    },
+    {
+      "path": "dist/esm/stream-transport/index.js",
+      "sha256": "0b92091a08aa5eb4a6fccbb048c11aed97769e869b5b53fffa51e6cca7518927",
+      "size": 4065
+    },
+    {
+      "path": "dist/esm/well-known/index.d.ts",
+      "sha256": "9b0ebfade7f6a61c37bb5d70589076f0f19ddc15a0955ce7bf5a4a37ff2f900e",
+      "size": 1398
+    },
+    {
+      "path": "dist/esm/well-known/index.js",
+      "sha256": "f8650526ad95f67315e60daf3408c0de633667c46b0a3db11d363b87bd94c1d4",
+      "size": 1229
+    },
+    {
+      "path": "dist/esm/well-known/services.d.ts",
+      "sha256": "0ad3629089aa672b73fee1304a33f7ea38581b448a9d5144eae77cfa209eae26",
+      "size": 137
+    },
+    {
+      "path": "dist/esm/well-known/services.js",
+      "sha256": "44f35de46e51444fef4bf93eb386a711c1bb2ad6a80ad1426d525c3fb45f6c72",
+      "size": 16830
+    },
+    {
+      "path": "dist/esm/xoauth2/index.d.ts",
+      "sha256": "068c661061d03a5069477bd02124adea3f589bf99db9a79df2863c219febf95d",
+      "size": 8842
+    },
+    {
+      "path": "dist/esm/xoauth2/index.js",
+      "sha256": "3eb2a4fcea4f16fd16ddc6919dbf7113a5b8cfdf13b4eb7a33c49e7d03270e07",
+      "size": 16073
+    },
+    {
+      "path": "dist/well-known/services.json",
+      "sha256": "7958c32140aa600130d09736154ead7fe2affdf7cc3025c52dc06b6457d2e553",
+      "size": 15490
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "4f814dcacd2da618d62829ea1f6238701cf421f18a6b36c91c5d8212245e2c78",
+      "size": 935
+    },
+    {
+      "path": "package.json",
+      "sha256": "82af93559249d728eda73d76e674d903e9b6b6343b4cad75916e3056c426277f",
+      "size": 6301
+    },
+    {
+      "path": "README.md",
+      "sha256": "196a69b2b6c19cfdb200c47216471709d7f953a0ca3f7bdf476515b0f76a5a85",
+      "size": 6815
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "74c574b1858b521f270e98f71c395eb68a9329c83915c9b7d24b0ad37114a28b",
+      "size": 2731
+    },
+    {
+      "path": "SECURITY.txt",
+      "sha256": "2a1f66431b09276f3c88d7b3724fba181e94cbd6cd0073b7a69d7e908572e8d5",
+      "size": 1044
+    }
+  ],
+  "format": 1,
+  "integrity": "sha512-/c4P7U7aGpiNu2Rl08q525q2zECkUpSaf2zQPgIStCcAjHAkkQQKwD4sTyi3l91mGcLQrKzL1syXPHymo+Ogtw==",
+  "package": "nodemailer",
+  "version": "10.0.11"
+}

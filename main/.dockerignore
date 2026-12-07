@@ -1,0 +1,11 @@
+node_modules
+.git
+.ref
+.codex
+.agents
+release
+config
+data
+*.log
+*.zip
+2026-08-14_19.17.53.png

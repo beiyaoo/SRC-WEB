@@ -1,0 +1,34 @@
+[
+  {
+    "title": "SRC 简介",
+    "body": "SRC（Super Rabbit Competition —— 超级兔子联赛）是由Minecraft爱好者自发筹办的原创小游戏联赛。\n\n我们不追求紧张刺激的对抗，而是专注于设计娱乐性、趣味性、门槛相对友好的原创MC小游戏。在这里，普通玩家也能收获乐趣，大家以游戏为纽带，友好交流、互相认识。 ",
+    "url": "/pages/introduction/",
+    "icon": "/assets/stadium/orange.png",
+    "image": "",
+    "loopVideo": ""
+  },
+  {
+    "title": "参赛须知",
+    "body": "完成报名即代表你已阅读、理解并同意以下全部要求。\n\n赛前环境、赛中对局、赛后事项与违规处罚，请在参赛前完整阅读。",
+    "url": "/notices/rules/",
+    "icon": "/assets/stadium/green.png",
+    "image": "",
+    "loopVideo": ""
+  },
+  {
+    "title": "关于报名",
+    "body": "唯一官方报名渠道：本官网的报名页面\n\n提交报名不等于直接入选！填写意向队友不等于一定会与其组队！部分届次可能由于平衡性等问题，存在筛选、拆分环节，请大家多多理解，并留意后续通知。",
+    "url": "/notices/registration/",
+    "icon": "/assets/stadium/cyan.png",
+    "image": "",
+    "loopVideo": ""
+  },
+  {
+    "title": "游戏规则",
+    "body": "SRC每一届都会包含多款原创设计的Minecraft小游戏，其大致分类可以涵盖PVP、移动、团队等。\n\n每一个具体的小游戏拥有独立目标、计分方式与胜负逻辑。",
+    "url": "/games/",
+    "icon": "/assets/stadium/blue.png",
+    "image": "",
+    "loopVideo": ""
+  }
+]

@@ -1,0 +1,110 @@
+'use strict';
+const fs=require('fs'),path=require('path'),os=require('os'),assert=require('assert/strict'),{spawn}=require('child_process');
+const {connect,waitForDevtools}=require('./screenshot');const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ const state=fs.mkdtempSync(path.join(os.tmpdir(),'src-scroll-'));fs.mkdirSync(path.join(state,'config'));fs.mkdirSync(path.join(state,'data'));
+ const cfg=JSON.parse(fs.readFileSync(path.join(__dirname,'../config/site.json'),'utf8'));
+ cfg.leagues=[{id:'test',name:'测试新联赛',startsAt:'2030-10-17T19:00:00+08:00',registration:{}}];
+ cfg.champions={main:Array.from({length:3},(_,i)=>({season:'正赛 '+(i+1),players:Array.from({length:3},()=>({id:'',skin:'/assets/default-player-skin.png',pose:'idle'}))})),fun:Array.from({length:2},(_,i)=>({season:'B '+(i+1),players:[]}))};
+ fs.writeFileSync(path.join(state,'config/site.json'),JSON.stringify(cfg));
+ const port=6200+Math.floor(Math.random()*60),base='http://127.0.0.1:'+port;
+ const server=spawn(process.execPath,[path.join(__dirname,'../server.js')],{env:{...process.env,SRC_STATE_DIR:state,HOST:'127.0.0.1',PORT:String(port)},stdio:'ignore',windowsHide:true});
+ let browser,client,checks=0;const check=(value,label)=>{assert.ok(value,label);checks++;console.log('✓ '+label);};
+ try{
+  for(let i=0;i<80;i++){try{if((await fetch(base+'/api/health')).ok)break;}catch{}await wait(100);}
+  const cdp=9300+Math.floor(Math.random()*80);browser=spawn('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',['--headless=new','--disable-gpu','--enable-unsafe-swiftshader','--no-sandbox','--no-first-run','--hide-scrollbars','--remote-debugging-port='+cdp,'--user-data-dir='+path.join(state,'edge'),'about:blank'],{stdio:'ignore',windowsHide:true});
+  await waitForDevtools(cdp);const target=await(await fetch(`http://127.0.0.1:${cdp}/json/new?about:blank`,{method:'PUT'})).json();client=await connect(target.webSocketDebuggerUrl);
+  await client.send('Page.enable');await client.send('Runtime.enable');
+  const errors=[];client.on(m=>{if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);});
+  const evaluate=async expression=>{const r=await client.send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+  const until=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await wait(100);}throw Error('等待超时 '+expression);};
+  const shot=async name=>fs.writeFileSync(path.join(__dirname,'../.ref/'+name+'.png'),Buffer.from((await client.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  const wheel=(x,y,deltaY,deltaX=0)=>client.send('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX,deltaY});
+  const offset=id=>evaluate(`(()=>{const n=document.getElementById('${id}');return Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,n.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(n).scrollMarginTop)))})()`);
+  await client.send('Emulation.setDeviceMetricsOverride',{width:1363,height:871,deviceScaleFactor:1,mobile:false});
+  await client.send('Page.navigate',{url:base+'/'});await until('document.readyState==="complete" && document.querySelectorAll(".champion-season-rail button").length===5');await wait(800);
+  check(await evaluate('scrollY===0'),'首页加载不主动移动页面');
+  check(await evaluate('(()=>{const n=document.getElementById("topbar"),r=n.getBoundingClientRect(),s=getComputedStyle(n);return s.position==="relative"&&s.borderRadius==="0px"&&r.left===0&&Math.abs(r.right-innerWidth)<2&&document.getElementById("home").getBoundingClientRect().top>=r.bottom-2&&getComputedStyle(document.getElementById("section-nav")).visibility==="visible"})()'),'页眉通栏布局，首屏直接展示导航菜单');
+  check(await evaluate('parseFloat(getComputedStyle(document.querySelector(".hero-title")).fontSize)>parseFloat(getComputedStyle(document.getElementById("tagline")).fontSize)*2'),'联赛大标题与简介层级分明');
+  check(await evaluate('(()=>{const r=document.getElementById("btn-register").getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)<3})()'),'报名按钮位于页面中心线');
+  check(await evaluate('document.querySelectorAll("#home-games-marquee .marquee-row").length===3 && !document.querySelector(".marquee-category-heading")'),'游戏恢复三行滚动且不显示类别标题');
+  check(await evaluate('(()=>{const a=document.querySelector("#schedule").getBoundingClientRect(),b=document.querySelector(".countdown-numbers").getBoundingClientRect(),d=document.querySelector("#countdown-days").getBoundingClientRect(),t=document.querySelector("#countdown-timer").getBoundingClientRect();return a.bottom<b.top && t.left>d.right && Math.abs((b.left+b.right)/2-innerWidth/2)<3})()'),'赛程在上方，倒计时横向居中');
+  check(await evaluate('document.querySelectorAll("[data-scroll-section]").length===6 && [...document.querySelectorAll("[data-scroll-section]")].every(n=>n.querySelector(".home-reveal"))'),'各内容板块与页尾都有滚动入场动效');
+  if(process.env.DEBUG_SCROLL)await evaluate('window.scrollTrace=[];window.addEventListener("wheel",e=>window.scrollTrace.push({time:performance.now(),delta:e.deltaY,y:scrollY,prevented:e.defaultPrevented}),{passive:true})');
+  await shot('horizontal-countdown');
+  await wheel(680,650,60);await wait(900);
+  check(await evaluate('scrollY>0 && scrollY<300 && !document.documentElement.classList.contains("is-section-snapping")'),'首屏轻推滚轮只做普通滚动，不被吸附带走');
+  await evaluate('scrollTo({top:0,behavior:"instant"})');await wait(250);
+  await wheel(680,650,100);await wait(60);await wheel(680,650,100);await wait(180);
+  check(await evaluate('scrollY>0 && document.documentElement.classList.contains("is-section-snapping")'),'吸附过程中平滑移动而非瞬间跳转');
+   
+  for(let i=0;i<22;i++){await wheel(40,500,Math.max(.5,45-i*2));await wait(45);}
+  await wait(190);
+  if(process.env.DEBUG_SCROLL)console.log({trace:await evaluate('window.scrollTrace'),actual:await evaluate('scrollY'),target:await offset('event-flow')});
+  check(Math.abs(await evaluate('scrollY')-await offset('event-flow'))<4,'主界面下滑平滑吸附活动流程');
+  check(await evaluate('document.getElementById("topbar").getBoundingClientRect().bottom<=0 && Math.abs(document.getElementById("event-flow").getBoundingClientRect().top)<4'),'滚动后页眉离开视野，吸附位置不留悬浮导航空位');
+  check(await evaluate('document.querySelector("#event-flow .home-reveal").classList.contains("has-arrived")'),'流程进入视野后渐显');
+  let before=await evaluate('scrollY');await wheel(40,500,160);await wait(400);
+  check(Math.abs(await evaluate('scrollY')-before-160)<5,'到达流程后恢复正常纵向滚动');
+  for(const id of ['notices','about']) {
+    await evaluate(`document.getElementById('${id}').scrollIntoView({behavior:'instant'})`);before=await evaluate('scrollY');
+    const expected=Math.min(before+120,await evaluate('document.documentElement.scrollHeight-innerHeight'));
+    await wheel(40,500,120);await wait(350);
+    check(Math.abs(await evaluate('scrollY')-expected)<5,id+' 恢复连续滚动');
+    before=await evaluate('scrollY');await wheel(40,500,-80);await wait(350);
+    check(Math.abs(await evaluate('scrollY')-before+80)<5,id+' 向上滚动不再强制吸附');
+  }
+  await evaluate('(()=>{const n=document.createElement("div");n.id="scroll-fixture";n.style="position:fixed;inset:200px auto auto 20px;width:140px;height:150px;overflow-y:auto;z-index:9999;background:white";n.innerHTML="<div style=height:900px>Scrollable content</div>";document.body.append(n)})()');
+  before=await evaluate('scrollY');await wheel(80,250,120);await wait(300);
+  check(await evaluate('document.getElementById("scroll-fixture").scrollTop>80')&&Math.abs(await evaluate('scrollY')-before)<2,'内嵌滚动区域保留原生滚动');
+  await evaluate('document.getElementById("scroll-fixture").remove()');
+  const crossingY=await offset('champions');await evaluate(`scrollTo({top:${crossingY-960},behavior:'instant'})`);await wheel(40,500,1300);await wait(1050);
+  check(Math.abs(await evaluate('scrollY')-await offset('champions'))<4,'大幅滚动不会越过冠军吸附点');
+  await wait(650);
+  const championY=await offset('champions');await evaluate(`scrollTo({top:${championY-420},behavior:'instant'})`);await wheel(40,500,100);await wait(1050);
+  check(Math.abs(await evaluate('scrollY')-await offset('champions'))<4,'普通内容结束时吸附往届冠军');
+  await until('document.querySelectorAll("#champion-display [data-skin-ready]").length===3');await wait(800);await shot('champion-history-scroll');
+  check(await evaluate('(()=>{const card=document.querySelector(".champion-main").getBoundingClientRect(),nav=document.querySelector(".champion-carousel .champion-pager").getBoundingClientRect();return Math.abs(nav.top-card.top)<3&&Math.abs(nav.bottom-card.bottom)<3})()'),'正赛按钮位于卡片左右两侧');
+  before=await evaluate('scrollY');
+  const skinPoint=await evaluate('(()=>{const r=document.querySelector(".champion-model canvas").getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()');
+  await wheel(skinPoint.x,skinPoint.y,100);await wait(300);
+  check(await evaluate('scrollY')>before+90,'鼠标停在皮肤上仍可纵向滚动');
+  await evaluate('document.getElementById("champions").scrollIntoView({behavior:"instant"})');
+  const point=await evaluate('(()=>{const r=document.querySelector("#champion-display").getBoundingClientRect();return {x:r.left+r.width/2,y:Math.min(innerHeight-40,r.bottom-50)}})()');
+  await wheel(point.x,point.y,0,120);await wait(600);
+  check(await evaluate('document.getElementById("champion-season").value==="1" && document.getElementById("champion-fun-season").value==="0"'),'横向滚动切换正赛，B 赛不受影响');
+  await until('document.querySelector(".champion-season-backdrop").classList.contains("is-entered")');await wait(1600);
+  check(await evaluate('document.querySelector(".champion-season-backdrop").textContent==="正赛 2" && Number(getComputedStyle(document.querySelector(".champion-season-backdrop")).opacity)>.1 && document.querySelector(".champion-team").classList.contains("is-entered")'),'切换届数后背景文字与人物重新渐显');
+  await evaluate('document.getElementById("champion-display").focus({preventScroll:true})');await client.send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowLeft',code:'ArrowLeft'});await client.send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowLeft',code:'ArrowLeft'});
+  check(await evaluate('document.getElementById("champion-season").value==="2"'),'方向键 ← 切到上一届（更早）');
+  await client.send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight'});await client.send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight'});
+  check(await evaluate('document.getElementById("champion-season").value==="1"'),'方向键 → 切到下一届（更新）');
+  check(await evaluate('(()=>{const buttons=[...document.querySelectorAll(".champion-pager button")];const back=buttons.find(b=>b.textContent==="←"),forward=buttons.find(b=>b.textContent==="→");const before=document.getElementById("champion-season").value;back.click();const older=document.getElementById("champion-season").value;forward.click();return Number(older)===Number(before)+1&&document.getElementById("champion-season").value===before;})()'),'← 按钮翻到上一届（更早），→ 按钮翻回下一届（更新）');
+  check(await evaluate('(()=>{const buttons=[...document.querySelectorAll(".champion-pager button")];const back=buttons.find(b=>b.textContent==="←"),forward=buttons.find(b=>b.textContent==="→");document.getElementById("champion-season").value="0";document.getElementById("champion-season").dispatchEvent(new Event("change"));const newest={back:back.disabled,forward:forward.disabled};document.getElementById("champion-season").value=String(document.getElementById("champion-season").options.length-1);document.getElementById("champion-season").dispatchEvent(new Event("change"));const oldest={back:back.disabled,forward:forward.disabled};return newest.forward&&!newest.back&&oldest.back&&!oldest.forward;})()'),'最新一届禁用 →，最早一届禁用 ←');
+  await evaluate('document.getElementById("champion-season").value="0";document.getElementById("champion-season").dispatchEvent(new Event("change"))');
+  check(await evaluate('document.querySelector(".champion-season-rail button").getAttribute("aria-pressed")==="true"'),'下拉选择与横向届次同步');
+  before=await evaluate('scrollY');await wheel(40,500,140);await wait(400);check(await evaluate('scrollY')>before+100,'冠军区域可继续向下正常阅读');
+  await evaluate('document.getElementById("champion-fun-display").parentElement.querySelectorAll(".champion-season-rail button")[1].click()');
+  check(await evaluate('document.getElementById("champion-fun-season").value==="1" && document.getElementById("champion-season").value==="0"'),'B 赛届次独立切换');
+  await evaluate('scrollTo({top:0,behavior:"instant"})');await wheel(40,500,100);await wheel(40,500,100);await wait(180);await wheel(40,500,-80);await wait(1000);
+  check(await evaluate('!document.documentElement.classList.contains("is-section-snapping")')&&await evaluate('scrollY')<await offset('event-flow')-200,'反向滚动可立即打断吸附');
+  await client.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await evaluate('scrollTo({top:0,behavior:"instant"})');await wheel(40,500,100);await wheel(40,500,100);await wait(120);
+  check(Math.abs(await evaluate('scrollY')-await offset('event-flow'))<4,'减少动态效果时立即定位');
+  check(await evaluate('[...document.querySelectorAll(".home-reveal")].every(n=>getComputedStyle(n).opacity==="1"&&getComputedStyle(n).transform==="none")'),'减少动态效果时所有内容保持可见');
+  for(const width of [390,320]) {await client.send('Emulation.setDeviceMetricsOverride',{width,height:871,deviceScaleFactor:1,mobile:true});await evaluate('scrollTo({top:0,behavior:"instant"})');await wait(500);check(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'手机 '+width+' 无横向溢出');if(width===390)await shot('horizontal-countdown-mobile');}
+  await client.send('Emulation.setDeviceMetricsOverride',{width:390,height:871,deviceScaleFactor:1,mobile:true});
+  await client.send('Emulation.setTouchEmulationEnabled',{enabled:true});
+  async function swipe(x,y,dx,dy){await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let i=1;i<=5;i++){await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/5,y:y+dy*i/5}]});await wait(35);}await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+  await evaluate('scrollTo({top:0,behavior:"instant"})');await swipe(195,650,0,-100);await wait(900);
+  if(process.env.DEBUG_SCROLL)console.log('手机吸附',await evaluate('({y:scrollY,height:innerHeight,heroHeight:document.getElementById("home").offsetHeight})'),await offset('event-flow'));
+  check(Math.abs(await evaluate('scrollY')-await offset('event-flow'))<4,'手机向上滑动进入流程吸附点');
+  check(await evaluate('document.getElementById("topbar").getBoundingClientRect().bottom<=0'),'手机页眉同样随页面滚走');
+  await evaluate('document.getElementById("notices").scrollIntoView({behavior:"instant"})');before=await evaluate('scrollY');await swipe(25,650,0,-100);await wait(600);
+  check(await evaluate('scrollY')>before+20&&await evaluate('scrollY')<await offset('games')-100,'手机普通内容保留连续阅读');
+  await evaluate('document.getElementById("champions").scrollIntoView({behavior:"instant"})');await wait(300);
+  const touchY=await evaluate('Math.min(innerHeight-100,document.getElementById("champion-display").getBoundingClientRect().top+80)');
+  await swipe(290,touchY,-160,0);await wait(400);
+  check(await evaluate('document.getElementById("champion-season").value==="1"'),'手机左右滑动切换正赛届次');
+  check(errors.length===0,'没有运行时脚本异常');console.log('分段滚动和横向届次检查通过：'+checks+' 项');
+ }finally{if(client)client.close();if(browser)browser.kill();server.kill();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

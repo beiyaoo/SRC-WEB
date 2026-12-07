@@ -1,0 +1,21 @@
+{
+  "name": "src-registration",
+  "version": "3.4.0",
+  "private": true,
+  "type": "module",
+  "description": "SRC 每届独立报名、分队、参赛邀请与邮件确认",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --env-file-if-exists=.env --watch server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser-comparison.mjs",
+    "test:browser:workflow": "node tests/browser-workspace.mjs",
+    "test:browser:accounts": "node tests/browser-accounts.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "nodemailer": "10.0.11"
+  }
+}

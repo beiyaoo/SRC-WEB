@@ -1,0 +1,40 @@
+name: src-web
+services:
+  websites:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    init: true
+    network_mode: host
+    user: "${SRC_UID:-1000}:${SRC_GID:-1000}"
+    working_dir: /app
+    environment:
+      NODE_ENV: production
+      SRC_NO_BROWSER: "1"
+      SRC_ESBUILD: /opt/src-build/node_modules/.bin/esbuild
+      SRC_GITEA_BINARY: /usr/local/bin/gitea
+    volumes:
+      - type: bind
+        source: ../
+        target: /app
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /app/registration/node_modules:uid=${SRC_UID:-1000},gid=${SRC_GID:-1000},mode=0755
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "node", "deploy/health.mjs"]
+      interval: 30s
+      timeout: 8s
+      start_period: 120s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

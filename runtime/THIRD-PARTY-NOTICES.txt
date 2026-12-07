@@ -1,0 +1,13 @@
+随附工具的第三方许可与声明
+
+Node.js 24.22.1：LICENSE（含 Node.js 主体及随附第三方许可）。
+esbuild 0.28.2：esbuild-LICENSE.txt、esbuild-NOTICE.txt、esbuild-THIRD-PARTY-NOTICES.txt。
+Caddy 2.11.4：Caddy-LICENSE.txt、Caddy-THIRD-PARTY-NOTICES.txt。
+分发这些程序时，请连同对应的许可、版权及第三方声明文件一并保留。
+
+THIRD-PARTY-MANIFEST.json 记录当前二进制的 SHA-256、依赖版本、Go 模块校验和及每份声明的 SHA-256。
+第三方声明内提供固定版本的源码来源，并保留上游许可原文。
+
+更新工具后，可从项目根目录运行 runtime\node.exe launcher\collect-runtime-licenses.mjs 重新收集声明；此步骤需要网络。
+随后运行 runtime\node.exe main\tools\build-pages.js，同步主站公开许可文件。
+主站许可页面：/licenses/。

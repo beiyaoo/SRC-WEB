@@ -1,0 +1,95 @@
+{
+  "name": "SRC OBS Scoreboard and Diagonal 60FPS Pack",
+  "version": 5,
+  "width": 1920,
+  "height": 1080,
+  "frameRate": 60,
+  "transitionPointMs": 1000,
+  "files": [
+    {
+      "name": "使用说明.md",
+      "bytes": 5295,
+      "sha256": "3fcc08375f070b44b97a6fc2ac4fb0ba1616c77d06bc7d4c51a2b723f4e0a084"
+    },
+    {
+      "name": "计分板使用说明.md",
+      "bytes": 2210,
+      "sha256": "d4dd046489a6d4060ee8779f04f12d63e50e46c6da8c01f03ffa0f55881297a4"
+    },
+    {
+      "name": "scoreboard-preview.png",
+      "bytes": 404700,
+      "sha256": "c9969127fbebb9823ac75c588c4f817016c3382b2e69df1364f7184d14760da4"
+    },
+    {
+      "name": "src-starting.png",
+      "bytes": 1593798,
+      "sha256": "da6f793e436e29c2e5c2f5ef20ee8fa64badfcc196805688012a10cf8a01d1bb"
+    },
+    {
+      "name": "src-live-overlay.png",
+      "bytes": 34424,
+      "sha256": "29af1f96e9022cd072e4aeb055a853973f0f613c5d5302d0dc618fdba53f3dc5"
+    },
+    {
+      "name": "src-break.png",
+      "bytes": 1594912,
+      "sha256": "cfc562d1d28ef89c464457947469696e04b20559d299fa1b9f91eac80688c512"
+    },
+    {
+      "name": "src-ending.png",
+      "bytes": 1594795,
+      "sha256": "4e4950e5ec77d1d74807c13a553ea193c3bdf9bccd7a9d3f9ae99d1f6e36af0e"
+    },
+    {
+      "name": "SRC-OBS-preview.png",
+      "bytes": 422333,
+      "sha256": "7f31d95e6366a2b965dd0c96bba802044536033dca231ec3ac082030977fd0f5"
+    },
+    {
+      "name": "src-pixel-stinger.webm",
+      "bytes": 19149426,
+      "sha256": "f62603859dcbf75a4baa14944f07049ece256d628ba01076669da2eb62d4ef72"
+    },
+    {
+      "name": "src-pixel-stinger-preview.mp4",
+      "bytes": 105299,
+      "sha256": "6509aa9283823467ea4f4478f917da360c2c4ef99cd06c440abdd932e621cd75"
+    },
+    {
+      "name": "src-pixel-stinger.json",
+      "bytes": 3729,
+      "sha256": "f9881a2a814f37f8577fa843edc67e2de0fdd2177470db04045eeba03f473704"
+    },
+    {
+      "name": "TRANSITION-NOTICE.txt",
+      "bytes": 1412,
+      "sha256": "14f1732e3cac9043d947e4782193aa3feb461e435ac6ccf927547277821a8b18"
+    },
+    {
+      "name": "src-obs-scenes.json",
+      "bytes": 8594,
+      "sha256": "25769d5c72633aa4a5773fdf0ef017cbc943c158d219dfa61582ca7e33706db3"
+    },
+    {
+      "name": "browser-sources.json",
+      "bytes": 1300,
+      "sha256": "70d695f5878878d0d2719bc5d86be3f515891a11e1f6c95d72f368b3af6ae9c7"
+    },
+    {
+      "name": "assets/src-main-logo.png",
+      "bytes": 1398,
+      "sha256": "cde472fa6edac31b2c12ec91539cbc25f983f49616eaab55e4c6adc566e06353"
+    },
+    {
+      "name": "assets/src-official-forest.jpg",
+      "bytes": 542844,
+      "sha256": "eed92f3ca3afbe808f735de6ea4da2e9cad3c3137fdba78f8d00735d430084d6"
+    },
+    {
+      "name": "LICENSES/Oxanium-OFL.txt",
+      "bytes": 4384,
+      "sha256": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b"
+    }
+  ]
+}

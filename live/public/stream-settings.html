@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" data-live-ui="settings"><head><script src="/theme.js?v=8"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#edf6f1"><title>我的直播展示 · SRC Live</title><link rel="icon" href="/assets/src-main-logo.png"><link rel="stylesheet" href="/styles.css?v=3185"><link rel="stylesheet" href="/site-navigation.css?v=2"><script src="/site-navigation.js?v=321" defer></script><link rel="stylesheet" href="/forest.css?v=20261018"><link rel="stylesheet" href="/masthead.css?v=7"><script src="/sidebar.js?v=5" defer></script><link rel="stylesheet" href="/site-filing.css?v=2"><script src="/site-filing.js?v=1" defer></script><link rel="stylesheet" href="/account.css?v=3"><link rel="stylesheet" href="/theme-light.css?v=4"><script src="/account.js?v=3" defer></script><link rel="stylesheet" href="/stream-settings.css?v=20261109"><script type="module" src="/stream-settings.js?v=20261109"></script></head>
+<body data-src-site="live">
+<a class="skip-link" href="#main">跳转到我的直播展示</a>
+<header class="topbar src-masthead src-sidebar" id="topbar">
+  <div class="masthead-main"><a class="topbar-brand" data-src-site="main" href="https://www.mcsrc.cn/" target="_top" aria-label="超级兔子联赛主页"><span class="masthead-badge"><img class="topbar-mark" src="/assets/src-main-logo.png" alt="" width="56" height="56"></span><span class="masthead-brand-copy"><strong class="topbar-title">超级兔子联赛</strong><span>Super Rabbit Competition</span></span></a><button class="masthead-menu-toggle" type="button" aria-expanded="false" aria-controls="masthead-panel" aria-label="展开导航"><span class="masthead-menu-label">导航</span><span class="masthead-menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
+  <div class="masthead-panel" id="masthead-panel"><div class="masthead-panel-inner"><p class="masthead-directory-label">探索 SRC</p><nav class="section-nav" aria-label="Live 站导航"><a class="section-nav-link" href="/"><span class="masthead-nav-index" aria-hidden="true">01</span><span class="masthead-page-label">实时赛况</span></a><a class="section-nav-link active is-active" href="/stream-settings" aria-current="page"><span class="masthead-nav-index" aria-hidden="true">02</span><span class="masthead-page-label">我的直播展示</span></a></nav><div class="masthead-destinations"><nav class="src-site-navigation" aria-label="SRC 网站切换"><div class="src-site-navigation-inner"><a data-src-site="main" href="https://www.mcsrc.cn/" target="_top">主站首页</a><a class="masthead-stream" data-src-site="live" href="https://live.mcsrc.cn/" target="_top"><span class="masthead-stream-dot" aria-hidden="true"></span><span>Live 赛况</span></a><a class="masthead-register" data-src-site="registration" href="https://signup.mcsrc.cn/" target="_top"><span>赛事报名</span><span aria-hidden="true">↗</span></a></div></nav></div><div class="masthead-utilities"><span class="masthead-community-label">账号与外观</span><div class="topbar-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="切换深浅主题"></button></div></div></div></div>
+</header>
+<main id="main" class="shell stream-settings-main" tabindex="-1">
+  <div class="stream-settings-heading"><div><span class="eyebrow">MY LIVE VISIBILITY</span><h1>我的直播展示</h1><p>选择本届和未来赛事是否在 Live 观看区展示你的直播间。</p></div><a class="button" id="streamSettingsBack" href="/">返回 Live 赛况 ↗</a></div>
+  <section class="panel stream-settings-card" aria-labelledby="streamSettingsTitle">
+    <h2 id="streamSettingsTitle">直播展示设置</h2>
+    <p id="streamSettingsLoading" class="stream-settings-note" role="status">正在读取你的展示设置…</p>
+    <div id="streamSettingsLogin" class="stream-settings-login" hidden><p>登录 SRC 账号后，可管理自己的直播展示。</p><a id="streamSettingsLoginLink" class="button primary" href="https://signup.mcsrc.cn/login?returnSite=live&amp;next=%2Fstream-settings" target="_top">使用 SRC 账号登录</a></div>
+    <div id="streamSettingsWorkspace" hidden>
+      <div class="stream-settings-identity"><strong id="streamSettingsPlayerName"></strong><span>账号 UUID <code id="streamSettingsPlayerUuid"></code></span></div>
+      <form id="streamSettingsForm">
+        <label class="field stream-settings-event">选择联赛<select id="streamSettingsEvent" name="eventId" aria-describedby="streamSettingsEventHint"></select></label>
+        <p id="streamSettingsEventHint" class="stream-settings-note"></p>
+        <div class="stream-settings-choice"><label><input type="checkbox" id="streamSettingsEventVisible" name="eventVisible" aria-describedby="streamSettingsCurrentHelp streamSettingsAdminHint"><span><strong>本届展示</strong><small id="streamSettingsCurrentHelp">只修改当前选中的联赛。</small></span></label></div>
+        <p id="streamSettingsAdminHint" class="stream-settings-admin" role="status"></p>
+        <div class="stream-settings-choice"><label><input type="checkbox" id="streamSettingsFutureVisible" name="futureVisible" aria-describedby="streamSettingsFutureHelp"><span><strong>未来赛事默认展示</strong><small id="streamSettingsFutureHelp">用于其他尚未开赛和之后新建的赛事，已有单届设置优先。修改未来默认不会更改本届或其他已开赛赛事。</small></span></label></div>
+        <div class="button-row stream-settings-actions"><button class="button primary" id="saveStreamSettings" type="submit" disabled>保存展示设置</button><a id="streamSettingsAccountLink" class="button" href="https://signup.mcsrc.cn/login" target="_top">修改我的直播链接 ↗</a></div>
+      </form>
+      <p id="streamSettingsStatus" class="stream-settings-status" role="status" hidden></p>
+    </div>
+    <div id="streamSettingsError" class="notice error" role="alert" hidden></div>
+    <button id="reloadStreamSettings" class="button subtle stream-settings-reload" type="button">重新读取设置</button>
+  </section>
+  <p class="stream-settings-explanation">这里管理的是网站观看区的展示权限，不会替你开启或关闭 B站直播。展示仍需同时满足：你在本届参赛或已确认替补名单中、账号已填写完整 B站直播链接、管理员允许展示，并处于赛前 20 分钟至赛后 30 分钟的展示时段。管理员指定的游戏进行中会暂停观看，游戏结束后恢复；查看历史比分不会触发暂停。往届比赛不展示直播间。</p>
+</main>
+<footer class="site-footer shell"><a class="brand compact" href="/">SRC<b>LIVE</b></a><span>我的直播展示</span><nav class="src-site-filing" data-site-filing aria-label="网站备案信息" hidden></nav></footer>
+</body></html>

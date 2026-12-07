@@ -1,0 +1,15 @@
+.cms-card { margin:16px 0; padding:18px; border:1px solid #e1d7c5; border-radius:12px; background:#fffdf7; }
+.cms-card summary { display:flex; justify-content:space-between; gap:12px; cursor:pointer; padding:6px 0; color:#56432f; }
+.cms-card summary strong { overflow-wrap:anywhere; min-width:0; }.cms-card summary span { font-size:11px; color:#9a7955; flex:none; }
+.cms-card[open] summary { margin-bottom:20px; }.cms-card .cms-card { background:#f7f1e6; }
+.cms-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.cms-grid > label { min-width:0; }.cms-wide { grid-column:1/-1; }
+.cms-grid textarea { resize:vertical; line-height:1.8; white-space:pre-wrap; }
+.cms-check { display:flex; gap:10px; align-items:center; font-size:13px; padding:10px 0; color:#786044; }
+.cms-check input { width:16px; height:16px; accent-color:#b77d40; }
+.cms-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+.cms-subgames { margin-top:24px; }.cms-subgames h4 { color:#8c6b45; }
+.cms-settings { padding:20px; border-radius:12px; background:#f4ebda; margin:20px 0 30px; }
+.cms-settings h3 { margin:15px 0 22px; font-size:16px; color:#775433; }
+@media(min-width:761px) { .admin-nav { max-height:calc(100vh - 112px); overflow-y:auto; scrollbar-width:thin; } }
+@media(max-width:760px) { .cms-grid { grid-template-columns:1fr; }.cms-card { padding:14px; }.cms-actions .btn { font-size:11px; } }

@@ -1,0 +1,23 @@
+<dialog class="resource-dialog" id="resource-dialog" aria-labelledby="resource-dialog-title" aria-describedby="resource-dialog-description">
+  <div class="resource-dialog-content">
+    <button class="resource-dialog-close" id="resource-dialog-close" type="button" aria-label="关闭资源包公示" autofocus>×</button>
+    <p class="resource-kicker">SRC / RESOURCE PACK</p>
+    <h2 id="resource-dialog-title">资源包公示</h2>
+    <p class="resource-intro" id="resource-dialog-description">下载前，请先阅读并确认以下使用协议。</p>
+    <p class="resource-archive-note" id="resource-archive-note" aria-live="polite">正在读取当前存档信息…</p>
+    <ol class="resource-terms">
+      <li><span aria-hidden="true">01</span><div><h3>仅限个人使用</h3><p>本项目资源包可供个人下载、学习和使用。</p></div></li>
+      <li><span aria-hidden="true">02</span><div><h3>其他用途，先联系授权</h3><p>除个人使用外，其他任何用途均须事先联系本项目并获得授权，包括公开分发、用于服务器或赛事、商业使用，以及修改后对外提供等。</p></div></li>
+      <li><span aria-hidden="true">03</span><div><h3>保留原有权利说明</h3><p>请保留资源中的署名与版权说明；第三方素材另有许可要求的，也须遵守其许可。</p></div></li>
+    </ol>
+    <div class="resource-acknowledgement">
+      <label for="resource-acknowledgement">请手动输入这句话，确认你已阅读并知晓（不支持复制粘贴）：</label>
+      <p class="resource-phrase" id="resource-acknowledgement-phrase">我已知晓本项目资源包非个人使用需获得授权</p>
+      <input id="resource-acknowledgement" type="text" maxlength="100" autocomplete="off" autocorrect="off" spellcheck="false" draggable="false" placeholder="请手动输入上方确认文字" aria-describedby="resource-acknowledgement-phrase resource-status">
+      <p class="resource-status" id="resource-status" role="status">正在读取资源包信息…</p>
+    </div>
+    <button class="resource-confirm" id="resource-confirm" type="button" disabled>确认并前往下载 ↗</button>
+    <p class="resource-download-note">确认后将在新标签页打开下载地址</p>
+    <p class="resource-download-note">访问项目及下载文件会记录当前 signup 账号、项目和时间，管理员可查看。</p>
+  </div>
+</dialog>

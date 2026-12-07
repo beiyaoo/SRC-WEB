@@ -1,0 +1,14 @@
+SRC diagonal sweep stinger — version 4
+
+Original smooth diagonal animation and render code created for SRC. A single diagonal edge sweeps left to right, following d=x+0.55y. There are no rectangular card frames, stepped bands or pixel-grid motion. The unmodified official SRC logo uses high-quality sampling at 160px; no replacement mascot or replacement SRC lettering is used. No third-party stock footage, music or sound effects are included.
+
+Official identity: 超级兔子联赛 / Super Rabbit Competition
+Website tagline: 和队友一起，把每一局玩出精彩
+
+1920×1080, true 60 FPS / 120 rendered frames, 2 seconds, VP9 alpha, no audio. Every visible frame is independently rendered and distinct. Up to two fully transparent samples at each endpoint may be identical because the quintic diagonal triangle falls below 8-bit alpha precision. Actual indices are recorded in the metadata. Quintic easing preserves continuous velocity and acceleration, and subtle mist and diagonal light continue during the safe cut.
+
+Use a 1000 ms transition point in OBS. The entire frame is opaque from 900 to 1100 ms. The first frame at 0 ms and last frame at 1983.333 ms are fully transparent. The MP4 is an opaque 60 FPS preview, not the Stinger source.
+
+Encoded using FFmpeg; the development encoder is not included in this asset package.
+FFmpeg: https://ffmpeg.org/
+Build: https://www.gyan.dev/ffmpeg/builds/

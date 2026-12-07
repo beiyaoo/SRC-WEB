@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "packageRoot": "SRC-Web-IP",
+  "roots": [
+    "main/lib", "main/public", "live/server", "live/public", "live/docs", "live/deploy",
+    "registration/lib", "registration/public", "forge", "launcher", "deploy", "shared", "docs", "tools/release"
+  ],
+  "requiredRoots": ["main/lib", "main/public", "live/server", "live/public", "registration/lib", "registration/public", "forge", "launcher", "deploy", "shared"],
+  "files": [
+    ".dockerignore", "README.md", "package.json", "package-lock.json", "run.bat", "stop.bat",
+    "main/server.js", "main/package.json", "main/package-lock.json", "main/README.md", "main/tools/build-pages.js",
+    "live/package.json", "live/README.md", "registration/server.mjs", "registration/package.json", "registration/package-lock.json", "registration/README.md",
+    "tools/sync-shared.mjs", "tools/project.mjs", "tools/audit-brand.mjs"
+  ],
+  "requiredFiles": [".dockerignore", "README.md", "package.json", "main/server.js", "main/tools/build-pages.js", "main/public/data/event-flow.json", "live/server/server.js", "registration/server.mjs", "launcher/start.mjs", "launcher/build-assets.mjs", "deploy/compose.yaml", "tools/sync-shared.mjs", "tools/project.mjs", "tools/audit-brand.mjs", "tools/release/build.py", "tools/release/verify.py", "tools/release/release_lib.py", "tools/release/manifest.json"],
+  "optionalIntegrationRoots": ["mc-plugin", "director-mod"],
+  "businessDirectories": ["data", "config", "runtime", "https", "main/data", "main/config", "live/data", "live/config", "registration/data", "registration/config", "forge/data", "forge/config"],
+  "excludedDirectories": [".runtime", ".updates", ".git", ".gradle", ".protected-assets", "node_modules", "tests", "test", "tools", "scripts", "artifacts", "logs", "backups", "build", "dist", "target", "release", "__pycache__"],
+  "excludedNames": ["AGENTS.md", "admin.json", "smtp.json", "secrets.json", "credentials.json", "admin-key.txt", "管理员密码.txt", "settings.json", "THUMBS.DB", ".DS_Store"],
+  "excludedPatterns": ["*.test.*", "*.spec.*", "*.bak", "*.before-*", "*.log", "*.tmp", "*.lock", "*.sqlite*", "*.db", "*.db3", "*.env", "*.env.*", "*.pem", "*.key", "*.crt", "*.p12", "*.pfx", "*.pyc", "*.map", "backup-*", "backup_*", "*.exe"],
+  "excludedPaths": ["launcher/collect-runtime-licenses.mjs", "deploy/update-account.sh", "deploy/update-filing.sh", "deploy/verify-config.mjs", "main/public/src-design.css", "main/public/css/site-design.css", "live/public/src-design.css", "live/public/live-design.css", "registration/public/src-design.css", "registration/public/registration-design.css", "shared/public/src-design.css"]
+}

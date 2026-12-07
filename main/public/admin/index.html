@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script src="/js/theme.js?v=8"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理后台 | SRC 联赛</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f0e4">
+<link rel="icon" href="/assets/src-main-logo.png" type="image/png">
+<link rel="stylesheet" href="/admin/admin.css?v=18"><link rel="stylesheet" href="/admin/content.css?v=1"><link rel="stylesheet" href="/admin/images.css?v=1">
+<link rel="stylesheet" href="/site-navigation.css?v=1"><script src="/site-navigation.js?v=321" defer></script><link rel="stylesheet" href="/site-filing.css?v=1"><script src="/site-filing.js?v=1" defer></script><link rel="stylesheet" href="/account.css?v=1"><script src="/account.js?v=3" defer></script><link rel="stylesheet" href="/admin-ui.css?v=2"><script src="/admin-ui.js?v=1" defer></script></head>
+<body class="main-admin src-admin" data-src-site="main" data-admin-auth="guest">
+<header class="admin-masthead" data-admin-header><a class="admin-brand" data-src-site="main" href="/" target="_top"><img src="/assets/src-main-logo.png" alt="" width="42" height="42"><span><strong>SRC</strong><small>管理工作台</small></span></a><nav class="src-site-navigation admin-site-nav" aria-label="后台切换"><div class="src-site-navigation-inner"><a data-admin-site="main" href="/admin" aria-current="page">主站管理</a><a data-admin-site="live" href="#">Live 管理</a><a data-admin-site="registration" href="#">报名管理</a></div></nav><div class="admin-header-tools"><a class="admin-return" href="/" target="_blank" rel="noopener">查看站点 ↗</a><button class="theme-toggle" data-theme-toggle aria-label="切换深浅主题" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button><div data-account-host></div></div></header>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="bg-scrim" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+
+<section class="login" id="login">
+  <form class="login-card" id="login-form">
+    <img class="login-logo" src="/assets/src-main-logo.png" alt="SRC">
+    <h1>SRC 管理后台</h1>
+    <p class="login-hint">管理赛事安排、开赛准备和网站内容。</p>
+    <a class="admin-unified-login" data-shared-login href="#" aria-disabled="true">使用 SRC 账号登录</a><p class="admin-permission-note" data-admin-permission-note hidden></p><p class="admin-login-divider">或使用后台独立密码</p>
+    <label class="field">
+      <span class="field-label">后台密码</span>
+      <input class="input" type="password" id="password" autocomplete="current-password" placeholder="请输入密码" required>
+    </label>
+    <button class="btn btn-blue btn-block" type="submit" id="btn-login">登录</button>
+    <p class="login-error" id="login-error" role="alert" hidden></p>
+    <a class="login-back" href="/">← 返回官网</a>
+  </form>
+</section>
+
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand">
+      <img src="/assets/src-main-logo.png" alt="">
+      <span>SRC 管理后台</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">查看官网 ↗</a>
+      <button class="btn btn-ghost btn-sm" type="button" id="btn-logout">退出登录</button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+  <nav class="admin-nav" aria-label="后台功能">
+    <p>工作台</p>
+    <button type="button" data-admin-tab="leagues" aria-current="page" aria-controls="panel-leagues"><span>01</span>赛事安排</button>
+    <button type="button" data-admin-tab="flow" aria-controls="panel-flow"><span>02</span>活动指南</button>
+    <button type="button" data-admin-tab="champions" aria-controls="panel-champions"><span>03</span>往届冠军</button>
+    <button type="button" data-admin-tab="site" aria-controls="panel-site"><span>04</span>站点设置</button>
+    <button type="button" data-admin-tab="records" aria-controls="panel-records"><span>05</span>报名记录</button>
+    <button type="button" data-admin-tab="security" aria-controls="panel-security"><span>06</span>账号安全</button>
+<button type="button" data-admin-tab="notices" aria-controls="panel-notices"><span>07</span>通知公告发布</button>
+<button type="button" data-admin-tab="games" aria-controls="panel-games"><span>08</span>游戏列表编辑</button>
+<button type="button" data-admin-tab="navigation" aria-controls="panel-navigation"><span>09</span>首页板块导航</button>
+<button type="button" data-admin-tab="pages" aria-controls="panel-pages"><span>10</span>自定义页面</button>
+<button type="button" data-admin-tab="live" aria-controls="panel-live"><span>11</span>实时积分榜</button>
+    <button type="button" data-admin-tab="members" aria-controls="panel-members"><span>12</span>关于我们</button>
+    <div class="nav-tip">修改后点击保存<br><kbd>Ctrl</kbd> + <kbd>S</kbd> 快捷保存</div>
+  </nav>
+  <main class="main" id="admin-main">
+    <div class="workspace-heading"><div><p>网站管理</p><h1 id="workspace-title">赛事安排</h1></div><span class="workspace-badge">SRC 联赛</span></div>
+    <section class="stats" id="stats"></section>
+    <div id="save-error" class="save-error" role="alert" hidden></div>
+
+    <section class="panel" id="panel-leagues" data-admin-panel="leagues">
+      <div class="panel-head">
+        <div>
+          <h2>联赛与报名通道</h2>
+          <p class="panel-desc">倒计时显示最近一场未开始的联赛；报名时间留空表示不限制。时间按当前设备时区显示。</p>
+        </div>
+        <button class="btn btn-blue btn-sm" type="button" id="btn-add-league">+ 新增联赛</button>
+      </div>
+      <div class="leagues" id="leagues"></div>
+    </section>
+
+    <section class="panel" id="panel-flow" data-admin-panel="flow" hidden>
+      <div class="panel-head"><div><h2>首页活动指南</h2><p class="panel-desc">首页指南标题、卡片及游戏规则引导语在此修改。完整的参赛须知与报名正文在“通知公告发布”编辑，SRC 简介正文在“自定义页面”编辑。每条指南可设置详情链接、图标、附图和循环视频。</p></div><button class="btn btn-blue btn-sm" type="button" id="btn-add-flow">+ 新增说明</button></div>
+      <div class="cms-settings"><h3>板块标题与入口文字</h3><div class="cms-grid" id="content-preparation"></div></div>
+      <div class="flow-editor-layout"><div id="flow-fields"></div><aside class="flow-preview" aria-label="参赛说明预览"><p class="preview-label">当前说明预览</p><div class="flow-preview-image"><span id="flow-preview-empty">图片预留</span><img id="flow-preview-image" alt="" hidden></div><div class="flow-preview-copy"><small id="flow-preview-number">参赛说明</small><h3 id="flow-preview-title"></h3><p id="flow-preview-body"></p></div></aside></div>
+    </section>
+
+    <section class="panel" id="panel-champions" data-admin-panel="champions" hidden>
+      <div class="panel-head"><div><h2>往届冠军</h2><p class="panel-desc">每届可选择三人或四人，新建届次默认四人。三人沿用原阵型，四人从左到右为左、左前、右前、右。正赛展示 3D 角色，B 系列赛展示头像，届次独立管理。填写 Java 版玩家名或 UUID 后可获取皮肤或头像，也可手动填写图片地址或暂时留空。</p></div><button class="btn btn-blue btn-sm" type="button" id="btn-add-champions">+ 添加一届</button></div>
+      <div class="champion-editor-tabs" role="group" aria-label="选择冠军赛道"><button type="button" class="btn" data-champion-team-tab="main" aria-pressed="true">正赛往届冠军</button><button type="button" class="btn" data-champion-team-tab="fun" aria-pressed="false">B 系列赛往届冠军</button></div>
+      <div class="champion-sort-tools"><span>前台按此处顺序显示，调整后点击「保存并生效」。</span><button type="button" class="btn btn-ghost btn-sm" data-champion-sort="desc">按届号：新 → 旧</button><button type="button" class="btn btn-ghost btn-sm" data-champion-sort="asc">按届号：旧 → 新</button></div><div id="champion-fields"></div>
+    </section>
+
+<section class="panel" id="panel-notices" data-admin-panel="notices" hidden><div class="panel-head"><div><h2>通知公告发布</h2><p class="panel-desc">正文用「## 标题」分段，每行一段文字。保存后已发布内容立即更新。</p></div><button type="button" class="btn btn-blue btn-sm" data-content-add="notices">+ 新增</button></div><div id="content-notices"></div></section>
+<section class="panel" id="panel-games" data-admin-panel="games" hidden><div class="panel-head"><div><h2>游戏列表编辑</h2><p class="panel-desc">正文用「## 标题」分段，每行一段文字。保存后已发布内容立即更新。</p></div><button type="button" class="btn btn-blue btn-sm" data-content-add="games">+ 新增</button></div><div id="content-games"></div></section>
+<section class="panel" id="panel-navigation" data-admin-panel="navigation" hidden><div class="panel-head"><div><h2>首页板块导航</h2><p class="panel-desc">点击链接地址可选择首页板块，如 /#champions 对应往届冠军。名称、顺序和显示状态均可修改，保存后生效。</p></div><button type="button" class="btn btn-blue btn-sm" data-content-add="navigation">+ 新增</button></div><div id="content-navigation"></div></section>
+<section class="panel" id="panel-pages" data-admin-panel="pages" hidden><div class="panel-head"><div><h2>页面与施工状态</h2><p class="panel-desc">新页面地址为 /pages/访问标识/。SRC 简介在此编辑；未发布的页面显示页面不可用提示。</p></div><button type="button" class="btn btn-blue btn-sm" data-content-add="pages">+ 新增</button></div><div id="content-pages"></div></section>
+<section class="panel" id="panel-live" data-admin-panel="live" hidden><div class="panel-head"><div><h2>实时积分榜</h2><p class="panel-desc">设置 HTTPS 积分榜网址；施工模式开启或网站无法访问时显示施工提示。</p></div></div><div id="content-live"></div></section>
+<section class="panel" id="panel-members" data-admin-panel="members" hidden><div class="panel-head"><div><h2>关于我们 · 团队成员</h2><p class="panel-desc">填写玩家 ID、职务和介绍，查询皮肤后勾选公开展示并保存。查询或加载失败时自动使用问号皮肤。可调整成员顺序，第一位默认展示。</p></div><button type="button" class="btn btn-blue btn-sm" data-content-add="members">+ 添加成员</button></div><div id="content-members"></div></section>
+    <section class="panel" id="panel-site" data-admin-panel="site" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>站点文案与链接</h2>
+          <p class="panel-desc">按钮文字与各处链接。首页「立即报名」是<strong>跳转到外部登记链接</strong>（问卷 / 表单）：在报名时间段内点击即跳转，时间段外则弹「当前暂没有可报名的联赛」。</p>
+        </div>
+      </div>
+      <p class="panel-desc">备案信息在三个站点的页脚共用，填写完整备案号和查询链接后保存；备案号留空时隐藏。</p><div id="site-fields"></div>
+      <div class="cms-settings"><h3>首页队伍徽章</h3><p class="panel-desc">首屏底部的八枚队伍图标，支持填写地址或上传图片。留空使用原队伍图标。</p><div class="cms-grid" id="content-hero-icons"></div></div>
+    </section>
+
+    <section class="panel" id="panel-records" data-admin-panel="records" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>报名记录</h2>
+          <p class="panel-desc" id="reg-summary"></p>
+        </div>
+        <div class="panel-tools">
+          <select class="input" id="league-filter" aria-label="按联赛筛选"><option value="">全部联赛</option></select>
+          <input class="input" type="search" id="search" placeholder="称呼 / MC ID / QQ / 报名号" aria-label="搜索报名记录">
+          <button class="btn btn-ghost btn-sm" type="button" id="btn-csv">导出筛选结果</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="reg-table">
+          <thead>
+            <tr>
+              <th>报名号</th><th>称呼</th><th>Minecraft ID</th><th>QQ</th>
+              <th>联赛</th><th>备注</th><th>报名时间</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="reg-body"></tbody>
+        </table>
+      </div>
+      <div class="table-pagination"><span id="reg-page-status" role="status"></span><div><button class="btn btn-ghost btn-sm" type="button" id="reg-prev">上一页</button><button class="btn btn-ghost btn-sm" type="button" id="reg-next">下一页</button></div></div>
+    </section>
+
+    <section class="panel" id="panel-security" data-admin-panel="security" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>修改后台密码</h2>
+          <p class="panel-desc">密码至少 6 位。更新密码会立即生效。</p>
+        </div>
+      </div>
+      <div class="password-row">
+        <label><span class="cell-label">当前密码</span><input class="input" type="password" id="pw-current" autocomplete="current-password"></label>
+        <label><span class="cell-label">新密码（至少 6 位）</span><input class="input" type="password" id="pw-next" autocomplete="new-password"></label>
+        <label><span class="cell-label">再次输入新密码</span><input class="input" type="password" id="pw-repeat" autocomplete="new-password"></label>
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-password">更新密码</button>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <div class="savebar">
+    <span class="savebar-state" id="dirty" role="status">所有更改已保存</span>
+    <div class="savebar-actions">
+      <button class="btn btn-ghost btn-sm" type="button" id="btn-reload">放弃更改</button>
+      <button class="btn btn-primary btn-sm" type="button" id="btn-save">保存并生效</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/admin/admin.js?v=329"></script>
+<script src="/admin/images.js?v=2"></script>
+<script src="/admin/site-sync-status.js?v=31"></script>
+</body>
+</html>

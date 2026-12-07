@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script src="/theme.js?v=8"></script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3fcfc">
+  <title>报名管理 · SRC 超级兔子联赛</title><link rel="icon" href="/assets/src-main-logo.png"><link rel="stylesheet" href="/styles.css?v=mobile2">
+  <link rel="stylesheet" href="/portal.css?v=mobile2"><link rel="stylesheet" href="/admin-workspace.css?v=mobile2"><script type="module" src="/admin.js?v=321"></script>
+<link rel="stylesheet" href="/site-navigation.css?v=2"><script src="/site-navigation.js?v=321" defer></script><link rel="stylesheet" href="/forest.css?v=3"><link rel="stylesheet" href="/site-filing.css?v=2"><script src="/site-filing.js?v=1" defer></script><link rel="stylesheet" href="/account.css?v=3"><script src="/account.js?v=3" defer></script><link rel="stylesheet" href="/admin-ui.css?v=3"><script src="/admin-ui.js?v=1" defer></script><link rel="stylesheet" href="/questionnaire-dialog.css?v=1"><link rel="stylesheet" href="/roster-publication.css?v=20261119"><link rel="stylesheet" href="/roster-insights.css?v=1"></head>
+<body class="admin-body src-admin" data-registration-page="admin" data-src-site="registration" data-admin-auth="guest">
+
+  <a class="skip-link" href="#admin-main">跳到管理内容</a>
+  <header class="admin-masthead" data-admin-header><a class="admin-brand" data-src-site="main" href="/" target="_top"><img src="/assets/src-main-logo.png" alt="" width="42" height="42"><span><strong>SRC</strong><small>管理工作台</small></span></a><nav class="src-site-navigation admin-site-nav" aria-label="后台切换"><div class="src-site-navigation-inner"><a data-admin-site="main" href="#">主站管理</a><a data-admin-site="live" href="#">Live 管理</a><a data-admin-site="registration" href="/admin" aria-current="page">报名管理</a></div></nav><div class="admin-header-tools"><a class="admin-return" href="/" target="_blank" rel="noopener">查看站点 ↗</a><button class="theme-toggle" data-theme-toggle aria-label="切换深浅主题" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button><div data-account-host></div></div></header>
+  <div class="registration-admin-toolbar shell" aria-label="管理员操作"><strong>报名管理</strong><div class="button-row"><a href="/" class="button subtle small" target="_blank" rel="noopener">查看报名页 ↗</a><button id="logout" class="button subtle small" type="button" hidden>退出登录</button></div></div>
+  <main class="shell admin-main" id="admin-main"><div id="admin-app"><div class="loading-panel" role="status"><span class="spinner"></span>正在加载管理后台…</div></div></main><footer class="footer shell"><span>© 2026 Super Rabbit Competition</span><nav class="src-site-filing" data-site-filing aria-label="网站备案信息" hidden></nav></footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="edition-dialog" class="edition-dialog" aria-label="选择活动届次"></dialog>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"></dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><form method="dialog"><div class="eyebrow">PLEASE CONFIRM</div><h2 id="confirm-title">确认操作</h2><p id="confirm-message"></p><div class="button-row"><button class="button subtle" value="cancel">取消</button><button class="button danger" value="confirm">确认删除</button></div></form></dialog>
+</body>
+</html>

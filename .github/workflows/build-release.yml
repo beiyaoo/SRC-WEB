@@ -1,0 +1,77 @@
+name: 构建 SRC 发布文件
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 选择要构建的发布文件
+        required: true
+        type: choice
+        default: 更新包
+        options:
+          - 更新包
+          - 完整包
+          - 更新脚本
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PACKAGE_KIND: ${{ inputs.package }}
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: 安装 Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+
+      - name: 补齐完整包的生产依赖
+        if: inputs.package == '完整包'
+        run: python .github/scripts/prepare-full.py
+
+      - name: 构建并校验所选文件
+        id: build
+        shell: bash
+        run: |
+          version=$(python -c 'import json; print(json.load(open("package.json", encoding="utf-8"))["version"])')
+          case "$PACKAGE_KIND" in
+            更新包)
+              name="SRC-Web-IP-${version}-code"
+              archive="release-output/${name}.zip"
+              python tools/release/build.py --version "$version" --out "$archive"
+              python tools/release/verify.py "$archive"
+              ;;
+            完整包)
+              name="SRC-Web-IP-${version}-full-no-data"
+              archive="release-output/${name}.zip"
+              python tools/release/full.py build --version "$version" --out "$archive"
+              python tools/release/full.py verify "$archive"
+              ;;
+            更新脚本)
+              name="SRC-Web-IP-${version}-updater"
+              python tools/release/roster_updater.py --baseline-catalog tools/release/roster-baselines-3.18.23.json --out "release-output/${name}.py"
+              ;;
+            *)
+              echo '未知的发布文件选项。' >&2
+              exit 1
+              ;;
+          esac
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: 上传构建结果
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: release-output/
+          if-no-files-found: error
+          compression-level: 0

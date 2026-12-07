@@ -1,0 +1,12 @@
+*
+!package.json
+!package-lock.json
+!server.mjs
+!lib/
+!lib/**
+!public/
+!public/**
+!.protected-assets/
+!.protected-assets/**
+!scripts/
+!scripts/backup.mjs

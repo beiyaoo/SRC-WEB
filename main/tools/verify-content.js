@@ -1,0 +1,121 @@
+'use strict';
+const fs=require('fs'),path=require('path'),os=require('os'),assert=require('assert/strict');
+const {spawn}=require('child_process');
+const {connect,waitForDevtools}=require('./screenshot');
+const {publicAddress,frameAllowed,createEmbedStatus}=require('../lib/embed-status');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+  let checks=0;const check=(v,label)=>{assert.ok(v,label);checks++;};
+  for(const address of ['127.0.0.1','10.1.2.3','169.254.169.254','192.168.1.1','::1','::ffff:127.0.0.1','fd00::1'])check(!publicAddress(address),'拒绝内网探测');
+  check(publicAddress('8.8.8.8'),'识别公共地址');
+  check(!frameAllowed({'x-frame-options':'DENY'},'https://live.example','https://src.example'),'拒绝禁止嵌入的页面');
+  check(!frameAllowed({'content-security-policy':"frame-ancestors 'none'"},'https://live.example','https://src.example'),'处理 CSP 限制');
+  check(frameAllowed({'content-security-policy':'frame-ancestors https://src.example'},'https://live.example','https://src.example'),'允许配置的嵌入来源');
+  let probes=0;const cached=createEmbedStatus(async()=>{probes++;throw Error('down');});
+  check(!(await cached({url:'https://example.com',disabled:true},'https://src.example')).available&&probes===0,'暂停嵌入时不请求外站');
+  await Promise.all([cached({url:'https://example.com'},'https://src.example'),cached({url:'https://example.com'},'https://src.example')]);
+  check(probes===1,'故障检查合并并缓存');
+  const state=fs.mkdtempSync(path.join(os.tmpdir(),'src-content-'));fs.mkdirSync(path.join(state,'config'));fs.mkdirSync(path.join(state,'data'));
+  const screenshots=path.join(state,'screenshots');fs.mkdirSync(screenshots);
+  const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../config/site.json'),'utf8'));delete fixture.content;
+  fs.writeFileSync(path.join(state,'config/site.json'),JSON.stringify(fixture));fs.writeFileSync(path.join(state,'config/admin.json'),JSON.stringify({password:'cms-test-password',secret:'isolated-cms-secret'}));
+  const port=5600+Math.floor(Math.random()*90),base='http://127.0.0.1:'+port;
+  const server=spawn(process.execPath,[path.join(__dirname,'../server.js')],{env:{...process.env,SRC_STATE_DIR:state,HOST:'127.0.0.1',PORT:String(port)},stdio:'ignore',windowsHide:true});
+  let cookie='',client,browser;
+  async function api(url,method='GET',data){const r=await fetch(base+url,{method,headers:{'Content-Type':'application/json',Cookie:cookie},body:data?JSON.stringify(data):undefined});if(url.endsWith('/login')&&r.ok)cookie=r.headers.get('set-cookie').split(';')[0];return {status:r.status,...await r.json()};}
+  let cfg,revision;
+  async function refresh(){const r=await api('/api/admin/overview');cfg=r.config;revision=r.revision;}
+  async function save(){const r=await api('/api/admin/config','PUT',{config:cfg,revision});check(r.ok,r.message||'保存内容');revision=r.revision;cfg=r.config;const current=await api('/api/admin/overview');check(current.revision===revision,'保存响应版本与重新读取版本一致');assert.deepEqual(current.config,cfg,'保存后配置值保持一致');}
+  async function page(route){const r=await fetch(base+route);return {status:r.status,html:await r.text()};}
+  try {
+    for(let i=0;i<60;i++){try{if((await fetch(base+'/api/health')).ok)break;}catch{}await wait(100);}
+    await api('/api/admin/login','POST',{password:'cms-test-password'});await refresh();
+    check(cfg.content.games.length===13&&cfg.content.notices.length===2,'旧配置包含当前游戏和公告');
+    cfg.content.notices.push({slug:'test-news',title:'测试公告 <script>bad</script>',summary:'新的摘要',sections:[{title:'活动说明',paragraphs:['这里是后台发布的正文。']}],published:false});
+    cfg.content.pages.push({slug:'test-page',title:'新页面测试',type:'article',sections:[{title:'介绍',paragraphs:['新页面正文']}],url:'',published:false});
+    const staleRevision=revision;
+    cfg.content.unavailable.title='这个页面暂不可用';await save();
+    const stale=structuredClone(cfg);stale.content.unavailable.title='另一个窗口的过期修改';
+    check((await api('/api/admin/config','PUT',{config:stale,revision:staleRevision})).status===409,'真实内容更新后拒绝另一窗口的过期版本');
+    check((await api('/api/admin/overview')).config.content.unavailable.title==='这个页面暂不可用','冲突保存不覆盖已保存内容');
+    const stableRevision=revision;
+    cfg=JSON.parse(JSON.stringify(cfg,(_key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).reverse()):value));
+    await save();check(revision===stableRevision,'仅重排对象字段不改变配置版本');
+    const orderedNavigation=structuredClone(cfg.content.navigation);
+    cfg.content.navigation.reverse();await save();check(revision!==stableRevision,'数组顺序变化仍改变配置版本');
+    cfg.content.navigation=orderedNavigation;await save();check(revision===stableRevision,'恢复数组顺序恢复相同配置版本');
+    check((await api('/api/site')).members.length===0,'默认不编造成员资料');
+    cfg.content.members=[{id:'Test_Left',role:'活动组织',bio:'这是测试成员介绍。',skin:'/missing-skin.png',avatar:'/missing-avatar.png',published:true},{id:'Test_Right',role:'技术支持',bio:'切换后的成员介绍。',skin:'',avatar:'',published:true},{id:'Draft',published:false}];await save();
+    check((await api('/api/site')).members.length===2,'成员草稿不出现在公开接口');
+    check((await page('/notices/test-news/')).status===404&&!(await page('/notices/')).html.includes('test-news'),'草稿不可公开访问');
+    check((await page('/pages/test-page/')).html.includes('这个页面暂不可用'),'未上线新页面显示自定义提示页');
+    cfg.content.notices.at(-1).published=true;cfg.content.pages[0].published=true;
+    cfg.content.games[0].name='编辑后的游戏';cfg.content.games[0].sections[0].paragraphs=['修改后的规则'];
+    cfg.content.navigation.push({label:'新页面导航',url:'/pages/test-page/',visible:true,newTab:false});await save();
+    const notice=await page('/notices/test-news/');check(notice.status===200&&notice.html.includes('&lt;script&gt;bad&lt;/script&gt;')&&!notice.html.includes('<script>bad'),'发布公告并安全显示标题');
+    check((await page('/games/weapon-brawl/')).html.includes('修改后的规则')&&(await page('/')).html.includes('编辑后的游戏'),'游戏详情与首页同步');
+    check((await page('/pages/test-page/')).html.includes('新页面正文')&&(await page('/')).html.includes('新页面导航'),'新页面上线与导航生效');
+    cfg.content.pageSettings.games=false;await save();check((await page('/games/')).status===404&&(await page('/games/weapon-brawl/')).status===404,'栏目下线包含其详情页');
+    cfg.content.pageSettings.games=true;cfg.content.games[0].published=false;await save();check((await page('/games/weapon-brawl/')).status===404&&!(await page('/games/')).html.includes('编辑后的游戏'),'单个游戏可下线');
+    check(!(await api('/api/embed-status?key=live')).available,'赛况嵌入默认暂停');
+    cfg.content.live={...cfg.content.live,disabled:false,url:'https://127.0.0.1/'};await save();check(!(await api('/api/embed-status?key=live')).available,'无效赛况网址显示暂未连接');
+    const invalid=structuredClone(cfg);invalid.content.navigation[0].url='javascript:alert(1)';check((await api('/api/admin/config','PUT',{config:invalid,revision})).status===400,'导航拒绝脚本链接');
+    console.log('内容发布、下线、校验与可用性接口通过；开始浏览器检查…');
+    const cdp=9500+Math.floor(Math.random()*80);
+    browser=spawn('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',['--headless=new','--disable-gpu','--enable-unsafe-swiftshader','--no-sandbox','--no-first-run','--hide-scrollbars','--remote-debugging-port='+cdp,'--user-data-dir='+path.join(state,'edge'),'about:blank'],{stdio:'ignore',windowsHide:true});
+    await waitForDevtools(cdp);const target=await(await fetch(`http://127.0.0.1:${cdp}/json/new?about:blank`,{method:'PUT'})).json();client=await connect(target.webSocketDebuggerUrl);
+    await client.send('Page.enable');await client.send('Runtime.enable');
+    const errors=[];client.on(m=>{if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);});
+    const evaluate=async expression=>{const r=await client.send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+    const until=async e=>{for(let i=0;i<120;i++){try{if(await evaluate(e))return;}catch{}await wait(100);}throw Error('等待超时 '+e);};
+    const click=selector=>evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+    const input=(selector,value)=>evaluate(`{const n=document.querySelector(${JSON.stringify(selector)});n.value=${JSON.stringify(value)};n.dispatchEvent(new Event('input',{bubbles:true}));}`);
+    await client.send('Emulation.setDeviceMetricsOverride',{width:1363,height:900,deviceScaleFactor:1,mobile:false});
+    await client.send('Network.enable');
+    const split=cookie.indexOf('=');await client.send('Network.setCookie',{name:cookie.slice(0,split),value:cookie.slice(split+1),url:base,httpOnly:true});
+    await client.send('Page.navigate',{url:base+'/admin/'});await until('!document.getElementById("app").hidden && document.querySelector("[data-cms-path]")');
+    for(const tab of ['notices','games','navigation','pages','live','members']){await click('[data-admin-tab='+tab+']');check(await evaluate(`!document.getElementById('panel-${tab}').hidden && document.getElementById('content-${tab}').children.length>0`),'新后台入口可用 '+tab);}
+    await input('[data-cms-path="content.members.0.id"]','invalid!');await click('[data-member-lookup="content.members.0"]');
+    await until('document.querySelector("[data-member-status]").textContent.includes("问号皮肤")');
+    check(await evaluate('document.querySelector(\'[data-cms-path="content.members.0.skin"]\').value==="/assets/default-player-skin.png"'),'后台查询失败自动使用问号皮肤');
+    await input('[data-cms-path="content.members.0.id"]','Test_Left');
+    await input('[data-cms-path="content.members.0.skin"]','/missing-skin.png');
+    await input('[data-cms-path="content.members.0.pose"]','cheer');
+    await input('[data-cms-path="content.members.1.pose"]','wave');
+    await click('[data-admin-tab=notices]');await input('[data-cms-path="content.notices.0.title"]','浏览器编辑公告');await click('#btn-save');await until('document.getElementById("dirty").textContent.startsWith("已保存")');
+    check((await page('/notices/rules/')).html.includes('浏览器编辑公告'),'后台实际输入保存后页面更新');
+    check((await api('/api/site')).members[0].pose==='cheer'&&(await api('/api/site')).members[1].pose==='wave','成员动作通过后台保存并提供给前台');
+    await click('[data-admin-tab=pages]');await evaluate('document.querySelector(".cms-card").open=true');
+    fs.writeFileSync(path.join(screenshots,'content-admin.png'),Buffer.from((await client.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    for(const width of [390,320]){await client.send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});for(const tab of ['notices','games','navigation','pages','live']){await click('[data-admin-tab='+tab+']');check(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'后台无横向溢出 '+tab+width);}}
+    await client.send('Emulation.setDeviceMetricsOverride',{width:1363,height:1000,deviceScaleFactor:1,mobile:false});
+    await client.send('Page.navigate',{url:base+'/'});await until('document.querySelector("#about") && document.readyState==="complete"');
+    check(await evaluate('!document.querySelector("#live-scores, [data-embed-key=live]") && document.getElementById("champions").nextElementSibling.nextElementSibling.id==="about"'),'首页移除积分榜后冠军与关于我们连续显示');
+    await refresh();cfg.content.pages[0].type='embed';cfg.content.pages[0].url='';await save();
+    await client.send('Page.navigate',{url:base+'/pages/test-page/'});await until('document.querySelector("[data-embed-key]") && document.readyState==="complete"');await evaluate('document.querySelector("[data-embed-key]").scrollIntoView({behavior:"instant"})');
+    await until('document.querySelector("[data-embed-key]").dataset.state==="unavailable"');
+    check(await evaluate('document.querySelector("[data-embed-frame]").hidden && !document.querySelector("[data-embed-fallback]").hidden && document.querySelector("[data-embed-fallback] h1").textContent==="这个页面暂不可用"'),'无法访问时显示自定义页面提示');
+    await wait(1200);fs.writeFileSync(path.join(screenshots,'content-live.png'),Buffer.from((await client.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await client.send('Fetch.enable',{patterns:[{urlPattern:'*/api/embed-status*'},{urlPattern:'https://scores.example/*'}]});
+    client.on(m=>{if(m.method!=='Fetch.requestPaused')return;const json=m.params.request.url.includes('/api/embed-status');client.send('Fetch.fulfillRequest',{requestId:m.params.requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:json?'application/json':'text/html'}],body:Buffer.from(json?JSON.stringify({available:true,url:'https://scores.example/'}):'<h1>实时积分测试</h1>').toString('base64')});});
+    await click('[data-embed-retry]');await until('document.querySelector("[data-embed-key]").dataset.state==="live"');check(await evaluate('!document.querySelector("[data-embed-frame]").hidden && document.querySelector("[data-embed-open]").href==="https://scores.example/"'),'可访问网站显示 iframe 与新窗口链接');
+    await evaluate('window.dispatchEvent(new Event("offline"))');check(await evaluate('document.querySelector("[data-embed-frame]").hidden'),'断线立即显示页面提示');await client.send('Fetch.disable');
+    await client.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});check(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'自定义嵌入页面手机布局无溢出');
+    await client.send('Page.navigate',{url:base+'/missing-page/'});await until('document.querySelector(".page-unavailable-home")');check(await evaluate('document.querySelector(".page-unavailable-home").getAttribute("href")==="/"'),'404 提供返回主页入口');
+    check(await evaluate('navigator.serviceWorker.getRegistrations().then(items=>items.length===0)'),'首次访问不安装旧版离线缓存');
+    await client.send('Emulation.setDeviceMetricsOverride',{width:1363,height:1000,deviceScaleFactor:1,mobile:false});
+    await client.send('Page.navigate',{url:base+'/about/'});await until('document.querySelectorAll(".team-member").length===2');
+    await evaluate('document.querySelector(".team-showcase").scrollIntoView({behavior:"instant",block:"center"})');
+    await until('document.querySelector(".team-stage").dataset.state==="ready"');
+    check(await evaluate('document.querySelector(".team-stage").dataset.fallback==="true" && document.querySelector(".team-stage").dataset.renderer==="skin3d"'),'失效皮肤加载为 skin3d 问号人物');
+    check(await evaluate('document.querySelector(".team-stage").dataset.pose==="cheer"'),'首位成员使用配置的欢呼姿势');
+    await click('[data-member-index="1"]');await click('[data-member-index="0"]');await click('[data-member-index="1"]');
+    await until('document.querySelector(".team-stage").dataset.state==="ready"');
+    check(await evaluate('document.querySelector("[data-member-id]").textContent==="Test_Right" && document.querySelector("[data-member-bio]").textContent==="切换后的成员介绍。" && document.querySelectorAll(".team-stage canvas").length===1'),'快速切换保持最后一个人物及介绍');
+    check(await evaluate('document.querySelector(".team-stage").dataset.pose==="wave"'),'切换成员同步更换静态姿势');
+    await wait(600);fs.writeFileSync(path.join(screenshots,'team-desktop.png'),Buffer.from((await client.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    for(const width of [390,320]){await client.send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});await wait(200);check(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'成员卡片手机无溢出 '+width);}
+    fs.writeFileSync(path.join(screenshots,'team-mobile.png'),Buffer.from((await client.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    assert.deepEqual(errors,[]);console.log('通过 '+checks+' 项内容管理、页面提示与浏览器检查。');
+  }finally{client?.close();if(browser){browser.kill();spawn('taskkill',['/PID',String(browser.pid),'/T','/F'],{stdio:'ignore',windowsHide:true});}server.kill();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

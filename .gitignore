@@ -1,0 +1,33 @@
+# Runtime state and legacy state awaiting the first migration.
+/data/
+/.runtime/
+/.updates/
+/logs/
+/https/data/
+/main/config/
+/main/data/
+/live/data/
+/registration/data/
+/settings.json
+/*密码.txt
+/后台登录说明.txt
+/settings-IP示例.json
+/release-output/
+/.prepare-full-*/
+**/.env
+**/.env.*
+!**/.env.example
+# Reproducible build output and local dependencies.
+**/node_modules/
+**/.protected-assets/
+**/.runtime/
+**/.gradle/
+**/build/
+**/__pycache__/
+*.pyc
+/live/artifacts/
+/runtime/*.exe
+/releases/
+*.bak
+*.log
+*.sqlite*

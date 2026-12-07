@@ -1,0 +1,8 @@
+{
+  "version": "28.1.0",
+  "binaries": {
+    "win32-x64": {"name":"gitea-28.1.0-windows-amd64.exe","sha256":"68495c963bab1bfcbbe5b48916c7f362a49aca931583575e09763a02ddf63e2d"},
+    "linux-x64": {"name":"gitea-28.1.0-linux-amd64","sha256":"ea93cfa4a300564ac457d3903469fea49ec5a4da37d0cebaa435f8e329ea64d0"},
+    "linux-arm64": {"name":"gitea-28.1.0-linux-arm64","sha256":"47bf18a8e4602b17910cd660a902541e2c13b67c732f2607da8326fa3cd46805"}
+  }
+}

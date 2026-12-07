@@ -1,0 +1,66 @@
+.player-main{display:flex;justify-content:center;padding-top:64px;padding-bottom:64px}
+.player-card{width:100%;max-width:600px;padding:40px;border:1px solid var(--line,#dbe8e8);border-radius:24px;background:var(--surface,#fff);box-shadow:0 18px 60px #143d3910}
+.player-card h1{font-size:30px;margin:14px 0}.player-intro{line-height:1.8;margin-bottom:28px}.player-card label{display:block;font-weight:700;margin-bottom:10px}
+.player-search-row{display:flex;gap:12px}.player-search-row .input{min-width:0;flex:1}.player-search-row .button{white-space:nowrap}
+.player-profile{display:flex;align-items:center;gap:18px;padding:24px 0}.player-profile img,.player-avatar{image-rendering:pixelated;border-radius:10px;background:#dcefed}.player-profile strong{display:block;font-size:24px}.player-profile p{margin:6px 0;font-size:14px}.player-footnote{font-size:13px;opacity:.65;margin:26px 0 0;line-height:1.8}
+.player-toolbar{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:14px;margin:0 0 20px;padding:14px 18px;border:1px solid var(--line,#dbe8e8);border-radius:14px;background:var(--surface,#fff)}.player-toolbar .player-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end}.player-toolbar [data-player-face]{display:block;width:36px;height:36px}.player-toolbar .player-avatar{display:block;width:36px;height:36px;border-radius:4px;background:#000}.player-toolbar strong{min-width:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.player-toolbar .player-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0 8px;min-height:40px;font:inherit;font-size:14px;line-height:1.4;white-space:nowrap;color:var(--accent);text-decoration:none;border:0;border-radius:4px;background:transparent;cursor:pointer}
+.player-profile .player-avatar{display:block;width:64px;height:64px;flex:none;border-radius:4px;background:#000}
+.current-account-copy{min-width:0;overflow-wrap:anywhere}
+.skin-profile-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+.skin-profile-controls .button{min-height:40px;flex-shrink:0;font-size:13px}
+.player-profile .skin-profile-message{flex:1 1 220px;margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
+.player-profile .skin-profile-message.field-error{color:var(--error,var(--red,#e48989))}
+.player-gate{padding:55px 24px;text-align:center}.player-gate p{margin:18px 0 24px;line-height:1.8}
+@media(max-width:600px){.player-main{padding-top:24px}.player-card{padding:25px 20px}.player-card h1{font-size:26px}.player-search-row{flex-direction:column}.player-toolbar{grid-template-columns:36px minmax(0,1fr)}.player-toolbar .player-actions{grid-column:1/-1}}
+
+.account-tabs{flex-wrap:wrap;margin:22px 0}.player-card .field{margin:18px 0}.player-card .field>.input{width:100%;box-sizing:border-box}.player-card #account-submit{margin-top:12px}.player-card .field-error{line-height:1.7}
+.player-card .registration-error{display:block;margin-top:6px;font-size:13px;font-weight:400}.player-card .input[aria-invalid="true"]{border-color:var(--danger,#bc6253)}
+.password-control{position:relative;display:flex;align-items:center}
+.password-control>.input{width:100%;min-width:0;box-sizing:border-box;padding-right:52px}
+.password-control .password-toggle{position:absolute;right:2px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.password-toggle svg{display:block;pointer-events:none}
+.password-control .password-toggle:hover{color:var(--ink)}
+.password-control .password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.password-control .input::-ms-reveal,.password-control .input::-ms-clear{display:none}
+@keyframes verification-autofill{from{opacity:.99}to{opacity:1}}
+input[data-verification-code]:-webkit-autofill{animation:verification-autofill .01s}
+input[data-verification-code]:autofill{animation:verification-autofill .01s}
+.stream-profile-form{margin:24px 0;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.stream-profile-form h2{margin:0 0 10px;font-size:18px}
+.stream-profile-note{margin:0 0 18px;font-size:12px;line-height:1.8;color:var(--muted)}
+.stream-profile-form .field{margin-bottom:16px}
+.stream-profile-form button:disabled{opacity:.6;cursor:wait}
+.stream-profile-message{margin:12px 0 0;font-size:12px;font-weight:600}
+.minecraft-profile-form{margin:24px 0;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.minecraft-profile-form h2{margin:0 0 16px;font-size:18px}
+.minecraft-name-update{margin:20px 0;padding-top:18px;border-top:1px solid var(--line);min-width:0}
+.player-card .minecraft-name-update>label{margin:0 0 8px;font-size:14px}
+.minecraft-name-update-row{display:flex;align-items:stretch;gap:10px;min-width:0}
+.minecraft-name-update-row .input{width:100%;flex:1;min-width:0}
+.minecraft-name-update-row .button{flex-shrink:0;white-space:nowrap}
+.minecraft-name-update .minecraft-note{margin:10px 0 0}
+.minecraft-identity{display:grid;gap:14px;margin:0 0 20px;min-width:0}
+.minecraft-identity>div{min-width:0}
+.minecraft-identity dt,.minecraft-uuid-label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:5px}
+.minecraft-identity dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#minecraft-current-name{font-size:20px;font-weight:750}
+.minecraft-uuid{font:12px/1.8 "Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.minecraft-preview-identity{min-width:0}
+.minecraft-preview-identity .minecraft-uuid-label{margin-top:8px}
+.player-card .minecraft-check{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.7;margin:14px 0 7px;cursor:pointer}
+.minecraft-check input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--accent)}
+.minecraft-check span{min-width:0;overflow-wrap:anywhere}
+.minecraft-note{margin:0 0 16px;font-size:12px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
+.minecraft-profile-form .button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.minecraft-profile-form button:disabled{opacity:.6;cursor:wait}
+#minecraft-last-synced{margin:14px 0 0}
+.minecraft-profile-message{margin:12px 0 0;font-size:12px;font-weight:600;line-height:1.8;overflow-wrap:anywhere}
+@media(max-width:600px){.minecraft-profile-form,.stream-profile-form{padding:18px 14px}.player-profile{gap:12px}.minecraft-preview-identity strong{font-size:20px;overflow-wrap:anywhere}.minecraft-profile-form .button-row .button{max-width:100%;white-space:normal}}
+@media(max-width:600px){.minecraft-name-update-row{flex-direction:column}.minecraft-name-update-row .input{font-size:16px}.minecraft-name-update-row .button{white-space:normal}}
+.qq-binding-panel{margin:24px 0;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.qq-binding-panel h2{margin:0 0 12px;font-size:18px}.qq-binding-note{color:var(--muted);font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.qq-binding-status,.qq-binding-feedback{font-size:14px;line-height:1.8;overflow-wrap:anywhere}.qq-binding-feedback:empty{display:none}
+.qq-binding-panel .button-row{display:flex;flex-wrap:wrap;gap:10px}.qq-binding-panel button:disabled{opacity:.6;cursor:wait}
+.qq-binding-command{margin-top:18px}.qq-binding-command label{font-size:14px;line-height:1.8}.qq-binding-command .input{display:block;box-sizing:border-box;width:100%;margin-top:8px;font-size:16px;font-family:Consolas,monospace}
+@media(max-width:600px){.qq-binding-panel{padding:18px 14px}.qq-binding-panel .button{max-width:100%;white-space:normal}}

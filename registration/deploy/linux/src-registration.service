@@ -1,0 +1,23 @@
+[Unit]
+Description=SRC Minecraft registration
+After=network.target
+
+[Service]
+Type=simple
+User=src-registration
+Group=src-registration
+WorkingDirectory=/opt/src-registration
+
+ExecStart=/usr/local/bin/node --env-file=/opt/src-registration/.env /opt/src-registration/server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/src-registration/data
+
+[Install]
+WantedBy=multi-user.target

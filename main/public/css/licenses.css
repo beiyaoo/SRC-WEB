@@ -1,0 +1,26 @@
+.licenses-intro { max-width:760px; margin:24px 0 38px; color:var(--muted); font-size:14px; line-height:1.9; }
+.licenses-group + .licenses-group { margin-top:42px; }
+.licenses-group-heading { display:flex; align-items:baseline; justify-content:space-between; gap:18px; margin-bottom:18px; }
+.licenses-group-heading h2 { margin:0; font-size:22px; color:var(--ink); }
+.licenses-group-heading > span { flex:none; color:var(--muted); font-size:12px; }
+.licenses-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.license-card { min-width:0; padding:26px; border:1px solid var(--page-line); border-radius:3px 18px 3px 3px; background:var(--page-surface); }
+.license-card-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.license-card h3 { min-width:0; margin:0; color:var(--ink); font-size:20px; line-height:1.4; overflow-wrap:anywhere; }
+.license-card h3 small { display:block; margin-top:5px; color:var(--muted); font-size:12px; font-weight:400; }
+.license-tag { flex:none; padding:6px 9px; border:1px solid var(--page-line); border-radius:3px; background:var(--forest-soft); color:var(--accent); font-size:11px; }
+.license-card > p { margin:18px 0 22px; color:var(--muted); font-size:13px; line-height:1.8; }
+.license-card ul { margin:0; padding:0; list-style:none; }
+.license-card li + li { margin-top:10px; }
+.license-card a { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--page-line); color:var(--accent); font-size:13px; text-decoration:none; line-height:1.6; }
+.license-card a:hover { text-decoration:underline; text-underline-offset:4px; }
+.license-card a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+@media(max-width:640px) {
+  .licenses-grid { grid-template-columns:1fr; gap:14px; }
+  .license-card { padding:22px 20px; }
+  .license-card-heading { gap:10px; }
+  .license-card h3 { font-size:19px; }
+  .license-tag { font-size:10px; padding:5px 7px; }
+  .licenses-group-heading h2 { font-size:20px; }
+  .licenses-intro { margin-bottom:30px; font-size:13px; }
+}

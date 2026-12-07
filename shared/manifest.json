@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "source": "shared/server/admin-access.cjs",
+      "targets": [
+        "main/lib/admin-access.cjs",
+        "live/server/admin-access.cjs",
+        "registration/lib/admin-access.cjs"
+      ]
+    },
+    {
+      "source": "shared/server/site-bridge.cjs",
+      "targets": [
+        "main/lib/site-bridge.cjs",
+        "live/server/site-bridge.cjs",
+        "registration/lib/site-bridge.cjs"
+      ]
+    },
+    {
+      "source": "shared/server/site-filing.cjs",
+      "targets": [
+        "main/lib/site-filing.cjs",
+        "live/server/site-filing.cjs",
+        "registration/lib/site-filing.cjs"
+      ]
+    },
+    {
+      "source": "shared/server/live-attention.cjs",
+      "targets": [
+        "main/lib/live-attention.cjs",
+        "registration/lib/live-attention.cjs"
+      ]
+    },
+    {
+      "source": "shared/server/web-protection.cjs",
+      "targets": [
+        "launcher/web-protection.cjs",
+        "main/lib/web-protection.cjs",
+        "live/server/web-protection.cjs",
+        "registration/lib/web-protection.cjs"
+      ]
+    },
+    {
+      "source": "shared/public/theme.js",
+      "targets": [
+        "main/public/js/theme.js",
+        "live/public/theme.js",
+        "registration/public/theme.js"
+      ]
+    },
+    {
+      "source": "shared/public/account.js",
+      "targets": [
+        "main/public/account.js",
+        "live/public/account.js",
+        "registration/public/account.js"
+      ]
+    },
+    {
+      "source": "shared/public/account.css",
+      "targets": [
+        "main/public/account.css",
+        "live/public/account.css",
+        "registration/public/account.css"
+      ]
+    },
+    {
+      "source": "shared/public/site-navigation.js",
+      "targets": [
+        "main/public/site-navigation.js",
+        "live/public/site-navigation.js",
+        "registration/public/site-navigation.js"
+      ]
+    },
+    {
+      "source": "shared/public/site-filing.js",
+      "targets": [
+        "main/public/site-filing.js",
+        "live/public/site-filing.js",
+        "registration/public/site-filing.js"
+      ]
+    },
+    {
+      "source": "shared/public/site-filing.css",
+      "targets": [
+        "main/public/site-filing.css",
+        "live/public/site-filing.css",
+        "registration/public/site-filing.css"
+      ]
+    },
+    {
+      "source": "shared/public/pixel-avatar.js",
+      "targets": [
+        "main/public/js/pixel-avatar.js",
+        "live/public/pixel-avatar.js",
+        "registration/public/pixel-avatar.js"
+      ]
+    },
+    {
+      "source": "shared/public/sidebar.js",
+      "targets": [
+        "main/public/js/sidebar.js",
+        "live/public/sidebar.js",
+        "registration/public/sidebar.js"
+      ]
+    },
+    {
+      "source": "shared/public/masthead.css",
+      "targets": [
+        "main/public/css/masthead.css",
+        "live/public/masthead.css",
+        "registration/public/masthead.css"
+      ]
+    },
+    {
+      "source": "shared/public/vendor/magic-ui/effects.js",
+      "targets": [
+        "main/public/vendor/magic-ui/effects.js",
+        "live/public/vendor/magic-ui/effects.js",
+        "registration/public/vendor/magic-ui/effects.js"
+      ]
+    },
+    {
+      "source": "shared/public/vendor/magic-ui/LICENSES.txt",
+      "targets": [
+        "main/public/vendor/magic-ui/LICENSES.txt",
+        "live/public/vendor/magic-ui/LICENSES.txt",
+        "registration/public/vendor/magic-ui/LICENSES.txt"
+      ]
+    },
+    {
+      "source": "shared/public/admin-ui.js",
+      "targets": [
+        "main/public/admin-ui.js",
+        "live/public/admin-ui.js",
+        "registration/public/admin-ui.js"
+      ]
+    },
+    {
+      "source": "shared/public/subsite-navigation.css",
+      "targets": [
+        "live/public/site-navigation.css",
+        "registration/public/site-navigation.css"
+      ]
+    },
+    {
+      "source": "shared/public/teams.js",
+      "targets": [
+        "live/public/teams.js",
+        "registration/public/teams.js"
+      ]
+    },
+    {
+      "source": "shared/public/roster-publication.js",
+      "targets": [
+        "live/public/roster-publication.js",
+        "registration/public/roster-publication.js"
+      ]
+    },
+    {
+      "source": "shared/public/roster-publication.css",
+      "targets": [
+        "live/public/roster-publication.css",
+        "registration/public/roster-publication.css"
+      ]
+    }
+  ]
+}

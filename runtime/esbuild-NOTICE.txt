@@ -1,0 +1,12 @@
+esbuild 0.28.2 — MIT License (see esbuild-LICENSE.txt)
+Project: https://esbuild.github.io/
+
+Windows x64 compiler:
+https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz
+SHA-512 integrity: sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g==
+
+License source:
+https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz
+SHA-512 integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==
+
+Both packages were verified against main/package-lock.json before extraction.

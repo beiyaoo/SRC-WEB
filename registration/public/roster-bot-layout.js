@@ -1,0 +1,17 @@
+export function rosterBotLayout(){return `<section class="roster-insights roster-bot" aria-label="分队助手">
+  <div class="roster-bot-context"><span data-insights-summary role="status">正在读取参考…</span><button type="button" data-open-bot-settings><span data-setting-caption>设置人数</span> ›</button></div>
+  <div class="roster-bot-tabs" role="tablist" aria-label="分队助手内容">${[['chat','对话'],['suggestion','分队建议'],['data','参考资料']].map(([key,title],i)=>`<button type="button" role="tab" id="roster-bot-tab-${key}" aria-controls="roster-bot-view-${key}" aria-selected="${i===0}" tabindex="${i===0?'0':'-1'}" data-bot-tab="${key}">${title}</button>`).join('')}</div>
+  <div class="roster-bot-views">
+    <section class="roster-bot-view roster-bot-chat" id="roster-bot-view-chat" role="tabpanel" aria-labelledby="roster-bot-tab-chat" data-bot-view="chat"><ol class="roster-bot-messages" data-bot-messages role="log" aria-live="polite" aria-relevant="additions" aria-label="分队建议对话"></ol><div class="roster-bot-shortcuts" aria-label="快捷提问"><button class="button subtle small" type="button" data-generate-suggestion>生成建议</button><button class="button subtle small" type="button" data-bot-command="mutual">互选队友</button><button class="button subtle small" type="button" data-bot-command="history">历史均分</button><button class="button subtle small" type="button" data-bot-command="teams">当前队伍</button></div></section>
+    <section class="roster-bot-view" id="roster-bot-view-suggestion" role="tabpanel" aria-labelledby="roster-bot-tab-suggestion" data-bot-view="suggestion" hidden><p class="roster-bot-error" data-suggestion-error role="status" hidden></p><div data-suggestion-preview></div></section>
+    <section class="roster-bot-view roster-bot-reference" id="roster-bot-view-data" role="tabpanel" aria-labelledby="roster-bot-tab-data" data-bot-view="data" hidden>
+      <div class="roster-bot-settings"><h3>建议范围</h3><div class="roster-suggestion-options"><label class="field"><span>每队最多人数</span><input class="input" data-team-capacity type="number" inputmode="numeric" min="1" max="64" step="1" aria-label="每队最多人数" placeholder="请填写人数"></label><label class="check-label"><input type="checkbox" data-include-pending>纳入待分配玩家</label></div><p class="note-muted" data-capacity-note></p></div>
+      <p data-insights-status role="status">正在读取本届参考…</p><div data-insights-content hidden>
+        <details class="roster-bot-data" data-bot-section="teams"><summary>当前队伍</summary><div data-current-summary></div></details>
+        <details class="roster-bot-data" data-bot-section="mutual"><summary>互选必组队友</summary><p class="note-muted" data-preference-description></p><div data-mutual-groups></div></details>
+        <details class="roster-bot-data" data-bot-section="history"><summary>历史个人均分</summary><p class="note-muted" data-history-description></p><div data-history-table></div></details>
+      </div><details class="roster-bot-data"><summary>建议规则与计分说明</summary><p class="note-muted">已知合计只统计有有效历史成绩的玩家。无历史成绩标记为新玩家，旁边展示本届问卷的 PVP、跑酷、团队协作三项自评分；未填显示未填写。自评不换算为历史成绩。</p><p class="note-muted">建议先平衡人数和新玩家分布，再参考已知历史分。已有邀请的成员固定当前队，互选必组不拆散。导入仅修改草稿，保存与确认仍由管理员操作。</p></details>
+    </section>
+  </div>
+  <form class="roster-bot-compose" data-bot-form><label class="visually-hidden" for="roster-bot-input">向分队建议 Bot 提问</label><input class="input" id="roster-bot-input" data-bot-input maxlength="280" autocomplete="off" placeholder="说说你的分队需求…"><button class="button primary" type="submit">发送</button></form>
+</section>`;}

@@ -1,0 +1,1992 @@
+{
+  "baselines": [
+    {
+      "archiveSha256": "a7ec99c481d2b071326b5efe897bb5962df7c880d86be798131556a17624ed57",
+      "dependencies": [
+        "live/public/catalog.js",
+        "live/public/csv.js",
+        "live/public/rules.js",
+        "live/public/scoring.js",
+        "live/public/teams.js",
+        "live/public/tournament.js",
+        "live/server/admin-access.cjs",
+        "live/server/auth.js",
+        "live/server/avatars.js",
+        "live/server/competition.js",
+        "live/server/config.js",
+        "live/server/database.js",
+        "live/server/game-settings.js",
+        "live/server/leagues.js",
+        "live/server/obs-access.js",
+        "live/server/player-profiles.js",
+        "live/server/player-streams.js",
+        "live/server/profile-name-sync.js",
+        "live/server/roster-publication-routes.js",
+        "live/server/rules.js",
+        "live/server/score-migration.js",
+        "live/server/site-bridge.cjs",
+        "live/server/site-events.js",
+        "live/server/site-filing.cjs",
+        "live/server/site-games.js",
+        "live/server/store.js",
+        "live/server/stream-game-rules.js",
+        "live/server/stream-visibility.js",
+        "live/server/team-migration.js",
+        "live/server/team-template-rosters.js",
+        "live/server/utils.js",
+        "live/server/validation.js",
+        "live/server/web-protection.cjs",
+        "registration/lib/admin-access.cjs",
+        "registration/lib/avatars.mjs",
+        "registration/lib/database.mjs",
+        "registration/lib/direct-confirmations.mjs",
+        "registration/lib/editions.mjs",
+        "registration/lib/login-return.mjs",
+        "registration/lib/mail.mjs",
+        "registration/lib/offers.mjs",
+        "registration/lib/passwords.mjs",
+        "registration/lib/player-minecraft.mjs",
+        "registration/lib/player-streams.mjs",
+        "registration/lib/players.mjs",
+        "registration/lib/roster-publication.mjs",
+        "registration/lib/seed.mjs",
+        "registration/lib/site-bridge.cjs",
+        "registration/lib/site-events.mjs",
+        "registration/lib/site-filing.cjs",
+        "registration/lib/submission-identity.mjs",
+        "registration/lib/validation.mjs",
+        "registration/lib/web-protection.cjs",
+        "registration/public/admin-direct-player.js",
+        "registration/public/comparison-data.js",
+        "registration/public/mail-failures.js",
+        "registration/public/mail-status.js",
+        "registration/public/pixel-avatar.js",
+        "registration/public/player-avatar.js",
+        "registration/public/question-flow.js",
+        "registration/public/questionnaire-dialog.js",
+        "registration/public/registration-time.js",
+        "registration/public/request-id.js",
+        "registration/public/roster-publication.js",
+        "registration/public/round-card.js",
+        "registration/public/round-selection.js",
+        "registration/public/shared.js",
+        "registration/public/teams.js",
+        "shared/public/account.css",
+        "shared/public/account.js",
+        "shared/public/admin-ui.js",
+        "shared/public/masthead.css",
+        "shared/public/pixel-avatar.js",
+        "shared/public/roster-publication.css",
+        "shared/public/roster-publication.js",
+        "shared/public/sidebar.js",
+        "shared/public/site-filing.css",
+        "shared/public/site-filing.js",
+        "shared/public/site-navigation.js",
+        "shared/public/subsite-navigation.css",
+        "shared/public/teams.js",
+        "shared/public/theme.js",
+        "shared/server/admin-access.cjs",
+        "shared/server/site-bridge.cjs",
+        "shared/server/site-filing.cjs",
+        "shared/server/web-protection.cjs"
+      ],
+      "hashes": {
+        "docs/分队建议Bot.md": null,
+        "live/public/bilibili.js": "583d43ea640befd0bb5f37063030e01c3067d2f315a88e01d5a51421374fcf4b",
+        "live/public/score-privacy.js": "7d03925d5797db4609831a11c21e71d094aeea9da9c953b28d8601b8f721694f",
+        "live/server/manual-result.js": "7267e0ce700b43579af0d17da6f99ec45913fc651e2fe7dd88f182504d20da77",
+        "live/server/mc-sync.js": "7caba5b91a7316cec8058dcc68f88bc3bf8c703a75b2a281f6dd05f3dea03f37",
+        "live/server/roster-history.js": null,
+        "live/server/roster-publication.js": "19c285c6938721d46d93393b7542f099e4eba266613907132bb38a417c4adad0",
+        "live/server/round-breakdown.js": null,
+        "live/server/server.js": "79546d2f0948ff077e3d8c9af8bf0f1bc9b27d8ca3865bdd716a68fbddb15614",
+        "registration/lib/live-attention.cjs": null,
+        "registration/lib/qq-api.mjs": null,
+        "registration/lib/qq-bindings.mjs": null,
+        "registration/lib/qq-bot.mjs": null,
+        "registration/lib/qq-poster.mjs": null,
+        "registration/lib/qq-registration-reminders.mjs": null,
+        "registration/lib/qq-registration-source.mjs": null,
+        "registration/lib/qq-template-images.mjs": null,
+        "registration/lib/roster-carryover.mjs": "bb8b42d223d3bee0f36d635fb58894c7f85d3c215cd4de4a67d282f5d19d4fd2",
+        "registration/lib/roster-history.mjs": null,
+        "registration/lib/roster-insights.mjs": null,
+        "registration/lib/roster-self-ratings.mjs": null,
+        "registration/lib/submission-withdrawals.mjs": null,
+        "registration/lib/teammate-preferences.mjs": null,
+        "registration/public/admin-carryover.js": "b09c540d8eb32032ab152cd29810babd53a7e502b8036ba42c8101390e221249",
+        "registration/public/admin-offers.js": "2c8ff1a0e71a2f229d81fa93f75b52edbe44c86920e3b73aa9473e00971d6c76",
+        "registration/public/admin.html": "1becc8c216acdd748c907b11a1edbc82c2bd4f9897dc0dd8f14adeb7a853127e",
+        "registration/public/forest.css": "63adc6d90d81ffb747f4a4d6e03ddee9f1239e8c3679b75f35321d1415940fec",
+        "registration/public/portal.css": "27f5ccc33de91edb07d96fdbd1bcc56c0ec7e28f60d8d24bd5cfe66492483c46",
+        "registration/public/portal.js": "8b536264ff527b14a90311dae49c9ccf43dce90d84b5b96ee0b222c4e9744b70",
+        "registration/public/registration.js": "7bb1d9c5da2e1af781017e7b586d770d825ab38d90184e2120c1099bde465a66",
+        "registration/public/roster-balance.js": null,
+        "registration/public/roster-board.js": "604b8dde5010377469b8296b018dde63341d08ce70c7e57ad26f70f156793ff5",
+        "registration/public/roster-bot-commands.js": null,
+        "registration/public/roster-bot-layout.js": null,
+        "registration/public/roster-bot-window.js": null,
+        "registration/public/roster-drag-scroll.js": "88ee7c4dfe5036af613ece8ea3ab8abc86d8fa9efc91af2ad54c9a05c1d8a6fd",
+        "registration/public/roster-insights.css": null,
+        "registration/public/roster-insights.js": null,
+        "registration/public/styles.css": "e50f4565150d76db0ed187fc2b17a7c177605e07f6d6180bb3c44dae9d5c6059",
+        "registration/public/withdraw-submission.js": null,
+        "registration/server.mjs": "3adf805348dea71743680cec4f50f39fe6014e261f8d75e5357b794998f990be",
+        "shared/manifest.json": "de214bf3d411e651dfab33e3c17ae4f15e2525f09ed85ca9ee24bac3bb3226ba",
+        "shared/public/vendor/magic-ui/LICENSES.txt": null,
+        "shared/public/vendor/magic-ui/effects.js": null,
+        "shared/server/live-attention.cjs": null,
+        "tools/sync-shared.mjs": "85cdec6f2a037de59d8966bc2be17b165e0efdafbdb0f6ee073084fd38b95d6b"
+      },
+      "imports": {
+        "live/public/catalog.js": [
+          "./teams.js"
+        ],
+        "live/public/csv.js": [],
+        "live/public/rules.js": [],
+        "live/public/scoring.js": [
+          "./score-privacy.js"
+        ],
+        "live/public/teams.js": [],
+        "live/public/tournament.js": [
+          "./score-privacy.js",
+          "./catalog.js",
+          "./scoring.js",
+          "./teams.js"
+        ],
+        "live/server/admin-access.cjs": [],
+        "live/server/auth.js": [
+          "./admin-access.cjs",
+          "./config.js"
+        ],
+        "live/server/avatars.js": [],
+        "live/server/competition.js": [
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js"
+        ],
+        "live/server/config.js": [],
+        "live/server/database.js": [],
+        "live/server/game-settings.js": [
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js",
+          "./validation.js"
+        ],
+        "live/server/leagues.js": [
+          "../public/score-privacy.js",
+          "./team-migration.js",
+          "./store.js",
+          "./config.js",
+          "./validation.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./score-migration.js",
+          "./database.js",
+          "./site-games.js",
+          "./roster-publication.js"
+        ],
+        "live/server/obs-access.js": [],
+        "live/server/player-profiles.js": [
+          "./validation.js",
+          "./mc-sync.js",
+          "../public/catalog.js",
+          "../public/tournament.js"
+        ],
+        "live/server/player-streams.js": [
+          "./site-bridge.cjs",
+          "../public/bilibili.js",
+          "./stream-visibility.js",
+          "./profile-name-sync.js",
+          "./validation.js",
+          "./stream-game-rules.js",
+          "./roster-publication.js"
+        ],
+        "live/server/profile-name-sync.js": [
+          "./stream-visibility.js"
+        ],
+        "live/server/roster-publication-routes.js": [
+          "./roster-publication.js"
+        ],
+        "live/server/rules.js": [
+          "../public/rules.js",
+          "./validation.js"
+        ],
+        "live/server/score-migration.js": [
+          "../public/scoring.js",
+          "../public/catalog.js"
+        ],
+        "live/server/site-bridge.cjs": [],
+        "live/server/site-events.js": [
+          "../public/teams.js",
+          "./site-bridge.cjs",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js",
+          "./roster-publication.js"
+        ],
+        "live/server/site-filing.cjs": [],
+        "live/server/site-games.js": [
+          "./site-bridge.cjs",
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js"
+        ],
+        "live/server/store.js": [
+          "../public/score-privacy.js",
+          "./config.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "../public/scoring.js",
+          "./roster-publication.js"
+        ],
+        "live/server/stream-game-rules.js": [
+          "../public/catalog.js",
+          "./validation.js"
+        ],
+        "live/server/stream-visibility.js": [
+          "./validation.js"
+        ],
+        "live/server/team-migration.js": [
+          "../public/teams.js",
+          "../public/catalog.js"
+        ],
+        "live/server/team-template-rosters.js": [],
+        "live/server/utils.js": [
+          "./config.js",
+          "./web-protection.cjs"
+        ],
+        "live/server/validation.js": [
+          "../public/teams.js",
+          "../public/bilibili.js"
+        ],
+        "live/server/web-protection.cjs": [],
+        "registration/lib/admin-access.cjs": [],
+        "registration/lib/avatars.mjs": [
+          "./player-minecraft.mjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/database.mjs": [],
+        "registration/lib/direct-confirmations.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/editions.mjs": [
+          "../public/registration-time.js",
+          "../public/round-selection.js",
+          "./validation.mjs"
+        ],
+        "registration/lib/login-return.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/mail.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/offers.mjs": [
+          "../public/teams.js",
+          "./validation.mjs",
+          "../public/registration-time.js",
+          "../public/question-flow.js",
+          "./players.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/passwords.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-minecraft.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-streams.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/players.mjs": [
+          "./admin-access.cjs",
+          "./passwords.mjs",
+          "./validation.mjs",
+          "./web-protection.cjs",
+          "./player-streams.mjs",
+          "./player-minecraft.mjs"
+        ],
+        "registration/lib/roster-publication.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/seed.mjs": [],
+        "registration/lib/site-bridge.cjs": [],
+        "registration/lib/site-events.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/site-filing.cjs": [],
+        "registration/lib/submission-identity.mjs": [],
+        "registration/lib/validation.mjs": [
+          "../public/registration-time.js",
+          "../public/question-flow.js"
+        ],
+        "registration/lib/web-protection.cjs": [],
+        "registration/public/admin-direct-player.js": [
+          "./shared.js",
+          "./questionnaire-dialog.js"
+        ],
+        "registration/public/comparison-data.js": [
+          "./question-flow.js"
+        ],
+        "registration/public/mail-failures.js": [],
+        "registration/public/mail-status.js": [
+          "./shared.js",
+          "./mail-failures.js"
+        ],
+        "registration/public/pixel-avatar.js": [],
+        "registration/public/player-avatar.js": [
+          "./pixel-avatar.js"
+        ],
+        "registration/public/question-flow.js": [],
+        "registration/public/questionnaire-dialog.js": [
+          "./shared.js"
+        ],
+        "registration/public/registration-time.js": [],
+        "registration/public/request-id.js": [],
+        "registration/public/roster-publication.js": [],
+        "registration/public/round-card.js": [],
+        "registration/public/round-selection.js": [
+          "./registration-time.js"
+        ],
+        "registration/public/shared.js": [],
+        "registration/public/teams.js": []
+      },
+      "version": "3.18.18"
+    },
+    {
+      "archiveSha256": "511b863f3573b44728a7cb64b56d85a444c0bcde0fec7257eddb81ed49ee0f03",
+      "dependencies": [
+        "live/public/catalog.js",
+        "live/public/csv.js",
+        "live/public/rules.js",
+        "live/public/scoring.js",
+        "live/public/teams.js",
+        "live/public/tournament.js",
+        "live/server/admin-access.cjs",
+        "live/server/auth.js",
+        "live/server/avatars.js",
+        "live/server/competition.js",
+        "live/server/config.js",
+        "live/server/database.js",
+        "live/server/game-settings.js",
+        "live/server/leagues.js",
+        "live/server/obs-access.js",
+        "live/server/player-profiles.js",
+        "live/server/player-streams.js",
+        "live/server/profile-name-sync.js",
+        "live/server/roster-publication-routes.js",
+        "live/server/rules.js",
+        "live/server/score-migration.js",
+        "live/server/site-bridge.cjs",
+        "live/server/site-events.js",
+        "live/server/site-filing.cjs",
+        "live/server/site-games.js",
+        "live/server/store.js",
+        "live/server/stream-game-rules.js",
+        "live/server/stream-visibility.js",
+        "live/server/team-migration.js",
+        "live/server/team-template-rosters.js",
+        "live/server/utils.js",
+        "live/server/validation.js",
+        "live/server/web-protection.cjs",
+        "registration/lib/admin-access.cjs",
+        "registration/lib/avatars.mjs",
+        "registration/lib/database.mjs",
+        "registration/lib/direct-confirmations.mjs",
+        "registration/lib/editions.mjs",
+        "registration/lib/login-return.mjs",
+        "registration/lib/mail.mjs",
+        "registration/lib/offers.mjs",
+        "registration/lib/passwords.mjs",
+        "registration/lib/player-minecraft.mjs",
+        "registration/lib/player-streams.mjs",
+        "registration/lib/players.mjs",
+        "registration/lib/roster-publication.mjs",
+        "registration/lib/seed.mjs",
+        "registration/lib/site-bridge.cjs",
+        "registration/lib/site-events.mjs",
+        "registration/lib/site-filing.cjs",
+        "registration/lib/submission-identity.mjs",
+        "registration/lib/validation.mjs",
+        "registration/lib/web-protection.cjs",
+        "registration/public/admin-direct-player.js",
+        "registration/public/comparison-data.js",
+        "registration/public/mail-failures.js",
+        "registration/public/mail-status.js",
+        "registration/public/pixel-avatar.js",
+        "registration/public/player-avatar.js",
+        "registration/public/question-flow.js",
+        "registration/public/questionnaire-dialog.js",
+        "registration/public/registration-time.js",
+        "registration/public/request-id.js",
+        "registration/public/roster-publication.js",
+        "registration/public/round-card.js",
+        "registration/public/round-selection.js",
+        "registration/public/shared.js",
+        "registration/public/teams.js",
+        "shared/public/account.css",
+        "shared/public/account.js",
+        "shared/public/admin-ui.js",
+        "shared/public/masthead.css",
+        "shared/public/pixel-avatar.js",
+        "shared/public/roster-publication.css",
+        "shared/public/roster-publication.js",
+        "shared/public/sidebar.js",
+        "shared/public/site-filing.css",
+        "shared/public/site-filing.js",
+        "shared/public/site-navigation.js",
+        "shared/public/subsite-navigation.css",
+        "shared/public/teams.js",
+        "shared/public/theme.js",
+        "shared/server/admin-access.cjs",
+        "shared/server/site-bridge.cjs",
+        "shared/server/site-filing.cjs",
+        "shared/server/web-protection.cjs"
+      ],
+      "hashes": {
+        "docs/分队建议Bot.md": "f11d9c4a6f3012728ca8d207a6a3c15807a97d519b21b7ec8608bd70a206f814",
+        "live/public/bilibili.js": "eef368ab325200941c0481dd866706de053438b4f01a978c9ed3cd635adf3c7f",
+        "live/public/score-privacy.js": "6c218768b9293e7222bb564d5d33e6539e6ed9840c1d767d595102bb7bba1b85",
+        "live/server/manual-result.js": "40f758787332133febdf343627710679cbfd8f9dc627732f1f05e394513e2da7",
+        "live/server/mc-sync.js": "4a5944231dea44126fef511ba1afc56cdcc62babed783138da6f8dc1a453b668",
+        "live/server/roster-history.js": "63a101543e26b9981da6ea7ad64ffae320ab344d1cbcfa71e7d750876abf0bca",
+        "live/server/roster-publication.js": "56644a0852d47a7b3a0781359a8f4aa8824439358d2d1917fd185f9f7686e997",
+        "live/server/round-breakdown.js": "c96be60896947fc1df403f72f9210c1bb1c55014e9eba93da6fc5c7cdb8a1203",
+        "live/server/server.js": "2ee731feb61a2ed291eac37673b285309e2a8a1189ef4e5f7fbe2b5116cfab26",
+        "registration/lib/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "registration/lib/qq-api.mjs": "42db985763ebe06d3a1d0b8f91790c3ff4b275727a1677c416381fb4b0d9c857",
+        "registration/lib/qq-bindings.mjs": "22a66635abad1f251c3c5a904b4118a5a150c4609a0f2b2833eda706e513cdf6",
+        "registration/lib/qq-bot.mjs": "f4e61dc9c7c16b91b7f446c4586339c5f823f1c09877dd365f9e1ce14b6f7acc",
+        "registration/lib/qq-poster.mjs": "9aa73a9e2979505c1bbc29b0e7e535a224b283b93ae0271ef095cc70dd64d074",
+        "registration/lib/qq-registration-reminders.mjs": "e547b493420b24a9a540109ed4ae236b0f39d97e94aae48b89502142ee877128",
+        "registration/lib/qq-registration-source.mjs": "038a058d8ddeae1dd127d8d2e8b144416e87ddfbf4fd427c63e51011d12a27b3",
+        "registration/lib/qq-template-images.mjs": "a61e57fdd7e9d96bf27705a44b5414d9f2f9b6625f1ea598f0070101c104b44d",
+        "registration/lib/roster-carryover.mjs": "bb8b42d223d3bee0f36d635fb58894c7f85d3c215cd4de4a67d282f5d19d4fd2",
+        "registration/lib/roster-history.mjs": "a39a93d7098b56a63fcccc9dc8178d5e9b1c886db6170292702fc11634e17294",
+        "registration/lib/roster-insights.mjs": "c0b810e9190e2fd13e30a16322b1e9357cffd01c0d22a9e73053bbea47cc5974",
+        "registration/lib/roster-self-ratings.mjs": null,
+        "registration/lib/submission-withdrawals.mjs": null,
+        "registration/lib/teammate-preferences.mjs": "ceee2271ebe1b9449ec2957f447286419fe14e1a54f388de71806e87320ae9f1",
+        "registration/public/admin-carryover.js": "b09c540d8eb32032ab152cd29810babd53a7e502b8036ba42c8101390e221249",
+        "registration/public/admin-offers.js": "d3833adb052a63455e58eb18cce3986d232ed6b84ba4ebefdae3e0aedf4e051f",
+        "registration/public/admin.html": "286a886d7fca36d0ba8dd49bf52b97804437f3e8fc74b81beb91ae6e1bfd5936",
+        "registration/public/forest.css": "18d241927d0eada9876e8e0a2fa5e2853b37e182a973481490f1b79a56fe8a0a",
+        "registration/public/portal.css": "248f62e93c0f5302f8fe3d31520dd0f23d032014716ef9ac33efa4a509c68fec",
+        "registration/public/portal.js": "8b536264ff527b14a90311dae49c9ccf43dce90d84b5b96ee0b222c4e9744b70",
+        "registration/public/registration.js": "7bb1d9c5da2e1af781017e7b586d770d825ab38d90184e2120c1099bde465a66",
+        "registration/public/roster-balance.js": "b42131db4f9624e5d4757827ec010d47d081691eb30155e305941255413a19e3",
+        "registration/public/roster-board.js": "79184d2370deb5ae718a611f0dd7c1b02e946f6fb2487afa9321352acd1df558",
+        "registration/public/roster-bot-commands.js": "3c3386fd257e037294106fce404673389373a52382cd0a708f0e5ed498eb2fbd",
+        "registration/public/roster-bot-layout.js": null,
+        "registration/public/roster-bot-window.js": null,
+        "registration/public/roster-drag-scroll.js": "88ee7c4dfe5036af613ece8ea3ab8abc86d8fa9efc91af2ad54c9a05c1d8a6fd",
+        "registration/public/roster-insights.css": "67a7f10f79d784156da86827fea0ffe46a4a86ec20cde1a3309912c2ab874787",
+        "registration/public/roster-insights.js": "4338475d77215f158c2af1517c9331053bbfa09d8594c0657349d2c2c1ace3cf",
+        "registration/public/styles.css": "4bf48c71ea393911aa374699dd860d7f414ea1a70e79d5971e76b5616afda63b",
+        "registration/public/withdraw-submission.js": null,
+        "registration/server.mjs": "1f3d7bc5df6348acefc87fe44ad253b0427fbf024f5f86c1a00d95387fffad92",
+        "shared/manifest.json": "e7b785a3a2fd935b201e850b3d9499c98d8db9bcfcd07f9bdfaf6376cd9e8f20",
+        "shared/public/vendor/magic-ui/LICENSES.txt": "d14929149ff21c59f6b341ed46cebceb58d397d6e13db30432e4dfeb105a1566",
+        "shared/public/vendor/magic-ui/effects.js": "bb21512ce739bbb1016469110b6adb7720eb78d231d1298b77bef22b3c57b342",
+        "shared/server/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "tools/sync-shared.mjs": "726e448c171041116d79452759d64496816fb84095c431f43aa7cc8ba9fca954"
+      },
+      "imports": {
+        "live/public/catalog.js": [
+          "./teams.js"
+        ],
+        "live/public/csv.js": [],
+        "live/public/rules.js": [],
+        "live/public/scoring.js": [
+          "./score-privacy.js"
+        ],
+        "live/public/teams.js": [],
+        "live/public/tournament.js": [
+          "./score-privacy.js",
+          "./catalog.js",
+          "./scoring.js",
+          "./teams.js"
+        ],
+        "live/server/admin-access.cjs": [],
+        "live/server/auth.js": [
+          "./admin-access.cjs",
+          "./config.js"
+        ],
+        "live/server/avatars.js": [],
+        "live/server/competition.js": [
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js"
+        ],
+        "live/server/config.js": [],
+        "live/server/database.js": [],
+        "live/server/game-settings.js": [
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js",
+          "./validation.js"
+        ],
+        "live/server/leagues.js": [
+          "../public/score-privacy.js",
+          "./team-migration.js",
+          "./store.js",
+          "./config.js",
+          "./validation.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./score-migration.js",
+          "./database.js",
+          "./site-games.js",
+          "./roster-publication.js"
+        ],
+        "live/server/obs-access.js": [],
+        "live/server/player-profiles.js": [
+          "./validation.js",
+          "./mc-sync.js",
+          "../public/catalog.js",
+          "../public/tournament.js"
+        ],
+        "live/server/player-streams.js": [
+          "./site-bridge.cjs",
+          "../public/bilibili.js",
+          "./stream-visibility.js",
+          "./profile-name-sync.js",
+          "./validation.js",
+          "./stream-game-rules.js",
+          "./roster-publication.js"
+        ],
+        "live/server/profile-name-sync.js": [
+          "./stream-visibility.js"
+        ],
+        "live/server/roster-publication-routes.js": [
+          "./roster-publication.js"
+        ],
+        "live/server/rules.js": [
+          "../public/rules.js",
+          "./validation.js"
+        ],
+        "live/server/score-migration.js": [
+          "../public/scoring.js",
+          "../public/catalog.js"
+        ],
+        "live/server/site-bridge.cjs": [],
+        "live/server/site-events.js": [
+          "../public/teams.js",
+          "./site-bridge.cjs",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js",
+          "./roster-publication.js"
+        ],
+        "live/server/site-filing.cjs": [],
+        "live/server/site-games.js": [
+          "./site-bridge.cjs",
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js"
+        ],
+        "live/server/store.js": [
+          "../public/score-privacy.js",
+          "./config.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "../public/scoring.js",
+          "./roster-publication.js"
+        ],
+        "live/server/stream-game-rules.js": [
+          "../public/catalog.js",
+          "./validation.js"
+        ],
+        "live/server/stream-visibility.js": [
+          "./validation.js"
+        ],
+        "live/server/team-migration.js": [
+          "../public/teams.js",
+          "../public/catalog.js"
+        ],
+        "live/server/team-template-rosters.js": [],
+        "live/server/utils.js": [
+          "./config.js",
+          "./web-protection.cjs"
+        ],
+        "live/server/validation.js": [
+          "../public/teams.js",
+          "../public/bilibili.js"
+        ],
+        "live/server/web-protection.cjs": [],
+        "registration/lib/admin-access.cjs": [],
+        "registration/lib/avatars.mjs": [
+          "./player-minecraft.mjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/database.mjs": [],
+        "registration/lib/direct-confirmations.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/editions.mjs": [
+          "../public/registration-time.js",
+          "../public/round-selection.js",
+          "./validation.mjs"
+        ],
+        "registration/lib/login-return.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/mail.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/offers.mjs": [
+          "../public/teams.js",
+          "./validation.mjs",
+          "../public/registration-time.js",
+          "../public/question-flow.js",
+          "./players.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/passwords.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-minecraft.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-streams.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/players.mjs": [
+          "./admin-access.cjs",
+          "./passwords.mjs",
+          "./validation.mjs",
+          "./web-protection.cjs",
+          "./player-streams.mjs",
+          "./player-minecraft.mjs"
+        ],
+        "registration/lib/roster-publication.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/seed.mjs": [],
+        "registration/lib/site-bridge.cjs": [],
+        "registration/lib/site-events.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/site-filing.cjs": [],
+        "registration/lib/submission-identity.mjs": [],
+        "registration/lib/validation.mjs": [
+          "../public/registration-time.js",
+          "../public/question-flow.js"
+        ],
+        "registration/lib/web-protection.cjs": [],
+        "registration/public/admin-direct-player.js": [
+          "./shared.js",
+          "./questionnaire-dialog.js"
+        ],
+        "registration/public/comparison-data.js": [
+          "./question-flow.js"
+        ],
+        "registration/public/mail-failures.js": [],
+        "registration/public/mail-status.js": [
+          "./shared.js",
+          "./mail-failures.js"
+        ],
+        "registration/public/pixel-avatar.js": [],
+        "registration/public/player-avatar.js": [
+          "./pixel-avatar.js"
+        ],
+        "registration/public/question-flow.js": [],
+        "registration/public/questionnaire-dialog.js": [
+          "./shared.js"
+        ],
+        "registration/public/registration-time.js": [],
+        "registration/public/request-id.js": [],
+        "registration/public/roster-publication.js": [],
+        "registration/public/round-card.js": [],
+        "registration/public/round-selection.js": [
+          "./registration-time.js"
+        ],
+        "registration/public/shared.js": [],
+        "registration/public/teams.js": []
+      },
+      "version": "3.18.19"
+    },
+    {
+      "archiveSha256": "3f08f2cb2bb0cb7595f0748b34aecbe9ef5434c09a67b853fe1d2364311ad489",
+      "dependencies": [
+        "live/public/catalog.js",
+        "live/public/csv.js",
+        "live/public/rules.js",
+        "live/public/scoring.js",
+        "live/public/teams.js",
+        "live/public/tournament.js",
+        "live/server/admin-access.cjs",
+        "live/server/auth.js",
+        "live/server/avatars.js",
+        "live/server/competition.js",
+        "live/server/config.js",
+        "live/server/database.js",
+        "live/server/game-settings.js",
+        "live/server/leagues.js",
+        "live/server/obs-access.js",
+        "live/server/player-profiles.js",
+        "live/server/player-streams.js",
+        "live/server/profile-name-sync.js",
+        "live/server/roster-publication-routes.js",
+        "live/server/rules.js",
+        "live/server/score-migration.js",
+        "live/server/site-bridge.cjs",
+        "live/server/site-events.js",
+        "live/server/site-filing.cjs",
+        "live/server/site-games.js",
+        "live/server/store.js",
+        "live/server/stream-game-rules.js",
+        "live/server/stream-visibility.js",
+        "live/server/team-migration.js",
+        "live/server/team-template-rosters.js",
+        "live/server/utils.js",
+        "live/server/validation.js",
+        "live/server/web-protection.cjs",
+        "registration/lib/admin-access.cjs",
+        "registration/lib/avatars.mjs",
+        "registration/lib/database.mjs",
+        "registration/lib/direct-confirmations.mjs",
+        "registration/lib/editions.mjs",
+        "registration/lib/login-return.mjs",
+        "registration/lib/mail.mjs",
+        "registration/lib/offers.mjs",
+        "registration/lib/passwords.mjs",
+        "registration/lib/player-minecraft.mjs",
+        "registration/lib/player-streams.mjs",
+        "registration/lib/players.mjs",
+        "registration/lib/roster-publication.mjs",
+        "registration/lib/seed.mjs",
+        "registration/lib/site-bridge.cjs",
+        "registration/lib/site-events.mjs",
+        "registration/lib/site-filing.cjs",
+        "registration/lib/submission-identity.mjs",
+        "registration/lib/validation.mjs",
+        "registration/lib/web-protection.cjs",
+        "registration/public/admin-direct-player.js",
+        "registration/public/comparison-data.js",
+        "registration/public/mail-failures.js",
+        "registration/public/mail-status.js",
+        "registration/public/pixel-avatar.js",
+        "registration/public/player-avatar.js",
+        "registration/public/question-flow.js",
+        "registration/public/questionnaire-dialog.js",
+        "registration/public/registration-time.js",
+        "registration/public/request-id.js",
+        "registration/public/roster-publication.js",
+        "registration/public/round-card.js",
+        "registration/public/round-selection.js",
+        "registration/public/shared.js",
+        "registration/public/teams.js",
+        "shared/public/account.css",
+        "shared/public/account.js",
+        "shared/public/admin-ui.js",
+        "shared/public/masthead.css",
+        "shared/public/pixel-avatar.js",
+        "shared/public/roster-publication.css",
+        "shared/public/roster-publication.js",
+        "shared/public/sidebar.js",
+        "shared/public/site-filing.css",
+        "shared/public/site-filing.js",
+        "shared/public/site-navigation.js",
+        "shared/public/subsite-navigation.css",
+        "shared/public/teams.js",
+        "shared/public/theme.js",
+        "shared/server/admin-access.cjs",
+        "shared/server/site-bridge.cjs",
+        "shared/server/site-filing.cjs",
+        "shared/server/web-protection.cjs"
+      ],
+      "hashes": {
+        "docs/分队建议Bot.md": "4eca7f8602afc80d403b7fe3b15fb99ed61bb41b6231dd0b29f2a7e13c9c5ac0",
+        "live/public/bilibili.js": "eef368ab325200941c0481dd866706de053438b4f01a978c9ed3cd635adf3c7f",
+        "live/public/score-privacy.js": "6c218768b9293e7222bb564d5d33e6539e6ed9840c1d767d595102bb7bba1b85",
+        "live/server/manual-result.js": "40f758787332133febdf343627710679cbfd8f9dc627732f1f05e394513e2da7",
+        "live/server/mc-sync.js": "4a5944231dea44126fef511ba1afc56cdcc62babed783138da6f8dc1a453b668",
+        "live/server/roster-history.js": "63a101543e26b9981da6ea7ad64ffae320ab344d1cbcfa71e7d750876abf0bca",
+        "live/server/roster-publication.js": "56644a0852d47a7b3a0781359a8f4aa8824439358d2d1917fd185f9f7686e997",
+        "live/server/round-breakdown.js": "c96be60896947fc1df403f72f9210c1bb1c55014e9eba93da6fc5c7cdb8a1203",
+        "live/server/server.js": "2ee731feb61a2ed291eac37673b285309e2a8a1189ef4e5f7fbe2b5116cfab26",
+        "registration/lib/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "registration/lib/qq-api.mjs": "42db985763ebe06d3a1d0b8f91790c3ff4b275727a1677c416381fb4b0d9c857",
+        "registration/lib/qq-bindings.mjs": "22a66635abad1f251c3c5a904b4118a5a150c4609a0f2b2833eda706e513cdf6",
+        "registration/lib/qq-bot.mjs": "f4e61dc9c7c16b91b7f446c4586339c5f823f1c09877dd365f9e1ce14b6f7acc",
+        "registration/lib/qq-poster.mjs": "9aa73a9e2979505c1bbc29b0e7e535a224b283b93ae0271ef095cc70dd64d074",
+        "registration/lib/qq-registration-reminders.mjs": "e547b493420b24a9a540109ed4ae236b0f39d97e94aae48b89502142ee877128",
+        "registration/lib/qq-registration-source.mjs": "038a058d8ddeae1dd127d8d2e8b144416e87ddfbf4fd427c63e51011d12a27b3",
+        "registration/lib/qq-template-images.mjs": "a61e57fdd7e9d96bf27705a44b5414d9f2f9b6625f1ea598f0070101c104b44d",
+        "registration/lib/roster-carryover.mjs": "bb8b42d223d3bee0f36d635fb58894c7f85d3c215cd4de4a67d282f5d19d4fd2",
+        "registration/lib/roster-history.mjs": "a39a93d7098b56a63fcccc9dc8178d5e9b1c886db6170292702fc11634e17294",
+        "registration/lib/roster-insights.mjs": "5a681c6657983043c146cb6af8244fc8abe982885cb5e74fc978bdc0f495ae81",
+        "registration/lib/roster-self-ratings.mjs": "01e50c339d07fa6b0826df7844a22174971be73ef882f4bd96546a72980e241d",
+        "registration/lib/submission-withdrawals.mjs": null,
+        "registration/lib/teammate-preferences.mjs": "ceee2271ebe1b9449ec2957f447286419fe14e1a54f388de71806e87320ae9f1",
+        "registration/public/admin-carryover.js": "b09c540d8eb32032ab152cd29810babd53a7e502b8036ba42c8101390e221249",
+        "registration/public/admin-offers.js": "d3833adb052a63455e58eb18cce3986d232ed6b84ba4ebefdae3e0aedf4e051f",
+        "registration/public/admin.html": "286a886d7fca36d0ba8dd49bf52b97804437f3e8fc74b81beb91ae6e1bfd5936",
+        "registration/public/forest.css": "18d241927d0eada9876e8e0a2fa5e2853b37e182a973481490f1b79a56fe8a0a",
+        "registration/public/portal.css": "248f62e93c0f5302f8fe3d31520dd0f23d032014716ef9ac33efa4a509c68fec",
+        "registration/public/portal.js": "8b536264ff527b14a90311dae49c9ccf43dce90d84b5b96ee0b222c4e9744b70",
+        "registration/public/registration.js": "7bb1d9c5da2e1af781017e7b586d770d825ab38d90184e2120c1099bde465a66",
+        "registration/public/roster-balance.js": "84497e2b2c14d967bcb7fda7045804692f15fb85c793cf3d8c8201d194a14e6b",
+        "registration/public/roster-board.js": "79184d2370deb5ae718a611f0dd7c1b02e946f6fb2487afa9321352acd1df558",
+        "registration/public/roster-bot-commands.js": "3c3386fd257e037294106fce404673389373a52382cd0a708f0e5ed498eb2fbd",
+        "registration/public/roster-bot-layout.js": "d65d305f31cd8011ea244e7491ae8249d979f1abe4e437a12cf39b3d765851aa",
+        "registration/public/roster-bot-window.js": "2ee1d478142b9c235faa1df5c56ea7df25fae1103aa372cbd70c6dd8e38d4fb3",
+        "registration/public/roster-drag-scroll.js": "88ee7c4dfe5036af613ece8ea3ab8abc86d8fa9efc91af2ad54c9a05c1d8a6fd",
+        "registration/public/roster-insights.css": "a3ec660a4c4af8485beb0b5075696cb29ab088d1ebc0dcae954c87db999ea093",
+        "registration/public/roster-insights.js": "26f0c8439e35e40301275e4f5969a721278977d549aca434d827ae59eb4c44d4",
+        "registration/public/styles.css": "4bf48c71ea393911aa374699dd860d7f414ea1a70e79d5971e76b5616afda63b",
+        "registration/public/withdraw-submission.js": null,
+        "registration/server.mjs": "1f3d7bc5df6348acefc87fe44ad253b0427fbf024f5f86c1a00d95387fffad92",
+        "shared/manifest.json": "ecdbcc23740561541d0cd6f3dd6cdb85b2176aac02a7a0d6340bef9e826af127",
+        "shared/public/vendor/magic-ui/LICENSES.txt": "d14929149ff21c59f6b341ed46cebceb58d397d6e13db30432e4dfeb105a1566",
+        "shared/public/vendor/magic-ui/effects.js": "bb21512ce739bbb1016469110b6adb7720eb78d231d1298b77bef22b3c57b342",
+        "shared/server/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "tools/sync-shared.mjs": "726e448c171041116d79452759d64496816fb84095c431f43aa7cc8ba9fca954"
+      },
+      "imports": {
+        "live/public/catalog.js": [
+          "./teams.js"
+        ],
+        "live/public/csv.js": [],
+        "live/public/rules.js": [],
+        "live/public/scoring.js": [
+          "./score-privacy.js"
+        ],
+        "live/public/teams.js": [],
+        "live/public/tournament.js": [
+          "./score-privacy.js",
+          "./catalog.js",
+          "./scoring.js",
+          "./teams.js"
+        ],
+        "live/server/admin-access.cjs": [],
+        "live/server/auth.js": [
+          "./admin-access.cjs",
+          "./config.js"
+        ],
+        "live/server/avatars.js": [],
+        "live/server/competition.js": [
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js"
+        ],
+        "live/server/config.js": [],
+        "live/server/database.js": [],
+        "live/server/game-settings.js": [
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js",
+          "./validation.js"
+        ],
+        "live/server/leagues.js": [
+          "../public/score-privacy.js",
+          "./team-migration.js",
+          "./store.js",
+          "./config.js",
+          "./validation.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./score-migration.js",
+          "./database.js",
+          "./site-games.js",
+          "./roster-publication.js"
+        ],
+        "live/server/obs-access.js": [],
+        "live/server/player-profiles.js": [
+          "./validation.js",
+          "./mc-sync.js",
+          "../public/catalog.js",
+          "../public/tournament.js"
+        ],
+        "live/server/player-streams.js": [
+          "./site-bridge.cjs",
+          "../public/bilibili.js",
+          "./stream-visibility.js",
+          "./profile-name-sync.js",
+          "./validation.js",
+          "./stream-game-rules.js",
+          "./roster-publication.js"
+        ],
+        "live/server/profile-name-sync.js": [
+          "./stream-visibility.js"
+        ],
+        "live/server/roster-publication-routes.js": [
+          "./roster-publication.js"
+        ],
+        "live/server/rules.js": [
+          "../public/rules.js",
+          "./validation.js"
+        ],
+        "live/server/score-migration.js": [
+          "../public/scoring.js",
+          "../public/catalog.js"
+        ],
+        "live/server/site-bridge.cjs": [],
+        "live/server/site-events.js": [
+          "../public/teams.js",
+          "./site-bridge.cjs",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js",
+          "./roster-publication.js"
+        ],
+        "live/server/site-filing.cjs": [],
+        "live/server/site-games.js": [
+          "./site-bridge.cjs",
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js"
+        ],
+        "live/server/store.js": [
+          "../public/score-privacy.js",
+          "./config.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "../public/scoring.js",
+          "./roster-publication.js"
+        ],
+        "live/server/stream-game-rules.js": [
+          "../public/catalog.js",
+          "./validation.js"
+        ],
+        "live/server/stream-visibility.js": [
+          "./validation.js"
+        ],
+        "live/server/team-migration.js": [
+          "../public/teams.js",
+          "../public/catalog.js"
+        ],
+        "live/server/team-template-rosters.js": [],
+        "live/server/utils.js": [
+          "./config.js",
+          "./web-protection.cjs"
+        ],
+        "live/server/validation.js": [
+          "../public/teams.js",
+          "../public/bilibili.js"
+        ],
+        "live/server/web-protection.cjs": [],
+        "registration/lib/admin-access.cjs": [],
+        "registration/lib/avatars.mjs": [
+          "./player-minecraft.mjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/database.mjs": [],
+        "registration/lib/direct-confirmations.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/editions.mjs": [
+          "../public/registration-time.js",
+          "../public/round-selection.js",
+          "./validation.mjs"
+        ],
+        "registration/lib/login-return.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/mail.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/offers.mjs": [
+          "../public/teams.js",
+          "./validation.mjs",
+          "../public/registration-time.js",
+          "../public/question-flow.js",
+          "./players.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/passwords.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-minecraft.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-streams.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/players.mjs": [
+          "./admin-access.cjs",
+          "./passwords.mjs",
+          "./validation.mjs",
+          "./web-protection.cjs",
+          "./player-streams.mjs",
+          "./player-minecraft.mjs"
+        ],
+        "registration/lib/roster-publication.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/seed.mjs": [],
+        "registration/lib/site-bridge.cjs": [],
+        "registration/lib/site-events.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/site-filing.cjs": [],
+        "registration/lib/submission-identity.mjs": [],
+        "registration/lib/validation.mjs": [
+          "../public/registration-time.js",
+          "../public/question-flow.js"
+        ],
+        "registration/lib/web-protection.cjs": [],
+        "registration/public/admin-direct-player.js": [
+          "./shared.js",
+          "./questionnaire-dialog.js"
+        ],
+        "registration/public/comparison-data.js": [
+          "./question-flow.js"
+        ],
+        "registration/public/mail-failures.js": [],
+        "registration/public/mail-status.js": [
+          "./shared.js",
+          "./mail-failures.js"
+        ],
+        "registration/public/pixel-avatar.js": [],
+        "registration/public/player-avatar.js": [
+          "./pixel-avatar.js"
+        ],
+        "registration/public/question-flow.js": [],
+        "registration/public/questionnaire-dialog.js": [
+          "./shared.js"
+        ],
+        "registration/public/registration-time.js": [],
+        "registration/public/request-id.js": [],
+        "registration/public/roster-publication.js": [],
+        "registration/public/round-card.js": [],
+        "registration/public/round-selection.js": [
+          "./registration-time.js"
+        ],
+        "registration/public/shared.js": [],
+        "registration/public/teams.js": []
+      },
+      "version": "3.18.20"
+    },
+    {
+      "archiveSha256": "3f47aa6ea8bcdb568e3a2368a5dd4afdf9b2254452d82b0fb0f2f7dd7a05edf9",
+      "dependencies": [
+        "live/public/catalog.js",
+        "live/public/csv.js",
+        "live/public/rules.js",
+        "live/public/scoring.js",
+        "live/public/teams.js",
+        "live/public/tournament.js",
+        "live/server/admin-access.cjs",
+        "live/server/auth.js",
+        "live/server/avatars.js",
+        "live/server/competition.js",
+        "live/server/config.js",
+        "live/server/database.js",
+        "live/server/game-settings.js",
+        "live/server/leagues.js",
+        "live/server/obs-access.js",
+        "live/server/player-profiles.js",
+        "live/server/player-streams.js",
+        "live/server/profile-name-sync.js",
+        "live/server/roster-publication-routes.js",
+        "live/server/rules.js",
+        "live/server/score-migration.js",
+        "live/server/site-bridge.cjs",
+        "live/server/site-events.js",
+        "live/server/site-filing.cjs",
+        "live/server/site-games.js",
+        "live/server/store.js",
+        "live/server/stream-game-rules.js",
+        "live/server/stream-visibility.js",
+        "live/server/team-migration.js",
+        "live/server/team-template-rosters.js",
+        "live/server/utils.js",
+        "live/server/validation.js",
+        "live/server/web-protection.cjs",
+        "registration/lib/admin-access.cjs",
+        "registration/lib/avatars.mjs",
+        "registration/lib/database.mjs",
+        "registration/lib/direct-confirmations.mjs",
+        "registration/lib/editions.mjs",
+        "registration/lib/login-return.mjs",
+        "registration/lib/mail.mjs",
+        "registration/lib/offers.mjs",
+        "registration/lib/passwords.mjs",
+        "registration/lib/player-minecraft.mjs",
+        "registration/lib/player-streams.mjs",
+        "registration/lib/players.mjs",
+        "registration/lib/roster-publication.mjs",
+        "registration/lib/seed.mjs",
+        "registration/lib/site-bridge.cjs",
+        "registration/lib/site-events.mjs",
+        "registration/lib/site-filing.cjs",
+        "registration/lib/submission-identity.mjs",
+        "registration/lib/validation.mjs",
+        "registration/lib/web-protection.cjs",
+        "registration/public/admin-direct-player.js",
+        "registration/public/comparison-data.js",
+        "registration/public/mail-failures.js",
+        "registration/public/mail-status.js",
+        "registration/public/pixel-avatar.js",
+        "registration/public/player-avatar.js",
+        "registration/public/question-flow.js",
+        "registration/public/questionnaire-dialog.js",
+        "registration/public/registration-time.js",
+        "registration/public/request-id.js",
+        "registration/public/roster-publication.js",
+        "registration/public/round-card.js",
+        "registration/public/round-selection.js",
+        "registration/public/shared.js",
+        "registration/public/teams.js",
+        "shared/public/account.css",
+        "shared/public/account.js",
+        "shared/public/admin-ui.js",
+        "shared/public/masthead.css",
+        "shared/public/pixel-avatar.js",
+        "shared/public/roster-publication.css",
+        "shared/public/roster-publication.js",
+        "shared/public/sidebar.js",
+        "shared/public/site-filing.css",
+        "shared/public/site-filing.js",
+        "shared/public/site-navigation.js",
+        "shared/public/subsite-navigation.css",
+        "shared/public/teams.js",
+        "shared/public/theme.js",
+        "shared/server/admin-access.cjs",
+        "shared/server/site-bridge.cjs",
+        "shared/server/site-filing.cjs",
+        "shared/server/web-protection.cjs"
+      ],
+      "hashes": {
+        "docs/分队建议Bot.md": "b281ae41cd10c307fc25450e7c7c42f23083b8c321f3f9b8a6d46b52f84b6eaf",
+        "live/public/bilibili.js": "eef368ab325200941c0481dd866706de053438b4f01a978c9ed3cd635adf3c7f",
+        "live/public/score-privacy.js": "6c218768b9293e7222bb564d5d33e6539e6ed9840c1d767d595102bb7bba1b85",
+        "live/server/manual-result.js": "40f758787332133febdf343627710679cbfd8f9dc627732f1f05e394513e2da7",
+        "live/server/mc-sync.js": "4a5944231dea44126fef511ba1afc56cdcc62babed783138da6f8dc1a453b668",
+        "live/server/roster-history.js": "63a101543e26b9981da6ea7ad64ffae320ab344d1cbcfa71e7d750876abf0bca",
+        "live/server/roster-publication.js": "56644a0852d47a7b3a0781359a8f4aa8824439358d2d1917fd185f9f7686e997",
+        "live/server/round-breakdown.js": "c96be60896947fc1df403f72f9210c1bb1c55014e9eba93da6fc5c7cdb8a1203",
+        "live/server/server.js": "2ee731feb61a2ed291eac37673b285309e2a8a1189ef4e5f7fbe2b5116cfab26",
+        "registration/lib/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "registration/lib/qq-api.mjs": "42db985763ebe06d3a1d0b8f91790c3ff4b275727a1677c416381fb4b0d9c857",
+        "registration/lib/qq-bindings.mjs": "22a66635abad1f251c3c5a904b4118a5a150c4609a0f2b2833eda706e513cdf6",
+        "registration/lib/qq-bot.mjs": "f4e61dc9c7c16b91b7f446c4586339c5f823f1c09877dd365f9e1ce14b6f7acc",
+        "registration/lib/qq-poster.mjs": "9aa73a9e2979505c1bbc29b0e7e535a224b283b93ae0271ef095cc70dd64d074",
+        "registration/lib/qq-registration-reminders.mjs": "e547b493420b24a9a540109ed4ae236b0f39d97e94aae48b89502142ee877128",
+        "registration/lib/qq-registration-source.mjs": "038a058d8ddeae1dd127d8d2e8b144416e87ddfbf4fd427c63e51011d12a27b3",
+        "registration/lib/qq-template-images.mjs": "a61e57fdd7e9d96bf27705a44b5414d9f2f9b6625f1ea598f0070101c104b44d",
+        "registration/lib/roster-carryover.mjs": "55018873d20a6348447b650781ca71b0413179eff81b73e4a41d34bf55c05956",
+        "registration/lib/roster-history.mjs": "a39a93d7098b56a63fcccc9dc8178d5e9b1c886db6170292702fc11634e17294",
+        "registration/lib/roster-insights.mjs": "5a681c6657983043c146cb6af8244fc8abe982885cb5e74fc978bdc0f495ae81",
+        "registration/lib/roster-self-ratings.mjs": "01e50c339d07fa6b0826df7844a22174971be73ef882f4bd96546a72980e241d",
+        "registration/lib/submission-withdrawals.mjs": null,
+        "registration/lib/teammate-preferences.mjs": "ceee2271ebe1b9449ec2957f447286419fe14e1a54f388de71806e87320ae9f1",
+        "registration/public/admin-carryover.js": "79e9ea21517a258bcf820362de458bcc3eb8d66a086ffc78700065b2ea4761e5",
+        "registration/public/admin-offers.js": "8fb2532f4abc79fabfe81d3eea4bcff48d0d7fe56976eb58403f821f77c0de32",
+        "registration/public/admin.html": "286a886d7fca36d0ba8dd49bf52b97804437f3e8fc74b81beb91ae6e1bfd5936",
+        "registration/public/forest.css": "18d241927d0eada9876e8e0a2fa5e2853b37e182a973481490f1b79a56fe8a0a",
+        "registration/public/portal.css": "248f62e93c0f5302f8fe3d31520dd0f23d032014716ef9ac33efa4a509c68fec",
+        "registration/public/portal.js": "8b536264ff527b14a90311dae49c9ccf43dce90d84b5b96ee0b222c4e9744b70",
+        "registration/public/registration.js": "7bb1d9c5da2e1af781017e7b586d770d825ab38d90184e2120c1099bde465a66",
+        "registration/public/roster-balance.js": "84497e2b2c14d967bcb7fda7045804692f15fb85c793cf3d8c8201d194a14e6b",
+        "registration/public/roster-board.js": "1936f6722c2bcf14c38b68d1a3568096c74f0ef6c38fcdc54eba39c0eef85eaa",
+        "registration/public/roster-bot-commands.js": "3c3386fd257e037294106fce404673389373a52382cd0a708f0e5ed498eb2fbd",
+        "registration/public/roster-bot-layout.js": "d65d305f31cd8011ea244e7491ae8249d979f1abe4e437a12cf39b3d765851aa",
+        "registration/public/roster-bot-window.js": "2ee1d478142b9c235faa1df5c56ea7df25fae1103aa372cbd70c6dd8e38d4fb3",
+        "registration/public/roster-drag-scroll.js": "88ee7c4dfe5036af613ece8ea3ab8abc86d8fa9efc91af2ad54c9a05c1d8a6fd",
+        "registration/public/roster-insights.css": "a3ec660a4c4af8485beb0b5075696cb29ab088d1ebc0dcae954c87db999ea093",
+        "registration/public/roster-insights.js": "26f0c8439e35e40301275e4f5969a721278977d549aca434d827ae59eb4c44d4",
+        "registration/public/styles.css": "4bf48c71ea393911aa374699dd860d7f414ea1a70e79d5971e76b5616afda63b",
+        "registration/public/withdraw-submission.js": null,
+        "registration/server.mjs": "1f3d7bc5df6348acefc87fe44ad253b0427fbf024f5f86c1a00d95387fffad92",
+        "shared/manifest.json": "ecdbcc23740561541d0cd6f3dd6cdb85b2176aac02a7a0d6340bef9e826af127",
+        "shared/public/vendor/magic-ui/LICENSES.txt": "d14929149ff21c59f6b341ed46cebceb58d397d6e13db30432e4dfeb105a1566",
+        "shared/public/vendor/magic-ui/effects.js": "bb21512ce739bbb1016469110b6adb7720eb78d231d1298b77bef22b3c57b342",
+        "shared/server/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "tools/sync-shared.mjs": "726e448c171041116d79452759d64496816fb84095c431f43aa7cc8ba9fca954"
+      },
+      "imports": {
+        "live/public/catalog.js": [
+          "./teams.js"
+        ],
+        "live/public/csv.js": [],
+        "live/public/rules.js": [],
+        "live/public/scoring.js": [
+          "./score-privacy.js"
+        ],
+        "live/public/teams.js": [],
+        "live/public/tournament.js": [
+          "./score-privacy.js",
+          "./catalog.js",
+          "./scoring.js",
+          "./teams.js"
+        ],
+        "live/server/admin-access.cjs": [],
+        "live/server/auth.js": [
+          "./admin-access.cjs",
+          "./config.js"
+        ],
+        "live/server/avatars.js": [],
+        "live/server/competition.js": [
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js"
+        ],
+        "live/server/config.js": [],
+        "live/server/database.js": [],
+        "live/server/game-settings.js": [
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js",
+          "./validation.js"
+        ],
+        "live/server/leagues.js": [
+          "../public/score-privacy.js",
+          "./team-migration.js",
+          "./store.js",
+          "./config.js",
+          "./validation.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./score-migration.js",
+          "./database.js",
+          "./site-games.js",
+          "./roster-publication.js"
+        ],
+        "live/server/obs-access.js": [],
+        "live/server/player-profiles.js": [
+          "./validation.js",
+          "./mc-sync.js",
+          "../public/catalog.js",
+          "../public/tournament.js"
+        ],
+        "live/server/player-streams.js": [
+          "./site-bridge.cjs",
+          "../public/bilibili.js",
+          "./stream-visibility.js",
+          "./profile-name-sync.js",
+          "./validation.js",
+          "./stream-game-rules.js",
+          "./roster-publication.js"
+        ],
+        "live/server/profile-name-sync.js": [
+          "./stream-visibility.js"
+        ],
+        "live/server/roster-publication-routes.js": [
+          "./roster-publication.js"
+        ],
+        "live/server/rules.js": [
+          "../public/rules.js",
+          "./validation.js"
+        ],
+        "live/server/score-migration.js": [
+          "../public/scoring.js",
+          "../public/catalog.js"
+        ],
+        "live/server/site-bridge.cjs": [],
+        "live/server/site-events.js": [
+          "../public/teams.js",
+          "./site-bridge.cjs",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js",
+          "./roster-publication.js"
+        ],
+        "live/server/site-filing.cjs": [],
+        "live/server/site-games.js": [
+          "./site-bridge.cjs",
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js"
+        ],
+        "live/server/store.js": [
+          "../public/score-privacy.js",
+          "./config.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "../public/scoring.js",
+          "./roster-publication.js"
+        ],
+        "live/server/stream-game-rules.js": [
+          "../public/catalog.js",
+          "./validation.js"
+        ],
+        "live/server/stream-visibility.js": [
+          "./validation.js"
+        ],
+        "live/server/team-migration.js": [
+          "../public/teams.js",
+          "../public/catalog.js"
+        ],
+        "live/server/team-template-rosters.js": [],
+        "live/server/utils.js": [
+          "./config.js",
+          "./web-protection.cjs"
+        ],
+        "live/server/validation.js": [
+          "../public/teams.js",
+          "../public/bilibili.js"
+        ],
+        "live/server/web-protection.cjs": [],
+        "registration/lib/admin-access.cjs": [],
+        "registration/lib/avatars.mjs": [
+          "./player-minecraft.mjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/database.mjs": [],
+        "registration/lib/direct-confirmations.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/editions.mjs": [
+          "../public/registration-time.js",
+          "../public/round-selection.js",
+          "./validation.mjs"
+        ],
+        "registration/lib/login-return.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/mail.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/offers.mjs": [
+          "../public/teams.js",
+          "./validation.mjs",
+          "../public/registration-time.js",
+          "../public/question-flow.js",
+          "./players.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/passwords.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-minecraft.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-streams.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/players.mjs": [
+          "./admin-access.cjs",
+          "./passwords.mjs",
+          "./validation.mjs",
+          "./web-protection.cjs",
+          "./player-streams.mjs",
+          "./player-minecraft.mjs"
+        ],
+        "registration/lib/roster-publication.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/seed.mjs": [],
+        "registration/lib/site-bridge.cjs": [],
+        "registration/lib/site-events.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/site-filing.cjs": [],
+        "registration/lib/submission-identity.mjs": [],
+        "registration/lib/validation.mjs": [
+          "../public/registration-time.js",
+          "../public/question-flow.js"
+        ],
+        "registration/lib/web-protection.cjs": [],
+        "registration/public/admin-direct-player.js": [
+          "./shared.js",
+          "./questionnaire-dialog.js"
+        ],
+        "registration/public/comparison-data.js": [
+          "./question-flow.js"
+        ],
+        "registration/public/mail-failures.js": [],
+        "registration/public/mail-status.js": [
+          "./shared.js",
+          "./mail-failures.js"
+        ],
+        "registration/public/pixel-avatar.js": [],
+        "registration/public/player-avatar.js": [
+          "./pixel-avatar.js"
+        ],
+        "registration/public/question-flow.js": [],
+        "registration/public/questionnaire-dialog.js": [
+          "./shared.js"
+        ],
+        "registration/public/registration-time.js": [],
+        "registration/public/request-id.js": [],
+        "registration/public/roster-publication.js": [],
+        "registration/public/round-card.js": [],
+        "registration/public/round-selection.js": [
+          "./registration-time.js"
+        ],
+        "registration/public/shared.js": [],
+        "registration/public/teams.js": []
+      },
+      "version": "3.18.21"
+    },
+    {
+      "archiveSha256": "9169a4f1762acbffad883443cbf262220a7cfd7c0c4e4a3b292b076be4eabec2",
+      "dependencies": [
+        "live/public/catalog.js",
+        "live/public/csv.js",
+        "live/public/rules.js",
+        "live/public/scoring.js",
+        "live/public/teams.js",
+        "live/public/tournament.js",
+        "live/server/admin-access.cjs",
+        "live/server/auth.js",
+        "live/server/avatars.js",
+        "live/server/competition.js",
+        "live/server/config.js",
+        "live/server/database.js",
+        "live/server/game-settings.js",
+        "live/server/leagues.js",
+        "live/server/obs-access.js",
+        "live/server/player-profiles.js",
+        "live/server/player-streams.js",
+        "live/server/profile-name-sync.js",
+        "live/server/roster-publication-routes.js",
+        "live/server/rules.js",
+        "live/server/score-migration.js",
+        "live/server/site-bridge.cjs",
+        "live/server/site-events.js",
+        "live/server/site-filing.cjs",
+        "live/server/site-games.js",
+        "live/server/store.js",
+        "live/server/stream-game-rules.js",
+        "live/server/stream-visibility.js",
+        "live/server/team-migration.js",
+        "live/server/team-template-rosters.js",
+        "live/server/utils.js",
+        "live/server/validation.js",
+        "live/server/web-protection.cjs",
+        "registration/lib/admin-access.cjs",
+        "registration/lib/avatars.mjs",
+        "registration/lib/database.mjs",
+        "registration/lib/direct-confirmations.mjs",
+        "registration/lib/editions.mjs",
+        "registration/lib/login-return.mjs",
+        "registration/lib/mail.mjs",
+        "registration/lib/offers.mjs",
+        "registration/lib/passwords.mjs",
+        "registration/lib/player-minecraft.mjs",
+        "registration/lib/player-streams.mjs",
+        "registration/lib/players.mjs",
+        "registration/lib/roster-publication.mjs",
+        "registration/lib/seed.mjs",
+        "registration/lib/site-bridge.cjs",
+        "registration/lib/site-events.mjs",
+        "registration/lib/site-filing.cjs",
+        "registration/lib/submission-identity.mjs",
+        "registration/lib/validation.mjs",
+        "registration/lib/web-protection.cjs",
+        "registration/public/admin-direct-player.js",
+        "registration/public/comparison-data.js",
+        "registration/public/mail-failures.js",
+        "registration/public/mail-status.js",
+        "registration/public/pixel-avatar.js",
+        "registration/public/player-avatar.js",
+        "registration/public/question-flow.js",
+        "registration/public/questionnaire-dialog.js",
+        "registration/public/registration-time.js",
+        "registration/public/request-id.js",
+        "registration/public/roster-publication.js",
+        "registration/public/round-card.js",
+        "registration/public/round-selection.js",
+        "registration/public/shared.js",
+        "registration/public/teams.js",
+        "shared/public/account.css",
+        "shared/public/account.js",
+        "shared/public/admin-ui.js",
+        "shared/public/masthead.css",
+        "shared/public/pixel-avatar.js",
+        "shared/public/roster-publication.css",
+        "shared/public/roster-publication.js",
+        "shared/public/sidebar.js",
+        "shared/public/site-filing.css",
+        "shared/public/site-filing.js",
+        "shared/public/site-navigation.js",
+        "shared/public/subsite-navigation.css",
+        "shared/public/teams.js",
+        "shared/public/theme.js",
+        "shared/server/admin-access.cjs",
+        "shared/server/site-bridge.cjs",
+        "shared/server/site-filing.cjs",
+        "shared/server/web-protection.cjs"
+      ],
+      "hashes": {
+        "docs/分队建议Bot.md": "b281ae41cd10c307fc25450e7c7c42f23083b8c321f3f9b8a6d46b52f84b6eaf",
+        "live/public/bilibili.js": "eef368ab325200941c0481dd866706de053438b4f01a978c9ed3cd635adf3c7f",
+        "live/public/score-privacy.js": "6c218768b9293e7222bb564d5d33e6539e6ed9840c1d767d595102bb7bba1b85",
+        "live/server/manual-result.js": "40f758787332133febdf343627710679cbfd8f9dc627732f1f05e394513e2da7",
+        "live/server/mc-sync.js": "4a5944231dea44126fef511ba1afc56cdcc62babed783138da6f8dc1a453b668",
+        "live/server/roster-history.js": "63a101543e26b9981da6ea7ad64ffae320ab344d1cbcfa71e7d750876abf0bca",
+        "live/server/roster-publication.js": "56644a0852d47a7b3a0781359a8f4aa8824439358d2d1917fd185f9f7686e997",
+        "live/server/round-breakdown.js": "c96be60896947fc1df403f72f9210c1bb1c55014e9eba93da6fc5c7cdb8a1203",
+        "live/server/server.js": "2ee731feb61a2ed291eac37673b285309e2a8a1189ef4e5f7fbe2b5116cfab26",
+        "registration/lib/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "registration/lib/qq-api.mjs": "42db985763ebe06d3a1d0b8f91790c3ff4b275727a1677c416381fb4b0d9c857",
+        "registration/lib/qq-bindings.mjs": "22a66635abad1f251c3c5a904b4118a5a150c4609a0f2b2833eda706e513cdf6",
+        "registration/lib/qq-bot.mjs": "f4e61dc9c7c16b91b7f446c4586339c5f823f1c09877dd365f9e1ce14b6f7acc",
+        "registration/lib/qq-poster.mjs": "9aa73a9e2979505c1bbc29b0e7e535a224b283b93ae0271ef095cc70dd64d074",
+        "registration/lib/qq-registration-reminders.mjs": "e547b493420b24a9a540109ed4ae236b0f39d97e94aae48b89502142ee877128",
+        "registration/lib/qq-registration-source.mjs": "038a058d8ddeae1dd127d8d2e8b144416e87ddfbf4fd427c63e51011d12a27b3",
+        "registration/lib/qq-template-images.mjs": "a61e57fdd7e9d96bf27705a44b5414d9f2f9b6625f1ea598f0070101c104b44d",
+        "registration/lib/roster-carryover.mjs": "55018873d20a6348447b650781ca71b0413179eff81b73e4a41d34bf55c05956",
+        "registration/lib/roster-history.mjs": "a39a93d7098b56a63fcccc9dc8178d5e9b1c886db6170292702fc11634e17294",
+        "registration/lib/roster-insights.mjs": "5a681c6657983043c146cb6af8244fc8abe982885cb5e74fc978bdc0f495ae81",
+        "registration/lib/roster-self-ratings.mjs": "01e50c339d07fa6b0826df7844a22174971be73ef882f4bd96546a72980e241d",
+        "registration/lib/submission-withdrawals.mjs": null,
+        "registration/lib/teammate-preferences.mjs": "ceee2271ebe1b9449ec2957f447286419fe14e1a54f388de71806e87320ae9f1",
+        "registration/public/admin-carryover.js": "0005588d6fd9d0ebbc5dfe4bc89e67d0014a864d93111ad2c6843c7d9dbee9ac",
+        "registration/public/admin-offers.js": "8fb2532f4abc79fabfe81d3eea4bcff48d0d7fe56976eb58403f821f77c0de32",
+        "registration/public/admin.html": "286a886d7fca36d0ba8dd49bf52b97804437f3e8fc74b81beb91ae6e1bfd5936",
+        "registration/public/forest.css": "18d241927d0eada9876e8e0a2fa5e2853b37e182a973481490f1b79a56fe8a0a",
+        "registration/public/portal.css": "248f62e93c0f5302f8fe3d31520dd0f23d032014716ef9ac33efa4a509c68fec",
+        "registration/public/portal.js": "8b536264ff527b14a90311dae49c9ccf43dce90d84b5b96ee0b222c4e9744b70",
+        "registration/public/registration.js": "7bb1d9c5da2e1af781017e7b586d770d825ab38d90184e2120c1099bde465a66",
+        "registration/public/roster-balance.js": "84497e2b2c14d967bcb7fda7045804692f15fb85c793cf3d8c8201d194a14e6b",
+        "registration/public/roster-board.js": "cad1a2b02ab8dd7fa6d65e37b0d2969e83c11444034699a7e7137f76ec7a4ba2",
+        "registration/public/roster-bot-commands.js": "3c3386fd257e037294106fce404673389373a52382cd0a708f0e5ed498eb2fbd",
+        "registration/public/roster-bot-layout.js": "d65d305f31cd8011ea244e7491ae8249d979f1abe4e437a12cf39b3d765851aa",
+        "registration/public/roster-bot-window.js": "2ee1d478142b9c235faa1df5c56ea7df25fae1103aa372cbd70c6dd8e38d4fb3",
+        "registration/public/roster-drag-scroll.js": "88ee7c4dfe5036af613ece8ea3ab8abc86d8fa9efc91af2ad54c9a05c1d8a6fd",
+        "registration/public/roster-insights.css": "a3ec660a4c4af8485beb0b5075696cb29ab088d1ebc0dcae954c87db999ea093",
+        "registration/public/roster-insights.js": "26f0c8439e35e40301275e4f5969a721278977d549aca434d827ae59eb4c44d4",
+        "registration/public/styles.css": "cff07ceb294a11765a10b2e7e45d6c6b073ed107b93d1d0d3874306c4a4b9d27",
+        "registration/public/withdraw-submission.js": null,
+        "registration/server.mjs": "1f3d7bc5df6348acefc87fe44ad253b0427fbf024f5f86c1a00d95387fffad92",
+        "shared/manifest.json": "ecdbcc23740561541d0cd6f3dd6cdb85b2176aac02a7a0d6340bef9e826af127",
+        "shared/public/vendor/magic-ui/LICENSES.txt": "d14929149ff21c59f6b341ed46cebceb58d397d6e13db30432e4dfeb105a1566",
+        "shared/public/vendor/magic-ui/effects.js": "bb21512ce739bbb1016469110b6adb7720eb78d231d1298b77bef22b3c57b342",
+        "shared/server/live-attention.cjs": "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+        "tools/sync-shared.mjs": "726e448c171041116d79452759d64496816fb84095c431f43aa7cc8ba9fca954"
+      },
+      "imports": {
+        "live/public/catalog.js": [
+          "./teams.js"
+        ],
+        "live/public/csv.js": [],
+        "live/public/rules.js": [],
+        "live/public/scoring.js": [
+          "./score-privacy.js"
+        ],
+        "live/public/teams.js": [],
+        "live/public/tournament.js": [
+          "./score-privacy.js",
+          "./catalog.js",
+          "./scoring.js",
+          "./teams.js"
+        ],
+        "live/server/admin-access.cjs": [],
+        "live/server/auth.js": [
+          "./admin-access.cjs",
+          "./config.js"
+        ],
+        "live/server/avatars.js": [],
+        "live/server/competition.js": [
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js"
+        ],
+        "live/server/config.js": [],
+        "live/server/database.js": [],
+        "live/server/game-settings.js": [
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js",
+          "./validation.js"
+        ],
+        "live/server/leagues.js": [
+          "../public/score-privacy.js",
+          "./team-migration.js",
+          "./store.js",
+          "./config.js",
+          "./validation.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./score-migration.js",
+          "./database.js",
+          "./site-games.js",
+          "./roster-publication.js"
+        ],
+        "live/server/obs-access.js": [],
+        "live/server/player-profiles.js": [
+          "./validation.js",
+          "./mc-sync.js",
+          "../public/catalog.js",
+          "../public/tournament.js"
+        ],
+        "live/server/player-streams.js": [
+          "./site-bridge.cjs",
+          "../public/bilibili.js",
+          "./stream-visibility.js",
+          "./profile-name-sync.js",
+          "./validation.js",
+          "./stream-game-rules.js",
+          "./roster-publication.js"
+        ],
+        "live/server/profile-name-sync.js": [
+          "./stream-visibility.js"
+        ],
+        "live/server/roster-publication-routes.js": [
+          "./roster-publication.js"
+        ],
+        "live/server/rules.js": [
+          "../public/rules.js",
+          "./validation.js"
+        ],
+        "live/server/score-migration.js": [
+          "../public/scoring.js",
+          "../public/catalog.js"
+        ],
+        "live/server/site-bridge.cjs": [],
+        "live/server/site-events.js": [
+          "../public/teams.js",
+          "./site-bridge.cjs",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "./validation.js",
+          "./roster-publication.js"
+        ],
+        "live/server/site-filing.cjs": [],
+        "live/server/site-games.js": [
+          "./site-bridge.cjs",
+          "./config.js",
+          "../public/catalog.js",
+          "./competition.js"
+        ],
+        "live/server/store.js": [
+          "../public/score-privacy.js",
+          "./config.js",
+          "../public/catalog.js",
+          "../public/tournament.js",
+          "../public/scoring.js",
+          "./roster-publication.js"
+        ],
+        "live/server/stream-game-rules.js": [
+          "../public/catalog.js",
+          "./validation.js"
+        ],
+        "live/server/stream-visibility.js": [
+          "./validation.js"
+        ],
+        "live/server/team-migration.js": [
+          "../public/teams.js",
+          "../public/catalog.js"
+        ],
+        "live/server/team-template-rosters.js": [],
+        "live/server/utils.js": [
+          "./config.js",
+          "./web-protection.cjs"
+        ],
+        "live/server/validation.js": [
+          "../public/teams.js",
+          "../public/bilibili.js"
+        ],
+        "live/server/web-protection.cjs": [],
+        "registration/lib/admin-access.cjs": [],
+        "registration/lib/avatars.mjs": [
+          "./player-minecraft.mjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/database.mjs": [],
+        "registration/lib/direct-confirmations.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/editions.mjs": [
+          "../public/registration-time.js",
+          "../public/round-selection.js",
+          "./validation.mjs"
+        ],
+        "registration/lib/login-return.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/mail.mjs": [
+          "./validation.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/offers.mjs": [
+          "../public/teams.js",
+          "./validation.mjs",
+          "../public/registration-time.js",
+          "../public/question-flow.js",
+          "./players.mjs",
+          "../public/mail-failures.js"
+        ],
+        "registration/lib/passwords.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-minecraft.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/player-streams.mjs": [
+          "./validation.mjs"
+        ],
+        "registration/lib/players.mjs": [
+          "./admin-access.cjs",
+          "./passwords.mjs",
+          "./validation.mjs",
+          "./web-protection.cjs",
+          "./player-streams.mjs",
+          "./player-minecraft.mjs"
+        ],
+        "registration/lib/roster-publication.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/seed.mjs": [],
+        "registration/lib/site-bridge.cjs": [],
+        "registration/lib/site-events.mjs": [
+          "./site-bridge.cjs",
+          "./validation.mjs"
+        ],
+        "registration/lib/site-filing.cjs": [],
+        "registration/lib/submission-identity.mjs": [],
+        "registration/lib/validation.mjs": [
+          "../public/registration-time.js",
+          "../public/question-flow.js"
+        ],
+        "registration/lib/web-protection.cjs": [],
+        "registration/public/admin-direct-player.js": [
+          "./shared.js",
+          "./questionnaire-dialog.js"
+        ],
+        "registration/public/comparison-data.js": [
+          "./question-flow.js"
+        ],
+        "registration/public/mail-failures.js": [],
+        "registration/public/mail-status.js": [
+          "./shared.js",
+          "./mail-failures.js"
+        ],
+        "registration/public/pixel-avatar.js": [],
+        "registration/public/player-avatar.js": [
+          "./pixel-avatar.js"
+        ],
+        "registration/public/question-flow.js": [],
+        "registration/public/questionnaire-dialog.js": [
+          "./shared.js"
+        ],
+        "registration/public/registration-time.js": [],
+        "registration/public/request-id.js": [],
+        "registration/public/roster-publication.js": [],
+        "registration/public/round-card.js": [],
+        "registration/public/round-selection.js": [
+          "./registration-time.js"
+        ],
+        "registration/public/shared.js": [],
+        "registration/public/teams.js": []
+      },
+      "version": "3.18.22"
+    }
+  ],
+  "format": 1,
+  "patch": "roster-bot-20261207-r7",
+  "priorHashes": {
+    "docs/分队建议Bot.md": [
+      "bbdb72f450a609c1ed5de0075e4a206742ebfc28b8c6ab08423b723cc9bef540",
+      null,
+      "f11d9c4a6f3012728ca8d207a6a3c15807a97d519b21b7ec8608bd70a206f814",
+      "4eca7f8602afc80d403b7fe3b15fb99ed61bb41b6231dd0b29f2a7e13c9c5ac0",
+      "b281ae41cd10c307fc25450e7c7c42f23083b8c321f3f9b8a6d46b52f84b6eaf"
+    ],
+    "live/public/bilibili.js": [
+      "eef368ab325200941c0481dd866706de053438b4f01a978c9ed3cd635adf3c7f",
+      "583d43ea640befd0bb5f37063030e01c3067d2f315a88e01d5a51421374fcf4b"
+    ],
+    "live/public/score-privacy.js": [
+      "6c218768b9293e7222bb564d5d33e6539e6ed9840c1d767d595102bb7bba1b85",
+      "7d03925d5797db4609831a11c21e71d094aeea9da9c953b28d8601b8f721694f",
+      "a0c31567945ad27ae33469ea187f278961ae27f64d741245fa79d3013c64e8e5"
+    ],
+    "live/server/manual-result.js": [
+      "40f758787332133febdf343627710679cbfd8f9dc627732f1f05e394513e2da7",
+      "7267e0ce700b43579af0d17da6f99ec45913fc651e2fe7dd88f182504d20da77",
+      "e2ade2b4f9d505b493c43dfd8c15c26f0f677cbd4dd45580e1285ed52195ea30"
+    ],
+    "live/server/mc-sync.js": [
+      "4a5944231dea44126fef511ba1afc56cdcc62babed783138da6f8dc1a453b668",
+      "7caba5b91a7316cec8058dcc68f88bc3bf8c703a75b2a281f6dd05f3dea03f37",
+      "1f37b7792a55a37277298adfca8ef3061b346561402355a5715588bf2bf61677"
+    ],
+    "live/server/roster-history.js": [
+      "63a101543e26b9981da6ea7ad64ffae320ab344d1cbcfa71e7d750876abf0bca",
+      null
+    ],
+    "live/server/roster-publication.js": [
+      "56644a0852d47a7b3a0781359a8f4aa8824439358d2d1917fd185f9f7686e997",
+      "19c285c6938721d46d93393b7542f099e4eba266613907132bb38a417c4adad0",
+      null
+    ],
+    "live/server/round-breakdown.js": [
+      "c96be60896947fc1df403f72f9210c1bb1c55014e9eba93da6fc5c7cdb8a1203",
+      null
+    ],
+    "live/server/server.js": [
+      "e0d1097a463f7da24db88493d8134480f19929c05ca5e3525b828845c5df1c15",
+      "79546d2f0948ff077e3d8c9af8bf0f1bc9b27d8ca3865bdd716a68fbddb15614",
+      "2ee731feb61a2ed291eac37673b285309e2a8a1189ef4e5f7fbe2b5116cfab26",
+      "b47e6937a1b05b96c26028b9f7ecc4aeab74840e27ae2e037c756e356239c7a7"
+    ],
+    "registration/lib/live-attention.cjs": [
+      "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+      null
+    ],
+    "registration/lib/qq-api.mjs": [
+      "42db985763ebe06d3a1d0b8f91790c3ff4b275727a1677c416381fb4b0d9c857",
+      null
+    ],
+    "registration/lib/qq-bindings.mjs": [
+      "22a66635abad1f251c3c5a904b4118a5a150c4609a0f2b2833eda706e513cdf6",
+      null
+    ],
+    "registration/lib/qq-bot.mjs": [
+      "f4e61dc9c7c16b91b7f446c4586339c5f823f1c09877dd365f9e1ce14b6f7acc",
+      null
+    ],
+    "registration/lib/qq-poster.mjs": [
+      "9aa73a9e2979505c1bbc29b0e7e535a224b283b93ae0271ef095cc70dd64d074",
+      null
+    ],
+    "registration/lib/qq-registration-reminders.mjs": [
+      "e547b493420b24a9a540109ed4ae236b0f39d97e94aae48b89502142ee877128",
+      null
+    ],
+    "registration/lib/qq-registration-source.mjs": [
+      "038a058d8ddeae1dd127d8d2e8b144416e87ddfbf4fd427c63e51011d12a27b3",
+      null
+    ],
+    "registration/lib/qq-template-images.mjs": [
+      "a61e57fdd7e9d96bf27705a44b5414d9f2f9b6625f1ea598f0070101c104b44d",
+      null
+    ],
+    "registration/lib/roster-carryover.mjs": [
+      "55018873d20a6348447b650781ca71b0413179eff81b73e4a41d34bf55c05956",
+      "bb8b42d223d3bee0f36d635fb58894c7f85d3c215cd4de4a67d282f5d19d4fd2"
+    ],
+    "registration/lib/roster-history.mjs": [
+      "a39a93d7098b56a63fcccc9dc8178d5e9b1c886db6170292702fc11634e17294",
+      null
+    ],
+    "registration/lib/roster-insights.mjs": [
+      "5a681c6657983043c146cb6af8244fc8abe982885cb5e74fc978bdc0f495ae81",
+      null,
+      "c0b810e9190e2fd13e30a16322b1e9357cffd01c0d22a9e73053bbea47cc5974"
+    ],
+    "registration/lib/roster-self-ratings.mjs": [
+      "01e50c339d07fa6b0826df7844a22174971be73ef882f4bd96546a72980e241d",
+      null
+    ],
+    "registration/lib/submission-withdrawals.mjs": [],
+    "registration/lib/teammate-preferences.mjs": [
+      "ceee2271ebe1b9449ec2957f447286419fe14e1a54f388de71806e87320ae9f1",
+      null
+    ],
+    "registration/public/admin-carryover.js": [
+      "79e9ea21517a258bcf820362de458bcc3eb8d66a086ffc78700065b2ea4761e5",
+      "b09c540d8eb32032ab152cd29810babd53a7e502b8036ba42c8101390e221249",
+      "0005588d6fd9d0ebbc5dfe4bc89e67d0014a864d93111ad2c6843c7d9dbee9ac"
+    ],
+    "registration/public/admin-offers.js": [
+      "d3833adb052a63455e58eb18cce3986d232ed6b84ba4ebefdae3e0aedf4e051f",
+      "2c8ff1a0e71a2f229d81fa93f75b52edbe44c86920e3b73aa9473e00971d6c76",
+      "06f084efda0c02e64db6857a75ef3162c31e4221cffc0d4b0bf9f1e90aeb6ce8",
+      "8fb2532f4abc79fabfe81d3eea4bcff48d0d7fe56976eb58403f821f77c0de32"
+    ],
+    "registration/public/admin.html": [
+      "286a886d7fca36d0ba8dd49bf52b97804437f3e8fc74b81beb91ae6e1bfd5936",
+      "1becc8c216acdd748c907b11a1edbc82c2bd4f9897dc0dd8f14adeb7a853127e",
+      "5ac9e0d8270bdf0d535db1b0e26c6e434dac3d2187b341256a0fd4b0c2ccf9ac"
+    ],
+    "registration/public/forest.css": [
+      "18d241927d0eada9876e8e0a2fa5e2853b37e182a973481490f1b79a56fe8a0a",
+      "63adc6d90d81ffb747f4a4d6e03ddee9f1239e8c3679b75f35321d1415940fec"
+    ],
+    "registration/public/portal.css": [
+      "248f62e93c0f5302f8fe3d31520dd0f23d032014716ef9ac33efa4a509c68fec",
+      "27f5ccc33de91edb07d96fdbd1bcc56c0ec7e28f60d8d24bd5cfe66492483c46"
+    ],
+    "registration/public/portal.js": [],
+    "registration/public/registration.js": [],
+    "registration/public/roster-balance.js": [
+      "84497e2b2c14d967bcb7fda7045804692f15fb85c793cf3d8c8201d194a14e6b",
+      null,
+      "b42131db4f9624e5d4757827ec010d47d081691eb30155e305941255413a19e3"
+    ],
+    "registration/public/roster-board.js": [
+      "79184d2370deb5ae718a611f0dd7c1b02e946f6fb2487afa9321352acd1df558",
+      "604b8dde5010377469b8296b018dde63341d08ce70c7e57ad26f70f156793ff5",
+      "1936f6722c2bcf14c38b68d1a3568096c74f0ef6c38fcdc54eba39c0eef85eaa",
+      "cad1a2b02ab8dd7fa6d65e37b0d2969e83c11444034699a7e7137f76ec7a4ba2"
+    ],
+    "registration/public/roster-bot-commands.js": [
+      "3c3386fd257e037294106fce404673389373a52382cd0a708f0e5ed498eb2fbd",
+      null
+    ],
+    "registration/public/roster-bot-layout.js": [
+      "d65d305f31cd8011ea244e7491ae8249d979f1abe4e437a12cf39b3d765851aa",
+      null
+    ],
+    "registration/public/roster-bot-window.js": [
+      "50e0602c74c8d20f951e078e34ad0bf26273f4201875ecbc8f2db7de62884c0d",
+      null,
+      "2ee1d478142b9c235faa1df5c56ea7df25fae1103aa372cbd70c6dd8e38d4fb3"
+    ],
+    "registration/public/roster-drag-scroll.js": [
+      "88ee7c4dfe5036af613ece8ea3ab8abc86d8fa9efc91af2ad54c9a05c1d8a6fd"
+    ],
+    "registration/public/roster-insights.css": [
+      "0f9f1a0d8f3c29fa56bce35ac03cbba9834361950945710a510bc21dab5f446f",
+      null,
+      "67a7f10f79d784156da86827fea0ffe46a4a86ec20cde1a3309912c2ab874787",
+      "a3ec660a4c4af8485beb0b5075696cb29ab088d1ebc0dcae954c87db999ea093"
+    ],
+    "registration/public/roster-insights.js": [
+      "26f0c8439e35e40301275e4f5969a721278977d549aca434d827ae59eb4c44d4",
+      null,
+      "4338475d77215f158c2af1517c9331053bbfa09d8594c0657349d2c2c1ace3cf"
+    ],
+    "registration/public/styles.css": [
+      "4bf48c71ea393911aa374699dd860d7f414ea1a70e79d5971e76b5616afda63b",
+      "e50f4565150d76db0ed187fc2b17a7c177605e07f6d6180bb3c44dae9d5c6059",
+      "cff07ceb294a11765a10b2e7e45d6c6b073ed107b93d1d0d3874306c4a4b9d27"
+    ],
+    "registration/public/withdraw-submission.js": [],
+    "registration/server.mjs": [
+      "c9f15fa81a3c352a08f6b43635b450e5b5f70c80fa38e9c7892c641a7c3d6508",
+      "3adf805348dea71743680cec4f50f39fe6014e261f8d75e5357b794998f990be",
+      "1f3d7bc5df6348acefc87fe44ad253b0427fbf024f5f86c1a00d95387fffad92",
+      "eaa17ae4e39e37d0a22510fc7651375c7b4d2113a4290673aa806830a73c81ab",
+      "b246a3044fd190ea70d4a37d0a04142d83a93701cdd45d18ebda315263e2f001"
+    ],
+    "shared/manifest.json": [
+      "0f3dac0457438d09850a6f04462c2a33acb022b910a47a82769fda8227502141",
+      "de214bf3d411e651dfab33e3c17ae4f15e2525f09ed85ca9ee24bac3bb3226ba",
+      "ecdbcc23740561541d0cd6f3dd6cdb85b2176aac02a7a0d6340bef9e826af127",
+      "e7b785a3a2fd935b201e850b3d9499c98d8db9bcfcd07f9bdfaf6376cd9e8f20"
+    ],
+    "shared/public/vendor/magic-ui/LICENSES.txt": [
+      "d14929149ff21c59f6b341ed46cebceb58d397d6e13db30432e4dfeb105a1566",
+      null
+    ],
+    "shared/public/vendor/magic-ui/effects.js": [
+      "bb21512ce739bbb1016469110b6adb7720eb78d231d1298b77bef22b3c57b342",
+      null
+    ],
+    "shared/server/live-attention.cjs": [
+      "75ee4a73c6efcc41c110f4042d7c28125f5cf315f8691735e4abd7d942a632b6",
+      null
+    ],
+    "tools/sync-shared.mjs": [
+      "726e448c171041116d79452759d64496816fb84095c431f43aa7cc8ba9fca954",
+      "85cdec6f2a037de59d8966bc2be17b165e0efdafbdb0f6ee073084fd38b95d6b"
+    ]
+  },
+  "version": "3.18.23"
+}

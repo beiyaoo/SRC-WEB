@@ -1,0 +1,6 @@
+Node.js v24.22.1 Windows x64
+来源：https://nodejs.org/dist/v24.22.1/node-v24.22.1-win-x64.zip
+已按官方 SHASUMS256.txt 校验压缩包与 node.exe；OpenJS Foundation Authenticode 签名有效。
+node.exe SHA-256：d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5
+包含该版本官方 LICENSE（含第三方许可）。
+启动使用本目录 node.exe，无需 npm install，也无需另外安装 Node.js。

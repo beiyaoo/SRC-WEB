@@ -1,0 +1,133 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.zip binary
+*.jar binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+
+# Preserve bytes covered by checksums in existing release and updater artifacts.
+.dockerignore -text
+deploy/Dockerfile -text
+deploy/compose.yaml -text
+director-mod/.gitignore -text
+director-mod/LICENSE -text
+director-mod/build.gradle -text
+director-mod/gradle.properties -text
+director-mod/gradle/wrapper/gradle-wrapper.properties -text
+director-mod/gradlew -text
+director-mod/gradlew.bat -text
+director-mod/settings.gradle -text
+director-mod/src/main/java/cn/mcsrc/director/DirectorActionPayload.java -text
+director-mod/src/main/java/cn/mcsrc/director/DirectorMod.java -text
+director-mod/src/main/java/cn/mcsrc/director/DirectorSnapshot.java -text
+director-mod/src/main/java/cn/mcsrc/director/SnapshotPayload.java -text
+director-mod/src/main/java/cn/mcsrc/director/server/DirectorServerConfig.java -text
+launcher/common.mjs -text
+launcher/firewall.ps1 -text
+live/README.md -text
+live/deploy/Caddyfile -text
+live/deploy/install-windows-task.ps1 -text
+live/deploy/nginx.conf -text
+live/deploy/src-live.service -text
+live/public/assets/fonts/Oxanium-OFL.txt -text
+live/public/assets/obs/TRANSITION-NOTICE.txt -text
+live/public/assets/obs/pack-manifest.json -text
+live/public/black-avatar.svg -text
+live/public/embed-frame.js -text
+live/public/favicon.svg -text
+live/public/obs-scenes.css -text
+live/public/obs-scenes.html -text
+live/public/obs-studio.css -text
+live/public/players-template-4.csv -text
+live/public/players-template-4.json -text
+live/public/players-template.csv -text
+live/public/theme.js -text
+live/public/vendor/magic-ui/LICENSES.txt -text
+live/server/config.js -text
+live/server/leagues.js -text
+live/server/site-bridge.cjs -text
+main/lib/content.js -text
+main/lib/home-stadium.js -text
+main/lib/site-bridge.cjs -text
+main/public/admin/admin.css -text
+main/public/admin/admin.js -text
+main/public/assets/fonts/FusionPixel-ArkPixel-OFL.txt -text
+main/public/assets/fonts/FusionPixel-Cubic11-OFL.txt -text
+main/public/assets/fonts/FusionPixel-Galmuri-LICENSE.txt -text
+main/public/assets/fonts/FusionPixel-OFL.txt -text
+main/public/assets/fonts/Oxanium-OFL.txt -text
+main/public/assets/fonts/SmileySans-OFL.txt -text
+main/public/assets/logo.svg -text
+main/public/data/event-flow.json -text
+main/public/data/games.json -text
+main/public/data/notices.json -text
+main/public/data/pages.json -text
+main/public/js/theme.js -text
+main/public/licenses/caddy-license.txt -text
+main/public/licenses/caddy-third-party-notices.txt -text
+main/public/licenses/esbuild-license.txt -text
+main/public/licenses/esbuild-notice.txt -text
+main/public/licenses/esbuild-third-party-notices.txt -text
+main/public/licenses/gitea-license.txt -text
+main/public/licenses/gitea-notice.txt -text
+main/public/licenses/gitea-third-party-notices.txt -text
+main/public/licenses/nodejs-license.txt -text
+main/public/licenses/nodemailer-license.txt -text
+main/public/team-templates/fonts/FusionPixel-OFL.txt -text
+main/public/team-templates/fonts/README.txt -text
+main/public/team-templates/fonts/SmileySans-OFL.txt -text
+main/public/team-templates/fonts/WenYue-FangTangTi-NOTICE.txt -text
+main/public/team-templates/fonts/fusion-pixel-licenses/ark-pixel/OFL.txt -text
+main/public/team-templates/fonts/fusion-pixel-licenses/cubic-11/OFL.txt -text
+main/public/team-templates/fonts/fusion-pixel-licenses/galmuri/LICENSE.txt -text
+main/public/vendor/magic-ui/LICENSES.txt -text
+main/public/vendor/skin3d/LICENSE -text
+main/public/vendor/skin3d/LICENSE-SKINVIEW-UTILS -text
+main/public/vendor/skin3d/LICENSE-THREE -text
+registration/lib/editions.mjs -text
+registration/lib/offers.mjs -text
+registration/lib/site-bridge.cjs -text
+registration/lib/site-events.mjs -text
+registration/lib/validation.mjs -text
+registration/public/admin-carryover.js -text
+registration/public/admin-offers.js -text
+registration/public/admin-ui.css -text
+registration/public/admin-workspace.css -text
+registration/public/admin.js -text
+registration/public/assets/fonts/Oxanium-OFL.txt -text
+registration/public/index.html -text
+registration/public/login.js -text
+registration/public/mail-status.js -text
+registration/public/offer.js -text
+registration/public/portal.html -text
+registration/public/portal.js -text
+registration/public/registration-time.js -text
+registration/public/registration.js -text
+registration/public/roster-board.js -text
+registration/public/roster-insights.css -text
+registration/public/roster-insights.js -text
+registration/public/styles.css -text
+registration/public/theme.js -text
+registration/public/vendor/magic-ui/LICENSES.txt -text
+registration/server.mjs -text
+run.bat -text
+runtime/** -text
+shared/manifest.json -text
+shared/public/theme.js -text
+shared/public/vendor/magic-ui/LICENSES.txt -text
+shared/server/site-bridge.cjs -text
+stop.bat -text
+tools/release/templates/roster-updater.py.txt -text

@@ -1,0 +1,9 @@
+Gitea 28.1.0
+Upstream project: https://github.com/go-gitea/gitea
+Exact source: https://github.com/go-gitea/gitea/tree/v28.1.0
+License: MIT; see Gitea-LICENSE.txt.
+Official binaries: https://dl.gitea.com/gitea/28.1.0/
+Binary SHA256 values are pinned in forge/release.json.
+Gitea includes third-party components and their upstream license notices.
+The deployed Gitea exposes its bundled dependency licenses at /assets/licenses.txt.
+This project retains Gitea branding and upstream license notices.

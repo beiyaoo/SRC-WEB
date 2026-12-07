@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>SRC Live · 直播场景</title>
+  <link rel="icon" href="/assets/src-main-logo.png">
+  <link rel="stylesheet" href="/obs-scenes.css">
+</head>
+<body>
+  <main id="sceneCanvas" class="scene-canvas" data-scene="starting" aria-label="SRC 直播场景">
+    <div class="scene-background" aria-hidden="true">
+      <img class="forest-photograph" src="/assets/obs/src-official-forest.jpg" alt="" width="2560" height="1494">
+      <div class="forest-shade"></div><div class="forest-mist"></div><div class="forest-mist mist-distant"></div>
+      <div class="forest-fireflies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="forest-canopy"></div>
+    </div>
+    <header class="scene-header">
+      <span class="connection-badge" id="sceneConnection" role="status">连接 Live…</span>
+    </header>
+    <section class="scene-hero" aria-labelledby="sceneTitle">
+      <p class="hero-eyebrow"><span class="eyebrow-leaf"></span><span id="sceneEyebrow">SUPER RABBIT COMPETITION</span></p>
+      <div class="hero-identity"><img class="official-hero-logo" src="/assets/src-main-logo.png" width="180" height="180" alt="SRC 官方标志"><div><strong>SRC</strong><span>超级兔子联赛</span></div></div>
+      <h1 id="sceneTitle"><span>赛事即将开始</span></h1>
+      <p class="hero-intro" id="sceneIntro">和队友一起，把每一局玩出精彩</p>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <p class="hero-note" id="sceneNote">齐聚赛场，期待每一次默契配合。</p>
+    </section>
+    <section class="scene-info" id="sceneInfo" aria-label="实时赛事状态">
+      <p class="hero-event" id="sceneEventName">赛事信息即将公布</p>
+      <div class="info-heading"><span id="scenePhase">开赛倒计时</span><span class="info-round" id="sceneRound">等待比赛开始</span></div>
+      <div class="scene-clock is-text" id="sceneClock" role="timer">等待赛事</div>
+      <p class="clock-legend" id="sceneClockLegend" hidden>天 <i>:</i> 时 <i>:</i> 分 <i>:</i> 秒</p>
+      <p class="clock-hint" id="sceneHint">主联赛公布后自动同步</p>
+    </section>
+    <section class="ending-result" id="endingResult" aria-label="赛事结果" hidden>
+      <div><span class="result-label" id="resultLabel">感谢每一位参赛者</span><strong id="resultWinner">期待下次相聚</strong></div>
+      <p id="resultHint">最终结果以赛事公布为准</p>
+    </section>
+    <div class="live-hud" id="liveHud" hidden>
+      <div class="live-brand"><span class="live-logo-badge"><img src="/assets/src-main-logo.png" alt="SRC" width="48" height="48"></span><div><strong>超级兔子联赛</strong><small>Super Rabbit Competition</small></div></div>
+      <div class="live-event"><span id="liveEventName">赛事信息即将公布</span><small id="liveGameName">和队友一起，把每一局玩出精彩</small></div>
+      <div class="live-stage"><span id="livePhase">实时赛况</span><small id="liveRound">等待比赛开始</small></div>
+      <div class="live-clock is-text" id="liveClock" role="timer">等待赛事</div>
+      <span class="live-connection" id="liveConnection" title="连接状态"></span>
+    </div>
+    <div class="live-lower" id="liveLower" hidden><span class="card-leaf" aria-hidden="true"></span><span id="liveHint">赛事公布后自动同步</span><span class="lower-brand">SRC LIVE</span></div>
+    <div class="camera-frame" id="cameraFrame" hidden aria-label="主播摄像头边框"><span>主播视角</span><i class="camera-corner tl"></i><i class="camera-corner tr"></i><i class="camera-corner bl"></i><i class="camera-corner br"></i></div>
+    <footer class="scene-footer"><div class="footer-series"><span class="signature-diamond" aria-hidden="true"></span><span>SUPER RABBIT COMPETITION</span><i></i><span id="footerScene">赛事即将开始</span></div><div class="footer-teams" id="sceneTeams" aria-label="参赛队伍"></div><span class="footer-number" id="footerNumber">01 / STARTING</span></footer>
+  </main>
+  <script type="module" src="/obs-scenes.js"></script>
+</body>
+</html>
+

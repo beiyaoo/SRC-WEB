@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>SRC Live · OBS 计分板</title>
+  <link rel="icon" href="/assets/src-main-logo.png">
+  <link rel="stylesheet" href="/obs-scoreboard.css">
+</head>
+<body>
+  <main id="scoreboardStage" class="scoreboard-stage" data-view="teams" data-position="right" aria-label="SRC 实时计分板">
+    <section id="scoreboardPanel" class="scoreboard-panel" aria-labelledby="scoreboardTitle">
+      <header class="scoreboard-brand-row">
+        <div class="scoreboard-brand"><img src="/assets/src-main-logo.png" alt="SRC 官方标志" width="36" height="36"><span>SRC <b>LIVE</b><small>SCOREBOARD</small></span></div>
+        <span id="scoreboardConnection" class="scoreboard-connection" role="status">连接 Live…</span>
+      </header>
+      <p class="scoreboard-event" id="scoreboardEventName">赛事信息即将公布</p>
+      <div class="scoreboard-heading"><h1 id="scoreboardTitle">队伍积分</h1><span id="scoreboardIndex" aria-hidden="true">02 / TEAMS</span></div>
+      <p id="scoreboardSubtitle" class="scoreboard-subtitle">正在读取公开赛事数据</p>
+      <nav id="scoreboardControls" class="scoreboard-controls" aria-label="切换计分板内容">
+        <button type="button" data-score-view="round" aria-pressed="false"><span>01</span>本局积分</button>
+        <button type="button" data-score-view="teams" aria-pressed="true"><span>02</span>队伍积分</button>
+        <button type="button" data-score-view="top10" aria-pressed="false"><span>03</span>前十积分</button>
+      </nav>
+      <div id="scoreboardColumns" class="scoreboard-columns" aria-hidden="true"><span>排名</span><span id="scoreboardEntryLabel">队伍</span><span id="scoreboardUnit">积分</span></div>
+      <ol id="scoreboardRows" class="scoreboard-rows" aria-label="积分排名"></ol>
+      <div id="scoreboardEmpty" class="scoreboard-empty" role="status"><strong id="scoreboardEmptyTitle">等待赛况</strong><p id="scoreboardEmptyText">主联赛公布后将自动显示</p></div>
+      <footer class="scoreboard-footer"><p id="scoreboardNote">分数以公开赛事记录为准</p><span id="scoreboardUpdated">SRC / LIVE SCORES</span></footer>
+      <nav id="scoreboardPagination" class="scoreboard-pagination" aria-label="选手排名分页" hidden>
+        <button type="button" id="scoreboardPagePrevious" aria-label="上一页">←</button><span id="scoreboardPageStatus">1 / 1</span><button type="button" id="scoreboardPageNext" aria-label="下一页">→</button>
+      </nav>
+    </section>
+  </main>
+  <script type="module" src="/obs-scoreboard.js"></script>
+</body>
+</html>

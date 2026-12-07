@@ -1,0 +1,25 @@
+[Unit]
+Description=SRC Live tournament website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=src-live
+Group=src-live
+WorkingDirectory=/opt/src-live
+EnvironmentFile=/etc/src-live.env
+
+ExecStart=/usr/bin/node /opt/src-live/deploy/start.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/src-live
+
+[Install]
+WantedBy=multi-user.target

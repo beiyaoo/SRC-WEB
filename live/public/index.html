@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN" data-live-ui="dashboard" data-theme="dark"><head><script src="/theme.js?v=8"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SRC 冠军联赛直播：8 支队伍，票选八个小游戏，前二晋级寸兔必争。"><title>SRC Live · 实时赛况</title><link rel="icon" href="/assets/src-main-logo.png"><link rel="stylesheet" href="/styles.css?v=3185"><link rel="stylesheet" href="/score-history.css?v=20261108"><link rel="stylesheet" href="/player-streams.css?v=20261108"><link rel="stylesheet" href="/site-navigation.css?v=2"><script src="/site-navigation.js?v=321" defer></script><script src="/embed-frame.js?v=2" defer></script><link rel="stylesheet" href="/forest.css?v=20261018"><link rel="stylesheet" href="/masthead.css?v=7"><link rel="stylesheet" href="/embed.css?v=4"><script src="/sidebar.js?v=5" defer></script><link rel="stylesheet" href="/site-filing.css?v=2"><script src="/site-filing.js?v=1" defer></script><link rel="stylesheet" href="/account.css?v=3"><link rel="stylesheet" href="/theme-light.css?v=4"><script src="/account.js?v=3" defer></script></head>
+<body data-src-site="live"><script>if(new URLSearchParams(location.search).get("embed")==="scores")document.documentElement.classList.add("scores-embed");</script>
+<a class="skip-link" href="#main">跳转到实时赛况</a>
+<header class="topbar src-masthead src-sidebar" id="topbar">
+  <div class="masthead-main">
+    <a class="topbar-brand" data-src-site="main" href="https://www.mcsrc.cn/" target="_top" aria-label="超级兔子联赛主页"><span class="masthead-badge"><img class="topbar-mark" src="/assets/src-main-logo.png" alt="" width="56" height="56"></span><span class="masthead-brand-copy"><strong class="topbar-title">超级兔子联赛</strong><span>Super Rabbit Competition</span></span></a>
+    <button class="masthead-menu-toggle" type="button" aria-expanded="false" aria-controls="masthead-panel" aria-label="展开导航"><span class="masthead-menu-label">导航</span><span class="masthead-menu-lines" aria-hidden="true"><span></span><span></span></span></button>
+  </div>
+  <div class="masthead-panel" id="masthead-panel"><div class="masthead-panel-inner">
+    <p class="masthead-directory-label">探索 SRC</p>
+    <nav class="section-nav" id="section-nav" aria-label="Live 站导航"><span class="nav-indicator" id="nav-indicator" hidden aria-hidden="true"></span>
+      <button class="section-nav-link nav-link active is-active" type="button" data-view="live" aria-controls="liveView" aria-pressed="true"><span class="masthead-nav-index" aria-hidden="true">01</span><span class="masthead-page-label">实时赛况</span></button>
+      <button class="section-nav-link nav-link" type="button" data-view="teams" aria-controls="teamsView" aria-pressed="false"><span class="masthead-nav-index" aria-hidden="true">02</span><span class="masthead-page-label">参赛阵容</span></button>
+      <button class="section-nav-link nav-link" type="button" id="rulesBtn" aria-haspopup="dialog" aria-controls="rulesDialog"><span class="masthead-nav-index" aria-hidden="true">03</span><span class="masthead-page-label">赛事规则</span></button>
+    </nav>
+    <div class="masthead-destinations"><nav class="src-site-navigation" aria-label="SRC 网站切换"><div class="src-site-navigation-inner">
+      <a data-src-site="main" href="https://www.mcsrc.cn/" target="_top">主站首页</a>
+      <a class="masthead-stream" data-src-site="live" href="https://live.mcsrc.cn/" target="_top" aria-current="page"><span class="masthead-stream-dot" aria-hidden="true"></span><span>Live 赛况</span></a>
+      <a class="masthead-register" data-src-site="registration" href="https://signup.mcsrc.cn/" target="_top"><span>赛事报名</span><span aria-hidden="true">↗</span></a>
+    </div></nav></div>
+    <div class="masthead-utilities"><span class="masthead-community-label">赛事工具</span><div class="topbar-actions">
+      <a class="stream-link" id="streamLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span class="stream-dot" aria-hidden="true"></span>B站直播间 <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到浅色主题" title="切换到浅色主题"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5a8.5 8.5 0 1 0 10.6 10.6Z"/></svg></button>
+    </div><a class="admin-link" href="/admin" data-admin-entry data-status-url="/api/v1/viewer" data-status-field="admin" hidden>管理后台 ↗</a></div>
+  </div></div>
+</header>
+
+<main id="main" class="shell" tabindex="-1"><div id="pageError" class="notice error" role="alert" hidden></div>
+<section class="live-hero" aria-labelledby="livePageTitle" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
+  <div class="live-hero-copy"><p class="live-hero-brand">SRC LIVE</p><h1 id="livePageTitle">实时赛况</h1><p>追踪联赛进程，查看队伍与选手积分。</p></div>
+</section>
+<div class="game-navigation"><div class="league-picker" id="leaguePicker"><button type="button" class="league-trigger" id="eventSelect" aria-haspopup="listbox" aria-expanded="false" aria-controls="eventMenu" aria-label="切换联赛" disabled><span id="eventSelectedName">载入联赛…</span><span class="league-chevron" aria-hidden="true"></span></button><div id="eventMenu" class="league-menu" role="listbox" aria-label="已发布联赛" hidden></div></div><div class="game-rail" id="gameRail" aria-label="选择小游戏"></div></div>
+<section id="noEvents" class="notice" hidden>赛事信息即将公布，敬请期待。</section>
+<section id="eventSchedule" class="notice" aria-label="活动日程" hidden></section>
+<div class="notice success" id="eventResult" role="status" hidden></div>
+<section id="playerStreams" class="panel player-streams" aria-labelledby="playerStreamsTitle" hidden></section>
+<div class="match-meta"><span class="match-label"><b id="phaseText">阵容集结</b><span class="separator">/</span><span id="roundLabel">8 场常规赛 + 1 场决赛</span></span><div class="match-meta-right"><span><b id="registeredCount">0</b> / <span id="participantLimit">24</span> 选手</span><button id="refreshBtn" title="刷新数据" aria-label="刷新数据">↻</button></div></div>
+<section id="pauseBanner" class="match-pause" role="status" hidden><span class="pause-symbol" aria-hidden="true">Ⅱ</span><div><strong>游戏已暂停</strong><p id="pauseReason"></p></div></section>
+<section id="liveView" class="live-grid">
+  <aside class="individual-column"><div class="column-title"><h2>个人积分</h2><span>TOP PLAYERS</span></div><div class="panel individual-board"><div class="individual-head"><span>选手</span><span>总积分</span></div><div id="individualList"></div><button class="full-width-button" id="allPlayersBtn">查看全部选手 <span>↗</span></button></div></aside>
+  <section class="team-column" aria-label="队伍排行榜"><div class="column-title"><h2>队伍排行榜</h2><span id="teamsCount">8 TEAMS</span></div><div class="panel leaderboard-panel"><div class="leaderboard-tabs" role="group" aria-label="积分类型"><button id="totalTab" class="active" data-board="total" aria-pressed="true">赛事总积分</button><button id="gameTab" data-board="game" aria-pressed="false">该游戏得分</button></div><div class="leaderboard-tools"><span id="boardCaption">晋级线 · 前 2 名进入决赛</span><label class="compact-search"><input type="search" id="teamSearch" aria-label="搜索队伍或选手" placeholder="搜索队伍 / 选手"><span aria-hidden="true">⌕</span></label></div><div id="teamBoard"></div><div class="board-foot"><span id="scoreNote">总积分包含各局比赛倍率</span><span class="coin-label"><i class="coin"></i> COINS</span></div></div>
+    
+    
+  </section>
+  <aside class="match-column"><div class="column-title"><h2>比赛焦点</h2><span id="focusIndex">MATCH INFO</span></div><section id="restPanel" class="panel vote-panel" hidden></section><section id="gameSpotlight" class="panel game-spotlight"></section><section id="votePanel" class="panel vote-panel"></section><section id="finalPanel" class="panel final-panel"></section></aside>
+<section id="scoreHistory" class="panel score-history" aria-labelledby="scoreHistoryTitle" hidden></section>
+</section>
+<section id="teamsView" aria-label="参赛阵容" hidden><div class="roster-summary"><span id="rosterCount" class="muted"></span></div><div id="rosterGrid" class="roster-grid"></div></section>
+</main>
+<footer class="site-footer shell"><a class="brand compact" href="/">SRC<b>LIVE</b></a><span class="footer-competition">Super Rabbit Competition</span><span id="connectionText">连接中…</span><nav class="src-site-filing" data-site-filing aria-label="网站备案信息" hidden></nav></footer>
+<dialog id="playerDialog"><div class="dialog-head"><span class="eyebrow">PLAYER PROFILE</span><button class="icon-button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div><div id="playerDetail"></div></dialog>
+<dialog id="allPlayersDialog" class="wide-dialog" aria-labelledby="allPlayersTitle"><div class="dialog-head"><h2 id="allPlayersTitle">个人总积分榜</h2><button class="icon-button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div><div id="allPlayersList" tabindex="0" role="region" aria-label="选手积分排名"></div></dialog>
+<dialog id="rulesDialog"><div class="dialog-head"><span class="eyebrow" data-rules-eyebrow>HOW TO BECOME A CHAMPION</span><button class="icon-button" data-close aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div><h2 data-rules-title>从小队出发，争夺最终冠军。</h2><ol class="rules-list" data-rules-list><li><b id="rulesTeamFormat">8 队 × 3 人</b><p id="rulesPlayerCount">最多 24 位选手参加。开赛后，参赛名单与分组锁定。</p></li><li><b>游戏内投票，进行 8 场常规赛</b><p>从 12 个小游戏中逐轮投票，不重复游玩；网站仅展示投票倒计时，结束后接收游戏端推送的游戏与图标。</p></li><li><b>总积分前二晋级</b><p>个人榜累计未乘倍率的个人分；队伍榜累计各局队伍结算分，包含对应倍率。晋级线同分时，由裁判录入加赛结果。</p></li><li><b>寸兔必争 · 进球决胜</b><p>比赛时长以实际赛事配置为准。时间结束时进球多的队伍夺冠；若平局，进入加时，下一粒进球直接决定冠军。MC 同步赛事由服务器确认结果。</p></li></ol></dialog>
+
+<div class="toast-stack" id="toasts" aria-live="polite"></div><script type="module" src="/app.js?v=20261018"></script></body></html>

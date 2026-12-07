@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-live-ui="obs" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071e1b">
+  <title>SRC Live · OBS 计分板</title>
+  <link rel="icon" href="/assets/src-main-logo.png">
+  <link rel="stylesheet" href="/obs-setup.css"><link rel="stylesheet" href="/obs-scoreboard-setup.css">
+  <script type="module" src="/obs-scoreboard-setup.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#boardSettings">跳转到计分板设置</a>
+  <header class="topbar"><a class="brand" href="/obs/studio"><img src="/assets/src-main-logo.png" width="38" height="38" alt=""><span>SRC <b>LIVE</b><small>计分板</small></span></a><a class="back-link" href="/obs/studio">直播场景与转场 ↗</a></header>
+  <main class="workspace">
+    <div class="page-heading"><div><span class="eyebrow"><i aria-hidden="true"></i> LIVE SCOREBOARD</span><h1>三种视图，实时掌握赛况。</h1><p>本局队伍积分、队伍总积分、个人前十，选择一个视图加入直播。</p></div><span class="source-tag">1920 × 1080 · 60 FPS</span></div>
+    <div class="studio-grid">
+      <section class="settings-card" id="boardSettings" aria-labelledby="boardSettingsTitle" tabindex="-1">
+        <div class="section-title"><span class="step">01</span><h2 id="boardSettingsTitle">设置计分板</h2></div>
+        <form id="boardForm">
+          <label class="field" for="boardEvent">同步赛事<select id="boardEvent"><option value="">跟随当前主联赛</option></select></label>
+          <div class="event-status-row"><p class="field-note" id="boardEventStatus" role="status">正在读取赛事…</p><button class="text-button" id="boardReloadEvents" type="button" hidden>重试</button></div>
+          <fieldset class="board-views"><legend>显示内容</legend><button type="button" data-board-view="round" aria-pressed="false"><b>本局积分</b><small>本局队伍排名，自动跟随当前游戏</small></button><button type="button" data-board-view="teams" aria-pressed="true"><b>队伍积分</b><small>队伍总积分，包含各局倍率</small></button><button type="button" data-board-view="top10" aria-pressed="false"><b>个人前十</b><small>个人累计原始分，不乘倍率</small></button></fieldset>
+          <label class="field" for="boardPosition">画布位置<select id="boardPosition"><option value="right">右侧</option><option value="left">左侧</option><option value="center">居中</option></select></label>
+          <label class="board-check"><input type="checkbox" id="boardControls" checked><span>在画面上显示视图切换标签</span></label>
+        </form>
+        <p class="settings-footnote">在 OBS 的来源「交互」窗口中点击标签，或按数字键 1 / 2 / 3，便可直接切换视图。</p>
+      </section>
+      <div class="preview-column">
+        <section class="preview-card" aria-labelledby="boardPreviewTitle">
+          <div class="preview-heading"><div class="section-title"><span class="step">02</span><h2 id="boardPreviewTitle">实时预览</h2></div><div class="preview-views" role="group" aria-label="预览范围"><button id="boardFocus" type="button" aria-pressed="true">计分板近景</button><button id="boardCanvas" type="button" aria-pressed="false">完整画布</button></div></div>
+          <div class="preview-stage" id="boardPreviewStage"><iframe id="boardPreview" title="OBS 计分板实时预览" width="1920" height="1080" referrerpolicy="same-origin"></iframe><span class="preview-loading" id="boardPreviewLoading">正在连接 Live…</span></div>
+          <div class="preview-caption"><span><i aria-hidden="true"></i>棋盘格代表透明区域</span><span id="boardPreviewCaption">近景仅用于预览</span></div>
+        </section>
+        <section class="source-card" aria-labelledby="boardSourceTitle">
+          <div class="section-title"><span class="step">03</span><h2 id="boardSourceTitle">添加到 OBS</h2><span class="resolution">1920 × 1080 · 60 FPS</span></div>
+          <label class="url-label" for="boardSourceUrl">浏览器源地址</label><div class="url-row"><input id="boardSourceUrl" type="text" readonly spellcheck="false" aria-describedby="boardCopyStatus"><button class="primary-button" id="boardCopy" type="button">复制地址 ↗</button></div>
+          <p class="copy-status" id="boardCopyStatus" role="status" aria-live="polite"></p>
+          <ol class="instructions"><li>在 OBS「来源」添加「浏览器」，取消「本地文件」，粘贴地址。</li><li>宽度设为 <b>1920</b>、高度 <b>1080</b>，自定义帧率设为 <b>60 FPS</b>，放到游戏来源上方。</li><li>右键浏览器来源选择「交互」，即可切换三种视图。也可分别复制三个视图地址，做成独立来源。</li></ol>
+          <div class="source-links"><a id="boardOpen" href="/obs/scoreboard" target="_blank" rel="noopener noreferrer">打开计分板并切换视图 ↗</a><a href="/obs/studio">直播场景与转场 ↗</a><a href="/">查看 Live 赛况 ↗</a></div>
+          <p class="source-note">本局队伍积分直接使用 Live 的独立队伍成绩。未上报或暂未公开的成绩会显示等待状态；决赛进球单独标注。在 OBS 中右键浏览器源并打开“互动”，登录管理员玩家账号；普通浏览器的登录不会自动同步到 OBS。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>SRC LIVE / SCOREBOARD</span><span>每一分，都同步。</span></footer>
+</body>
+</html>
